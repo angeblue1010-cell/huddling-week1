@@ -32,6 +32,18 @@ npm run rls:check
 
 익명 사용자 A·B를 만들어 B가 A의 목표·브레이크 기록·주간 기록을 읽기·고치기·대신 쓰기 하려 할 때 모두 막히는지, 브레이크 기록은 본인도 고치거나 지울 수 없는지 14가지를 확인합니다. SQL Editor 에서 [supabase/rls-check.sql](supabase/rls-check.sql) 을 실행하면 정책 목록을 볼 수 있습니다.
 
+### 화면
+
+| S1 목표 설정 | S2 카운트다운 | S3 3초 브레이크 | S4 주간 기록 |
+|---|---|---|---|
+| ![](docs/screenshots/app-s1-goal.jpg) | ![](docs/screenshots/app-s2-countdown.jpg) | ![](docs/screenshots/app-s3-brake.jpg) | ![](docs/screenshots/app-s4-week.jpg) |
+
+### 캡처
+
+| 슬라이스별 커밋 | RLS 정책 (Supabase) | RLS 점검 결과 |
+|---|---|---|
+| ![커밋](docs/screenshots/01-github-commits.jpg) | ![정책](docs/screenshots/02-rls-policies.jpg) | ![점검](docs/screenshots/03-rls-check.jpg) |
+
 ## 1주차: 리포트 (2026-12-03)
 
 | 파일 | 내용 |
