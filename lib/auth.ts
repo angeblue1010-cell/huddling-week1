@@ -9,9 +9,9 @@ export async function getUserId(): Promise<string | null> {
   return (data?.claims?.sub as string | undefined) ?? null;
 }
 
-/** 로그인이 필요한 화면에서 쓴다. 로그인하지 않았으면 시작 화면으로 보낸다. */
+/** 로그인이 필요한 화면에서 쓴다. 로그인하지 않았으면 목표 설정 화면으로 보낸다. */
 export async function requireUserId(): Promise<string> {
   const userId = await getUserId();
-  if (!userId) redirect("/start");
+  if (!userId) redirect("/goal");
   return userId;
 }

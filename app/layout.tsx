@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "허들링",
-  description: "곱씹는 생각을 내려놓고 눈을 감는 곳",
+  title: "새벽 제동",
+  description: "지금 자면 몇 시간 잘 수 있는지 보여 주는 수면 제동 장치",
 };
 
 export const viewport: Viewport = {
