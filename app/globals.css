@@ -1,5 +1,6 @@
 /* 밤에 쓰는 앱: 화면은 항상 어둡게 (docs/decisions.md D8) */
 :root {
+  color-scheme: dark; /* 시간 선택 아이콘 등 기본 입력 요소도 어둡게 */
   --bg: #0b0d12;
   --surface: #151924;
   --line: #262c3a;

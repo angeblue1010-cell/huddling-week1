@@ -69,12 +69,12 @@ export function formatClock(ms: number): string {
   return `${h}:${mm}:${ss}`;
 }
 
-/** "01:00" → "새벽 1:00", "23:30" → "밤 11:30" */
+/** "01:00" → "새벽 1:00", "00:00" → "밤 12:00", "23:30" → "밤 11:30" */
 export function formatKoreanTime(hhmm: string): string {
   const total = toMinutes(hhmm);
   const h = Math.floor(total / 60);
   const m = String(total % 60).padStart(2, "0");
-  const label = h < 6 ? "새벽" : h < 12 ? "오전" : h < 18 ? "오후" : "밤";
+  const label = h === 0 ? "밤" : h < 6 ? "새벽" : h < 12 ? "오전" : h < 18 ? "오후" : "밤"; // 00:xx 는 "밤 12:xx"
   const h12 = h % 12 === 0 ? 12 : h % 12;
   return `${label} ${h12}:${m}`;
 }
