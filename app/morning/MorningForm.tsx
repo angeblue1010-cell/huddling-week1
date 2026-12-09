@@ -7,18 +7,6 @@ import { SubmitButton } from "@/lib/ui/SubmitButton";
 export function MorningForm({ id, createdAt }: { id: string; createdAt: string }) {
   const [state, action] = useActionState<MorningState, FormData>(saveSleptAt, {});
 
-  if (state.minutes !== undefined) {
-    const success = state.minutes <= 15;
-    return (
-      <div className="card">
-        <p>
-          내려놓은 뒤 <strong>{state.minutes}분</strong> 만에 잠들었어요.
-        </p>
-        {success && <p className="muted">15분 안에 잠들었어요. 성공 1회로 셌어요.</p>}
-      </div>
-    );
-  }
-
   return (
     <form action={action}>
       <input type="hidden" name="id" value={id} />

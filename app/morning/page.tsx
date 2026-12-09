@@ -30,13 +30,25 @@ export default async function MorningPage() {
         <>
           <p className="muted">어젯밤 마지막으로 내려놓은 시각: {formatSeoul(last.created_at)}</p>
           {last.slept_at ? (
-            <p className="muted">이미 적었어요. 잠든 시각: {formatSeoul(last.slept_at)}</p>
+            <SleepResult createdAt={last.created_at} sleptAt={last.slept_at} />
           ) : (
             <MorningForm id={last.id} createdAt={last.created_at} />
           )}
         </>
       )}
       <p className="muted">지금까지 15분 안에 잠든 밤: {successCount ?? 0}번</p>
+    </div>
+  );
+}
+
+function SleepResult({ createdAt, sleptAt }: { createdAt: string; sleptAt: string }) {
+  const minutes = Math.round((new Date(sleptAt).getTime() - new Date(createdAt).getTime()) / 60000);
+  return (
+    <div className="card">
+      <p>
+        내려놓은 뒤 <strong>{minutes}분</strong> 만에 잠들었어요. ({formatSeoul(sleptAt)})
+      </p>
+      {minutes <= 15 && <p className="muted">15분 안에 잠들었어요. 성공 1회로 셌어요.</p>}
     </div>
   );
 }

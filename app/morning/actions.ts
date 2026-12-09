@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireUserId } from "@/lib/auth";
 import { sleptAtFrom } from "@/lib/time";
 
-export type MorningState = { error?: string; minutes?: number };
+export type MorningState = { error?: string };
 
 /** S4 잠든 시각 적기: 어젯밤 마지막으로 내려놓은 걱정에 잠든 시각을 붙인다. */
 export async function saveSleptAt(_prev: MorningState, formData: FormData): Promise<MorningState> {
@@ -28,5 +28,5 @@ export async function saveSleptAt(_prev: MorningState, formData: FormData): Prom
   if (error || !data?.length) return { error: "저장하지 못했어요. 다시 눌러 주세요." };
 
   revalidatePath("/morning");
-  return { minutes };
+  return {};
 }
