@@ -131,3 +131,8 @@ button:disabled {
   flex-direction: column;
   gap: 24px;
 }
+
+/* 눈 감기 화면: 더 어둡게, 눈에 띄는 것 없이 */
+.rest {
+  opacity: 0.75;
+}
