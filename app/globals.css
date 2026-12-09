@@ -136,3 +136,28 @@ button:disabled {
 .rest {
   opacity: 0.75;
 }
+
+select {
+  width: 100%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  font: inherit;
+  font-size: 17px;
+  appearance: none;
+}
+
+.big {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.deadline {
+  text-align: center;
+  gap: 4px;
+}
