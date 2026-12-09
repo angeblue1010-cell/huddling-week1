@@ -17,6 +17,7 @@ export default async function CountdownPage() {
     <div className="page center">
       <Countdown goal={goal} />
       <nav className="quiet-links">
+        <Link href="/week">주간 기록</Link>
         <Link href="/goal">목표 바꾸기</Link>
       </nav>
     </div>

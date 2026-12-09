@@ -233,3 +233,17 @@ button.ghost {
 .brake.held {
   opacity: 0.8;
 }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat {
+  gap: 4px;
+}
+
+.night {
+  gap: 4px;
+}
