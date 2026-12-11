@@ -48,9 +48,8 @@ npm run rls:check
 
 | 파일 | 내용 |
 |---|---|
-| [docs/00-self.md](docs/00-self.md) | 인터뷰 #0 — 창업자 본인 (비교 기준용) |
 | [docs/01-market.md](docs/01-market.md) | 시장 조사 |
-| [docs/interview.md](docs/interview.md) | 인터뷰 설문지 (7문항) |
-| [docs/02-interview.md](docs/02-interview.md) | 인터뷰 정리 #01 — 인터뷰이 A |
 | [docs/03-domain-story.md](docs/03-domain-story.md) | 도메인 스토리 (As-is → To-be) |
 | [docs/04-prd.md](docs/04-prd.md) | PRD 1페이지 초안 (허들링, 2주차에 새벽 제동으로 방향 전환) |
+
+인터뷰 원문(본인 인터뷰 #0, 인터뷰이 A 정리, 설문지)은 개인 이야기가 담겨 있어 공개 저장소에서 뺐습니다.

@@ -3,7 +3,7 @@
 # PRD 1페이지 초안 — [내 서비스]
 
 - **날짜:** 2026-12-03
-- **근거:** [01-market.md](./01-market.md), [02-interview.md](./02-interview.md), [00-self.md](./00-self.md), [03-domain-story.md](./03-domain-story.md)
+- **근거:** [01-market.md](./01-market.md), 02-interview.md(비공개), 00-self.md(비공개), [03-domain-story.md](./03-domain-story.md)
 - **상태:** 초안 (서비스 이름 미정)
 
 ## 1. 문제

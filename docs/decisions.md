@@ -3,7 +3,7 @@
 # 결정 기록 (decisions.md)
 
 - **날짜:** 2026-12-09
-- **근거:** [05-idea.md](./05-idea.md), [00-self.md](./00-self.md), [02-interview.md](./02-interview.md)
+- **근거:** [05-idea.md](./05-idea.md), 00-self.md(비공개), 02-interview.md(비공개)
 - **함께 볼 것:** [slices.md](./slices.md)
 
 각 결정은 **무엇을 골랐나 → 왜 → 대신 포기한 것** 순서로 적는다.
