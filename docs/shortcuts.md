@@ -25,7 +25,7 @@
 1. **파일 가져오기**: `Shortcuts/saebyeok-pass.txt` ("파일을 찾을 수 없을 때 오류" 끔)
 2. **날짜 사이의 시간 가져오기**: 파일 내용 ~ `현재 날짜`, 단위 초
 3. **만약** 결과가 `60`보다 작으면 → 아무것도 하지 않음 (방금 통과함)
-4. **그렇지 않으면** → **URL 열기**: `https://<배포 주소>/brake?app=instagram&via=shortcut`
+4. **그렇지 않으면** → **URL 열기**: `https://saebyeok-brake.vercel.app/brake?app=instagram&via=shortcut`
 
 YouTube도 같은 방식으로 `app=youtube`로 하나 더 만든다.
 
