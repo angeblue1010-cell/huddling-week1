@@ -1,0 +1,152 @@
+import Link from "next/link";
+import { Duration } from "@/lib/ui/Duration";
+import { Mark, type NightState } from "@/lib/ui/Mark";
+import { StateScreen } from "@/lib/ui/StateScreen";
+
+export type WeekNight = {
+  /** "2026-12-16" */
+  date: string;
+  holds: number;
+  opens: number;
+  keptMinutes: number | null;
+};
+
+const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+/** iOS 단축어 자동화 설정법 (docs/shortcuts.md) */
+const SHORTCUTS_GUIDE = "https://github.com/angeblue1010-cell/huddling-week1/blob/main/docs/shortcuts.md";
+
+function parts(date: string) {
+  const [y, m, d] = date.split("-").map(Number);
+  const day = DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return { m, d, day };
+}
+
+function stateOf(n: WeekNight): NightState {
+  if (n.holds > 0) return "held";
+  if (n.opens > 0) return "opened";
+  return "none";
+}
+
+function subText(n: WeekNight): string {
+  if (n.holds === 0 && n.opens === 0) return "기록 없음";
+  const out = [];
+  if (n.holds > 0) out.push(`내려놓음 ${n.holds}번`);
+  if (n.opens > 0) out.push(`열기 ${n.opens}번`);
+  return out.join(" · ");
+}
+
+/**
+ * S4 주간 기록 화면. 7일(오래된 밤 → 오늘 밤)을 받아 그린다.
+ * 실제 화면(app/week)과 디자인 실험실(/drafts/lab)이 같이 쓴다.
+ */
+export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boolean }) {
+  const first = parts(nights[0].date);
+  const last = parts(nights[nights.length - 1].date);
+  const holds = nights.reduce((n, x) => n + x.holds, 0);
+  const opens = nights.reduce((n, x) => n + x.opens, 0);
+  const heldNights = nights.filter((x) => x.holds > 0).length;
+  const kept = nights.filter((x) => x.keptMinutes !== null).map((x) => x.keptMinutes as number);
+  const avgKept = kept.length ? Math.round(kept.reduce((a, b) => a + b, 0) / kept.length) : null;
+  const range = first.m === last.m ? `${first.m}월 ${first.d}일 – ${last.d}일` : `${first.m}월 ${first.d}일 – ${last.m}월 ${last.d}일`;
+
+  // 불러오기 실패: 빈 기록처럼 보이면 "기록이 지워졌나" 걱정하니, 따로 알리고 다시 불러오게 한다
+  if (error) {
+    return (
+      <StateScreen
+        kind="error"
+        title="기록을 못 불러왔어."
+        body="기록은 그대로 있어. 인터넷 연결을 확인하고 다시 불러와 줘."
+        action={
+          <a href="/week" className="primary">
+            다시 불러오기
+          </a>
+        }
+        secondary={{ href: "/countdown", label: "카운트다운으로" }}
+      />
+    );
+  }
+
+  const empty = holds === 0 && opens === 0;
+
+  return (
+    <div className="page rise">
+      <header className="intro">
+        <p className="caption">{range}</p>
+        <h1 className="title">
+          이번 주
+          <br />
+          {empty ? "아직 기록이 없어." : `${holds}번 멈췄네.`}
+        </h1>
+        {!empty && <p className="body">{opens > 0 ? `그래도 연 건 ${opens}번.` : "한 번도 안 열었어."}</p>}
+      </header>
+
+      {empty ? (
+        <section className="card empty-card">
+          <div className="strip flush">
+            {nights.map((n, i) => (
+              <div key={n.date} className={i === nights.length - 1 ? "strip-day today" : "strip-day"}>
+                <Mark state="none" />
+                {parts(n.date).day}
+              </div>
+            ))}
+          </div>
+          <div className="intro">
+            <h2 className="heading">첫 밤을 기다리는 중</h2>
+            <p className="body">인스타·유튜브를 열 때 3초 화면이 뜨면, 그 밤이 여기에 하나씩 쌓여.</p>
+          </div>
+          {/* 기록이 안 쌓이는 가장 흔한 이유는 단축어 자동화를 아직 안 만든 것 */}
+          <a href={SHORTCUTS_GUIDE} target="_blank" rel="noopener noreferrer" className="text-button inline">
+            3초 화면 켜는 법
+          </a>
+        </section>
+      ) : (
+        <>
+          <section className="card" aria-label="평균 지킨 잠">
+            <div className="card-head">
+              <p className="caption">평균 지킨 잠</p>
+              <span className="badge">7일 중 {heldNights}일</span>
+            </div>
+            <p className={avgKept === null ? "display dim" : "display"}>
+              {avgKept === null ? "—" : <Duration minutes={avgKept} />}
+            </p>
+            <div className="strip">
+              {nights.map((n, i) => (
+                <div key={n.date} className={i === nights.length - 1 ? "strip-day today" : "strip-day"}>
+                  <Mark state={stateOf(n)} />
+                  {parts(n.date).day}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="stack">
+            <h2 className="heading">기록</h2>
+            <ul className="rows">
+              {[...nights].reverse().map((n) => {
+                const p = parts(n.date);
+                const state = stateOf(n);
+                return (
+                  <li key={n.date} className={state === "held" ? "row" : "row dim"}>
+                    <Mark state={state} size="small" />
+                    <div className="row-main">
+                      <span className="row-day">
+                        {p.day}요일<span className="row-date">{`${p.m}.${String(p.d).padStart(2, "0")}`}</span>
+                      </span>
+                      <span className="row-sub">{subText(n)}</span>
+                    </div>
+                    <span className="row-kept">{n.keptMinutes === null ? "–" : <Duration minutes={n.keptMinutes} />}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </>
+      )}
+
+      <Link href="/countdown" className="text-button">
+        카운트다운으로
+      </Link>
+    </div>
+  );
+}

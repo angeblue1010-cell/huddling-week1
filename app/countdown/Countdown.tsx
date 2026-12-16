@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatClock, formatDuration, formatKoreanTime, deadlineHHMM, sleepStatus, type Goal } from "@/lib/sleep";
+import { Duration } from "@/lib/ui/Duration";
 
 /** S2: 1초마다 남은 수면시간과 마지노선까지 남은 시간을 다시 계산한다. */
 export function Countdown({ goal }: { goal: Goal }) {
@@ -14,33 +15,35 @@ export function Countdown({ goal }: { goal: Goal }) {
   }, []);
 
   // 첫 화면은 서버와 브라우저 시각이 다를 수 있어 숫자를 비워 둔다
-  if (!now) return <div className="countdown" aria-busy="true" />;
+  if (!now) return <div className="grow" aria-busy="true" />;
 
   const s = sleepStatus(goal, now);
   const over = s.msToDeadline < 0;
+  const deadline = formatKoreanTime(deadlineHHMM(goal));
 
+  // 마지노선을 넘겨도 색은 바꾸지 않는다: 숫자를 흐리게 하고 문장으로 알린다 (design.md 화면 패턴 4)
   return (
-    <div className={`countdown ${over ? "over" : ""}`}>
-      <p className="muted">지금 자면</p>
-      <p className="huge" aria-live="off">
-        {formatDuration(s.sleepLeftMinutes)}
+    <div className="grow stack rise">
+      <p className="caption">지금 자면</p>
+      <p className={over ? "display dim" : "display"} aria-live="off">
+        <Duration minutes={s.sleepLeftMinutes} />
       </p>
-      <p className="muted">잘 수 있어요 · {formatKoreanTime(goal.wakeTime)} 기상</p>
+      <p className="caption">잘 수 있어 · {formatKoreanTime(goal.wakeTime)} 기상</p>
 
-      <div className="card deadline">
+      <section className="card centered countdown-card">
         {over ? (
           <>
-            <p className="muted">마지노선 {formatKoreanTime(deadlineHHMM(goal))}을</p>
-            <p className="big warn">{formatDuration(Math.floor(-s.msToDeadline / 60000))} 넘었어요</p>
-            <p className="muted">지금 누워도 최소 {formatDuration(goal.minSleepMinutes)}은 못 채워요.</p>
+            <p className="caption">마지노선 {deadline}</p>
+            <p className="heading">벌써 {formatDuration(Math.floor(-s.msToDeadline / 60000))} 지났어.</p>
+            <p className="caption">지금 누워도 최소 {formatDuration(goal.minSleepMinutes)}은 못 채워.</p>
           </>
         ) : (
           <>
-            <p className="muted">마지노선 {formatKoreanTime(deadlineHHMM(goal))}까지</p>
-            <p className="big">{formatClock(s.msToDeadline)}</p>
+            <p className="caption">마지노선 {deadline}까지</p>
+            <p className="figure">{formatClock(s.msToDeadline)}</p>
           </>
         )}
-      </div>
+      </section>
     </div>
   );
 }
