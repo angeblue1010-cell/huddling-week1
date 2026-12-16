@@ -21,9 +21,5 @@ export default async function BrakePage({ searchParams }: PageProps<"/brake">) {
   const appParam = typeof params.app === "string" ? params.app : "other";
   const app: BrakeApp = appParam === "instagram" || appParam === "youtube" ? appParam : "other";
 
-  return (
-    <div className="page center">
-      <Brake goal={goal} app={app} viaShortcut={params.via === "shortcut"} />
-    </div>
-  );
+  return <Brake goal={goal} app={app} viaShortcut={params.via === "shortcut"} />;
 }

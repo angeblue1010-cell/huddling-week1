@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavLink, TopBar } from "@/lib/ui/TopBar";
 import { Duration } from "@/lib/ui/Duration";
 import { Mark, type NightState } from "@/lib/ui/Mark";
 import { StateScreen } from "@/lib/ui/StateScreen";
@@ -12,6 +12,12 @@ export type WeekNight = {
 };
 
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+const BACK = (
+  <NavLink href="/countdown" icon="back">
+    지금 자면
+  </NavLink>
+);
 
 /** iOS 단축어 자동화 설정법 (docs/shortcuts.md) */
 const SHORTCUTS_GUIDE = "https://github.com/angeblue1010-cell/huddling-week1/blob/main/docs/shortcuts.md";
@@ -63,6 +69,7 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
           </a>
         }
         secondary={{ href: "/countdown", label: "카운트다운으로" }}
+        top={<TopBar left={BACK} />}
       />
     );
   }
@@ -70,9 +77,9 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
   const empty = holds === 0 && opens === 0;
 
   return (
-    <div className="page rise">
-      <header className="intro">
-        <p className="caption">{range}</p>
+    <div className="page week">
+      <TopBar left={BACK} right={<span className="caption">{range}</span>} />
+      <header className="intro rise">
         <h1 className="title">
           이번 주
           <br />
@@ -82,7 +89,7 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
       </header>
 
       {empty ? (
-        <section className="card empty-card">
+        <section className="card empty-card rise">
           <div className="strip flush">
             {nights.map((n, i) => (
               <div key={n.date} className={i === nights.length - 1 ? "strip-day today" : "strip-day"}>
@@ -102,12 +109,12 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
         </section>
       ) : (
         <>
-          <section className="card" aria-label="평균 지킨 잠">
+          <section className="card rise" aria-label="평균 지킨 잠">
             <div className="card-head">
               <p className="caption">평균 지킨 잠</p>
               <span className="badge">7일 중 {heldNights}일</span>
             </div>
-            <p className={avgKept === null ? "display dim" : "display"}>
+            <p className={avgKept === null ? "display sm dim" : "display sm"}>
               {avgKept === null ? "—" : <Duration minutes={avgKept} />}
             </p>
             <div className="strip">
@@ -120,7 +127,7 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
             </div>
           </section>
 
-          <section className="stack">
+          <section className="stack rise">
             <h2 className="heading">기록</h2>
             <ul className="rows">
               {[...nights].reverse().map((n) => {
@@ -143,10 +150,6 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
           </section>
         </>
       )}
-
-      <Link href="/countdown" className="text-button">
-        카운트다운으로
-      </Link>
     </div>
   );
 }

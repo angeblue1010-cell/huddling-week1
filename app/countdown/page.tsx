@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { requireUserId } from "@/lib/auth";
 import { getGoal } from "@/lib/goal";
-import { Countdown } from "./Countdown";
-import { CountdownNav } from "./CountdownNav";
+import { CountdownScreen } from "./CountdownScreen";
 
 export const metadata: Metadata = { title: "지금 자면" };
 
@@ -16,10 +15,5 @@ export default async function CountdownPage() {
   const goal = await getGoal();
   if (!goal) redirect("/goal");
 
-  return (
-    <div className="page center">
-      <Countdown goal={goal} />
-      <CountdownNav />
-    </div>
-  );
+  return <CountdownScreen goal={goal} />;
 }

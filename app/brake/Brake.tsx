@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { formatDuration, sleepStatus, type Goal } from "@/lib/sleep";
 import { recordBrake, type BrakeApp } from "./actions";
 import { Duration } from "@/lib/ui/Duration";
-import { Mark } from "@/lib/ui/Mark";
-import { Symbol } from "@/lib/ui/Symbol";
+import { Dial } from "@/lib/ui/Dial";
+import { Check } from "@/lib/ui/Check";
 
 const PAUSE_SECONDS = 3;
 
@@ -39,6 +39,7 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
   const sleepLeft = sleepStatus(goal, now).sleepLeftMinutes;
 
   async function choose(choice: "hold" | "open") {
+    if (phase !== "choose") return;
     setPhase("saving");
     if (!preview) await recordBrake(app, choice, sleepLeft);
     if (choice === "hold") {
@@ -54,46 +55,66 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
     else history.back();
   }
 
-  // 폰 내려놓기를 고른 뒤: 더 볼 것이 없는 전체 화면 한 문장만 남긴다. 오늘 밤 칸에 체크가 생긴 것처럼 보여 준다
+  // 폰 내려놓기를 고른 뒤: 더 볼 것이 없는 전체 화면 한 문장만 남긴다
   if (phase === "held") {
     return <BrakeResult minutes={sleepLeft} />;
   }
 
   const waiting = left > 0;
-  const busy = waiting || phase === "saving";
+  const saving = phase === "saving";
+  // 칸마다 1초 동안 차오른다: 0초에 첫 칸, 1초에 둘째 칸, 2초에 셋째 칸이 차오르기 시작해 3초에 다 찬다
+  const started = Math.min(PAUSE_SECONDS, PAUSE_SECONDS - left + 1);
 
   return (
-    <>
-      <div className="grow stack rise">
-        {/* 심볼의 세 칸이 1초에 한 칸씩 켜진다 = 3초 멈춤 */}
-        <Symbol size={40} lit={PAUSE_SECONDS - left} label={waiting ? `${left}초 남음` : "3초 지남"} />
-        <p className="caption">{APP_LABEL[app]} 열기 전에, 잠깐</p>
-        <p className="display">
-          <Duration minutes={sleepLeft} />
-        </p>
-        <p className="caption">지금 자면 잘 수 있는 시간</p>
+    <div className="brake">
+      <div className="brake-top rise">
+        <p className="pill">{APP_LABEL[app]} 열기 전에</p>
+        <div className="hero-num center">
+          <p className="eyebrow">지금 자면</p>
+          <p className="display">
+            <Duration minutes={sleepLeft} />
+          </p>
+          <p className="lead">잘 수 있어.</p>
+        </div>
       </div>
 
-      {/* 3초 동안은 둘 다 못 누른다. 핵심 버튼이 남은 초를 보여 주고, '그래도 열기'는 숨겨 둔다 */}
-      <div className="actions">
-        <button type="button" className="primary" onClick={() => choose("hold")} disabled={busy}>
-          {waiting ? `${left}초만 기다려` : "폰 내려놓기"}
-        </button>
-        <button type="button" className="text-button" onClick={() => choose("open")} disabled={busy}>
-          그래도 열기
-        </button>
-      </div>
-    </>
+      {/* 3초 고리가 곧 버튼 테두리다. 세 칸이 다 차면 가운데가 민트로 켜지고, 그때부터 누를 수 있다 */}
+      <button
+        type="button"
+        className={waiting ? "brake-button" : "brake-button ready"}
+        onClick={() => choose("hold")}
+        disabled={waiting}
+        aria-busy={saving || undefined}
+      >
+        <span className="brake-dial">
+          <Dial started={started} />
+          <span className="brake-core">
+            <Check size={44} weight={2.4} />
+          </span>
+        </span>
+        <span className="brake-label">{waiting ? `${left}초만 기다려` : "폰 내려놓기"}</span>
+      </button>
+
+      {/* 숨기지 않지만 작게. 3초 동안은 보이지 않는다 */}
+      <button type="button" className="text-button" onClick={() => choose("open")} disabled={waiting || saving}>
+        그래도 열기
+      </button>
+    </div>
   );
 }
 
-/** 결과 화면: 버튼·링크 없이 한 문장. 오늘 밤 칸에 체크가 생긴 모양을 같이 보여 준다 */
+/** 결과 화면: 버튼·링크 없이 한 문장. 방금 누른 버튼이 켜진 채로 남는다 */
 export function BrakeResult({ minutes }: { minutes: number }) {
   return (
     <div className="result" role="status">
-      <Mark state="held" size="large" />
+      <span className="brake-dial lit">
+        <Dial mode="done" />
+        <span className="brake-core">
+          <Check size={44} weight={2.4} />
+        </span>
+      </span>
       <p className="title">잘 자.</p>
-      <p className="caption">{formatDuration(minutes)} 지켰다</p>
+      <p className="lead">{formatDuration(minutes)} 지켰어.</p>
     </div>
   );
 }

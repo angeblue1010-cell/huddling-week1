@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import { WeekView, type WeekNight } from "@/app/week/WeekView";
 import { Duration } from "@/lib/ui/Duration";
 import { Mark } from "@/lib/ui/Mark";
-import { Countdown } from "@/app/countdown/Countdown";
-import { CountdownNav } from "@/app/countdown/CountdownNav";
+import Link from "next/link";
+import { CountdownScreen } from "@/app/countdown/CountdownScreen";
+import { Dial } from "@/lib/ui/Dial";
+import { Check } from "@/lib/ui/Check";
+import { NightBar } from "@/lib/ui/NightBar";
+import { TopBar } from "@/lib/ui/TopBar";
 import { Brake, BrakeResult } from "@/app/brake/Brake";
 import { Landing } from "@/app/Landing";
 import { ErrorPreview } from "./ErrorPreview";
@@ -31,102 +35,121 @@ const NIGHTS: WeekNight[] = [
  * 새 값은 여기서 먼저 써 보고 docs/design.md에 옮긴다.
  */
 export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">) {
-  // 로그인 없이 화면을 보려고: ?screen=landing · countdown · countdown-over · brake · result · week · week-loading · week-empty · week-error · error · not-found
-  // 예시 데이터로 그 화면만 그린다. 버튼을 눌러도 기록은 저장되지 않는다. 목표 설정은 /goal 이 로그인 없이 열린다
+  // 로그인 없이 화면을 보려고: ?screen= 뒤에 아래 SCREENS 중 하나. 예시 데이터로 그 화면만 그린다.
+  // 버튼을 눌러도 기록은 저장되지 않는다. 목표 설정은 /goal 이 로그인 없이 열린다
   const { screen } = await searchParams;
-  if (screen === "countdown") {
-    return (
-      <div className="page center">
-        <Countdown goal={SAMPLE_GOAL} />
-        <CountdownNav />
-      </div>
-    );
-  }
   if (screen === "landing") return <Landing />;
-  if (screen === "countdown-over") {
-    return (
-      <div className="page center">
-        <CountdownOverPreview />
-        <CountdownNav />
-      </div>
-    );
-  }
+  if (screen === "countdown") return <CountdownScreen goal={SAMPLE_GOAL} />;
+  if (screen === "countdown-over") return <CountdownOverPreview />;
+  if (screen === "brake") return <Brake goal={SAMPLE_GOAL} app="instagram" viaShortcut={false} preview />;
   if (screen === "result") return <BrakeResult minutes={405} />;
-  if (screen === "week-loading") return <WeekLoading />;
   if (screen === "week") return <WeekView nights={NIGHTS} />;
+  if (screen === "week-loading") return <WeekLoading />;
   if (screen === "week-empty") return <WeekView nights={NIGHTS.map((n) => ({ ...n, holds: 0, opens: 0, keptMinutes: null }))} />;
   if (screen === "week-error") return <WeekView nights={NIGHTS} error />;
   if (screen === "error") return <ErrorPreview />;
   if (screen === "not-found") return <NotFound />;
-  if (screen === "brake") {
-    return (
-      <div className="page center">
-        <Brake goal={SAMPLE_GOAL} app="instagram" viaShortcut={false} preview />
-      </div>
-    );
-  }
+
+  // 서버 시각과 상관없이 같은 그림이 나오게 고정한 예시 밤 (22:14 지금, 01:00 마지노선, 07:00 기상)
+  const at = (d: number, h: number, m: number) => new Date(2026, 11, d, h, m);
 
   return (
-    <div className="page" style={{ gap: "var(--s7)" }}>
-      <WeekView nights={NIGHTS} />
-
-      <hr style={{ border: "none", borderTop: "1px solid var(--hairline)" }} />
+    <div className="page lab">
+      <TopBar right={<span className="caption">디자인 실험실</span>} />
+      <header className="intro">
+        <h1 className="title">부품</h1>
+        <p className="body">globals.css · docs/design.md 기준. 화면은 ?screen= 으로 연다.</p>
+        <nav className="lab-links">
+          {SCREENS.map((s) => (
+            <Link key={s} href={`/drafts/lab?screen=${s}`} className="badge">
+              {s}
+            </Link>
+          ))}
+        </nav>
+      </header>
 
       <section className="stack">
-        <h2 className="heading">부품</h2>
-        <p className="caption">globals.css · docs/design.md 기준</p>
-      </section>
-
-      <section className="stack">
-        <p className="caption">글자 단계</p>
+        <h2 className="eyebrow">글자</h2>
         <p className="display">
           <Duration minutes={406} />
         </p>
-        <p className="figure">1:24:09</p>
-        <p className="title">제목 28</p>
-        <p className="heading">소제목 17</p>
-        <p className="body">본문 15</p>
-        <p className="caption">캡션 13</p>
+        <p className="figure">2:46:44</p>
+        <p className="title">이번 주 12번 멈췄네.</p>
+        <p className="heading">첫 밤을 기다리는 중</p>
+        <p className="body">인스타·유튜브 열기 전, 딱 3초 멈춰 세워.</p>
+        <p className="caption">마지노선 새벽 1:00</p>
       </section>
 
       <section className="stack">
-        <p className="caption">버튼 · 3초 동안 / 누를 수 있을 때</p>
-        <div className="actions">
-          <button type="button" className="primary" disabled>
-            2초만
-          </button>
-          <button type="button" className="primary">
-            폰 내려놓기
-          </button>
-          <button type="button" className="text-button">
-            그래도 열기
-          </button>
+        <h2 className="eyebrow">3초 고리 · 1초 → 2초 → 3초(켜짐)</h2>
+        <div className="lab-row">
+          {[1, 2].map((n) => (
+            <span key={n} className="brake-dial xs">
+              <Dial mode="done" started={n} />
+              <span className="brake-core">
+                <Check size={22} weight={2.6} />
+              </span>
+            </span>
+          ))}
+          <span className="brake-dial xs lit">
+            <Dial mode="done" />
+            <span className="brake-core">
+              <Check size={22} weight={2.6} />
+            </span>
+          </span>
         </div>
       </section>
 
       <section className="stack">
-        <p className="caption">입력</p>
-        <input type="time" defaultValue="07:00" aria-label="예시 입력" />
+        <h2 className="eyebrow">밤 타임라인</h2>
+        <div className="card">
+          <NightBar mode="plan" deadline="01:00" wake="07:00" minSleepMinutes={360} />
+        </div>
+        <div className="card">
+          <NightBar mode="live" now={at(16, 22, 14)} deadline={at(17, 1, 0)} wake={at(17, 7, 0)} />
+        </div>
+        <div className="card">
+          <NightBar mode="live" now={at(17, 2, 10)} deadline={at(17, 1, 0)} wake={at(17, 7, 0)} />
+        </div>
       </section>
 
       <section className="stack">
-        <p className="caption">있음·없음 표시 · 배지</p>
-        <div style={{ display: "flex", alignItems: "center", gap: "var(--s4)" }}>
+        <h2 className="eyebrow">버튼</h2>
+        <button type="button" className="primary">
+          이대로 시작
+        </button>
+        <button type="button" className="primary" disabled>
+          저장하는 중…
+        </button>
+        <button type="button" className="text-button">
+          그래도 열기
+        </button>
+      </section>
+
+      <section className="stack">
+        <h2 className="eyebrow">표시</h2>
+        <div className="lab-row">
           <Mark state="held" />
           <Mark state="opened" />
           <Mark state="none" />
           <span className="badge">7일 중 5일</span>
-        </div>
-      </section>
-
-      <section className="stack">
-        <p className="caption">결과 알림 · 실제로는 전체 화면</p>
-        <div className="card" style={{ height: 220, alignItems: "center", justifyContent: "center", textAlign: "center" }}>
-          <p className="title">잘 자.</p>
-          <p className="caption">6시간 45분 지켰다</p>
+          <span className="pill">인스타그램 열기 전에</span>
         </div>
       </section>
     </div>
   );
 }
 
+const SCREENS = [
+  "landing",
+  "countdown",
+  "countdown-over",
+  "brake",
+  "result",
+  "week",
+  "week-loading",
+  "week-empty",
+  "week-error",
+  "error",
+  "not-found",
+];
