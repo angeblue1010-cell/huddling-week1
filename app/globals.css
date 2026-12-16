@@ -304,6 +304,18 @@ button {
   color: var(--ink-3);
 }
 
+/* 줄바꿈: 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 단어만 남지 않게 */
+.title,
+.heading {
+  text-wrap: balance;
+}
+
+.lead,
+.body,
+.caption {
+  text-wrap: pretty;
+}
+
 .error {
   font-size: 14px;
   color: var(--ink-2);
@@ -878,13 +890,10 @@ form {
 }
 
 .strip-day {
-  position: relative;
-  z-index: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: var(--s2) 0;
+  gap: var(--s2);
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-3);
@@ -900,19 +909,18 @@ form {
   height: 13px;
 }
 
-/* 오늘 밤 칸만 옅은 면을 깔아 준다 */
+/* 오늘 밤: 요일 글자만 진하게. 아직 기록이 없으면 점선 원으로 '기다리는 중' */
 .strip-day.today {
   color: var(--ink-1);
   font-weight: 700;
 }
 
-.strip-day.today::before {
-  content: "";
-  position: absolute;
-  inset: 0 3px;
-  z-index: -1;
-  border-radius: 12px;
-  background: var(--surface-2);
+.strip-day.today .mark.none {
+  border: 1.5px dashed var(--ink-3);
+}
+
+.strip-day.today .mark.none::after {
+  display: none;
 }
 
 /* ── 주간 기록 ── */
