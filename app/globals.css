@@ -16,7 +16,7 @@
   /* 글자 밝기 4단·면·선: 글자색의 투명도로만 나눈다 */
   --ink-1: rgb(var(--fg-rgb));
   --ink-2: rgba(var(--fg-rgb), 0.72);
-  --ink-3: rgba(var(--fg-rgb), 0.46);
+  --ink-3: rgba(var(--fg-rgb), 0.52);
   --ink-4: rgba(var(--fg-rgb), 0.28);
   --surface-2: rgba(var(--fg-rgb), 0.07);
   --hairline: rgba(var(--fg-rgb), 0.08);
@@ -54,7 +54,7 @@
     --bg-rgb: 245, 245, 245;
     --fg-rgb: 10, 10, 10;
     --ink-2: rgba(var(--fg-rgb), 0.7);
-    --ink-3: rgba(var(--fg-rgb), 0.5);
+    --ink-3: rgba(var(--fg-rgb), 0.58);
     --ink-4: rgba(var(--fg-rgb), 0.26);
     --surface-2: rgba(var(--fg-rgb), 0.055);
     --hairline: rgba(var(--fg-rgb), 0.08);
@@ -1343,6 +1343,66 @@ form {
 
 .step .row-main {
   gap: var(--s1);
+}
+
+/* ── 링크 미리보기 이미지(1200×630)를 찍는 판: 실험실 ?screen=og. 두 모드와 상관없이 밤 바탕 ── */
+.og {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 1200px;
+  height: 630px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 128px 0 120px;
+  background: radial-gradient(60% 90% at 78% 0%, rgba(237, 237, 237, 0.08), transparent 70%), #0a0a0a;
+  color: #ededed;
+  --fg-rgb: 237, 237, 237;
+  --ink-1: #ededed;
+}
+
+.og-word {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 112px;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.og-line {
+  margin-top: 40px;
+  font-size: 46px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.og-sub {
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: rgba(237, 237, 237, 0.6);
+}
+
+.og-word .symbol path {
+  stroke-width: 12;
+}
+
+/* 확대는 transform 대신 실제 크기로: 확대하면 버튼 둘레 빛이 네모로 잘린다 */
+.og-dial {
+  width: 348px;
+  height: 348px;
+  margin-right: 8px;
+}
+
+.og-dial .brake-core {
+  width: 260px;
+  height: 260px;
+  box-shadow: 0 0 0 22px var(--mint-halo), 0 40px 120px -24px var(--mint-glow), inset 0 2px 0 rgba(255, 255, 255, 0.45);
 }
 
 /* ── 실험실 ── */

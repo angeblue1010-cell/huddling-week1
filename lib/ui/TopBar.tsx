@@ -5,7 +5,7 @@ import { Symbol } from "./Symbol";
 export function Wordmark({ href = "/" }: { href?: string | null }) {
   const inner = (
     <>
-      <Symbol size={20} lit={1} />
+      <Symbol size={20} lit={3} />
       <span>자랏</span>
     </>
   );

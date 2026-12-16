@@ -12,6 +12,7 @@ import { Brake, BrakeResult } from "@/app/brake/Brake";
 import { Landing } from "@/app/Landing";
 import { ErrorPreview } from "./ErrorPreview";
 import { CountdownOverPreview } from "./CountdownOverPreview";
+import { OgCard } from "./OgCard";
 import WeekLoading from "@/app/week/loading";
 import NotFound from "@/app/not-found";
 
@@ -49,6 +50,7 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   if (screen === "week-error") return <WeekView nights={NIGHTS} error />;
   if (screen === "error") return <ErrorPreview />;
   if (screen === "not-found") return <NotFound />;
+  if (screen === "og") return <OgCard />;
 
   // 서버 시각과 상관없이 같은 그림이 나오게 고정한 예시 밤 (22:14 지금, 01:00 마지노선, 07:00 기상)
   const at = (d: number, h: number, m: number) => new Date(2026, 11, d, h, m);
@@ -149,4 +151,5 @@ const SCREENS = [
   "week-error",
   "error",
   "not-found",
+  "og",
 ];

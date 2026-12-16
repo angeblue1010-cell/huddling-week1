@@ -98,14 +98,14 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
               </div>
             ))}
           </div>
-          <div className="intro">
-            <h2 className="heading">첫 밤을 기다리는 중</h2>
+          {/* 제목이 이미 '기록이 없어'라고 말하므로 카드에는 어떻게 쌓이는지만 */}
+          <div className="stack">
             <p className="body">인스타·유튜브를 열 때 3초 화면이 뜨면, 그 밤이 여기에 하나씩 쌓여.</p>
+            {/* 기록이 안 쌓이는 가장 흔한 이유는 단축어 자동화를 아직 안 만든 것 */}
+            <a href={SHORTCUTS_GUIDE} target="_blank" rel="noopener noreferrer" className="text-button inline">
+              3초 화면 켜는 법
+            </a>
           </div>
-          {/* 기록이 안 쌓이는 가장 흔한 이유는 단축어 자동화를 아직 안 만든 것 */}
-          <a href={SHORTCUTS_GUIDE} target="_blank" rel="noopener noreferrer" className="text-button inline">
-            3초 화면 켜는 법
-          </a>
         </section>
       ) : (
         <>
