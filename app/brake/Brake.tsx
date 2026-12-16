@@ -26,11 +26,13 @@ type Phase = "choose" | "saving" | "held";
 export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: BrakeApp; viaShortcut: boolean; preview?: boolean }) {
   const [left, setLeft] = useState(PAUSE_SECONDS);
   const [phase, setPhase] = useState<Phase>("choose");
-  const [now, setNow] = useState(() => new Date());
+  // 서버(UTC)와 브라우저의 시각대가 달라서, 숫자는 브라우저 시각을 안 뒤에 채운다 (그 전에는 같은 높이의 빈칸)
+  const [now, setNow] = useState<Date | null>(null);
   // 고리 채우기와 초 세기를 같은 순간에 시작한다. 서버가 그린 화면에서 미리 차오르기 시작하면 글자와 고리가 어긋난다
   const [ticking, setTicking] = useState(false);
 
   useEffect(() => {
+    setNow(new Date());
     let id: ReturnType<typeof setInterval> | undefined;
     const raf = requestAnimationFrame(() => {
       setTicking(true);
@@ -45,10 +47,10 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
     };
   }, []);
 
-  const status = sleepStatus(goal, now);
-  const sleepLeft = status.sleepLeftMinutes;
+  const status = now ? sleepStatus(goal, now) : null;
+  const sleepLeft = status?.sleepLeftMinutes ?? 0;
   // 마지노선을 넘겼으면 카운트다운과 같은 말: 숫자는 흐리게, '밖에 못 자.'
-  const over = status.msToDeadline < 0;
+  const over = (status?.msToDeadline ?? 0) < 0;
 
   async function choose(choice: "hold" | "open") {
     if (phase !== "choose") return;
@@ -84,9 +86,9 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
         <div className="hero-num center">
           <p className="eyebrow">지금 자면</p>
           <p className={over ? "display dim" : "display"}>
-            <Duration minutes={sleepLeft} />
+            {status ? <Duration minutes={sleepLeft} /> : "\u00a0"}
           </p>
-          <p className="lead">{over ? "밖에 못 자." : "잘 수 있어."}</p>
+          <p className="lead">{status ? (over ? "밖에 못 자." : "잘 수 있어.") : "\u00a0"}</p>
         </div>
       </div>
 
