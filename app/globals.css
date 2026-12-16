@@ -1075,18 +1075,18 @@ form {
   padding-top: var(--s3);
 }
 
-.demo {
+.demo-card {
   align-items: center;
   text-align: center;
   gap: 0;
   padding: var(--s5) var(--s5) var(--s6);
 }
 
-.demo .pill {
+.demo-card .pill {
   margin-bottom: var(--s5);
 }
 
-.demo .display.sm {
+.demo-card .display.sm {
   margin: var(--s2) 0 var(--s6);
 }
 
@@ -1099,6 +1099,7 @@ form {
 
 .demo-label {
   display: grid;
+  justify-items: center; /* 길이가 다른 글자도 버튼 가운데에 */
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1106,6 +1107,8 @@ form {
 
 .demo-label > span {
   grid-area: 1 / 1;
+  opacity: 0;
+  color: var(--ink-3);
 }
 
 /* 미리보기는 저절로 6초를 되풀이: 0.4초 쉬고 → 세 칸이 1초씩 → 켜짐 → 2초 유지 → 처음으로.
@@ -1117,13 +1120,21 @@ form {
   animation: demo-core 6s linear infinite both;
 }
 
-.demo-label .wait {
-  opacity: 0;
-  color: var(--ink-3);
-  animation: demo-wait 6s linear infinite both;
+/* 글자도 진짜 화면처럼 3 → 2 → 1초, 켜지면 '폰 내려놓기'. 움직임을 끄면 '폰 내려놓기'만 보인다 */
+.demo-label .w3 {
+  animation: demo-w3 6s linear infinite both;
+}
+
+.demo-label .w2 {
+  animation: demo-w2 6s linear infinite both;
+}
+
+.demo-label .w1 {
+  animation: demo-w1 6s linear infinite both;
 }
 
 .demo-label .go {
+  opacity: 1;
   color: var(--ink-1);
   animation: demo-go 6s linear infinite both;
 }
@@ -1230,30 +1241,61 @@ form {
   }
 }
 
-@keyframes demo-wait {
+@keyframes demo-w3 {
   0%,
-  56.6% {
+  23.2% {
     opacity: 1;
   }
-  58%,
-  94% {
+  23.3%,
+  93.9% {
     opacity: 0;
   }
+  94%,
   100% {
     opacity: 1;
   }
 }
 
-@keyframes demo-go {
+@keyframes demo-w2 {
   0%,
-  56.6% {
+  23.2% {
     opacity: 0;
   }
-  58%,
-  88% {
+  23.3%,
+  39.9% {
     opacity: 1;
   }
-  96%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-w1 {
+  0%,
+  39.9% {
+    opacity: 0;
+  }
+  40%,
+  56.5% {
+    opacity: 1;
+  }
+  56.6%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes demo-go {
+  0%,
+  56.5% {
+    opacity: 0;
+  }
+  56.6%,
+  93.9% {
+    opacity: 1;
+  }
+  94%,
   100% {
     opacity: 0;
   }

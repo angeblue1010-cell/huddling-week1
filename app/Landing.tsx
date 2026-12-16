@@ -26,7 +26,7 @@ export function Landing() {
       </header>
 
       {/* 실제 3초 멈춤 화면을 줄인 그림: 세 칸이 1초씩 차고, 버튼이 켜지는 6초를 되풀이한다 */}
-      <figure className="card demo rise" aria-label="3초 멈춤 화면 미리보기: 인스타그램 열기 전에, 지금 자면 6시간 46분 잘 수 있어">
+      <figure className="card demo-card rise" aria-label="3초 멈춤 화면 미리보기: 인스타그램 열기 전에, 지금 자면 6시간 46분 잘 수 있어">
         <span className="pill">인스타그램 열기 전에</span>
         <p className="eyebrow">지금 자면</p>
         <p className="display sm">
@@ -40,7 +40,9 @@ export function Landing() {
             </span>
           </span>
           <span className="demo-label">
-            <span className="wait">3초만 기다려</span>
+            <span className="w3">3초만 기다려</span>
+              <span className="w2">2초만 기다려</span>
+              <span className="w1">1초만 기다려</span>
             <span className="go">폰 내려놓기</span>
           </span>
         </span>

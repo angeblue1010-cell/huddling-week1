@@ -27,13 +27,22 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
   const [left, setLeft] = useState(PAUSE_SECONDS);
   const [phase, setPhase] = useState<Phase>("choose");
   const [now, setNow] = useState(() => new Date());
+  // 고리 채우기와 초 세기를 같은 순간에 시작한다. 서버가 그린 화면에서 미리 차오르기 시작하면 글자와 고리가 어긋난다
+  const [ticking, setTicking] = useState(false);
 
   useEffect(() => {
-    const id = setInterval(() => {
-      setNow(new Date());
-      setLeft((s) => Math.max(0, s - 1));
-    }, 1000);
-    return () => clearInterval(id);
+    let id: ReturnType<typeof setInterval> | undefined;
+    const raf = requestAnimationFrame(() => {
+      setTicking(true);
+      id = setInterval(() => {
+        setNow(new Date());
+        setLeft((s) => Math.max(0, s - 1));
+      }, 1000);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      if (id) clearInterval(id);
+    };
   }, []);
 
   const sleepLeft = sleepStatus(goal, now).sleepLeftMinutes;
@@ -63,7 +72,7 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
   const waiting = left > 0;
   const saving = phase === "saving";
   // 칸마다 1초 동안 차오른다: 0초에 첫 칸, 1초에 둘째 칸, 2초에 셋째 칸이 차오르기 시작해 3초에 다 찬다
-  const started = Math.min(PAUSE_SECONDS, PAUSE_SECONDS - left + 1);
+  const started = ticking ? Math.min(PAUSE_SECONDS, PAUSE_SECONDS - left + 1) : 0;
 
   return (
     <div className="brake">
