@@ -14,9 +14,16 @@ import { ErrorPreview } from "./ErrorPreview";
 import { CountdownOverPreview } from "./CountdownOverPreview";
 import { OgCard } from "./OgCard";
 import WeekLoading from "@/app/week/loading";
+import GoalLoading from "@/app/goal/loading";
+import CountdownLoading from "@/app/countdown/loading";
+import BrakeLoading from "@/app/brake/loading";
+import { BrakeLoadError, BrakeNoGoal } from "@/app/brake/BrakeStates";
+import { WeekNoSession } from "@/app/week/WeekView";
 import NotFound from "@/app/not-found";
 
 const SAMPLE_GOAL = { wakeTime: "07:00", minSleepMinutes: 360 };
+// 실험실에서 '그래도 열기'는 아무 데도 가지 않게
+const LAB_OPEN = { href: "#", label: "그래도 열기" };
 
 export const metadata: Metadata = { title: "디자인 실험실" };
 
@@ -51,6 +58,13 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   if (screen === "error") return <ErrorPreview />;
   if (screen === "not-found") return <NotFound />;
   if (screen === "og") return <OgCard />;
+  if (screen === "goal-loading") return <GoalLoading />;
+  if (screen === "countdown-loading") return <CountdownLoading />;
+  if (screen === "brake-loading") return <BrakeLoading />;
+  if (screen === "brake-no-goal") return <BrakeNoGoal open={LAB_OPEN} />;
+  if (screen === "brake-error") return <BrakeLoadError retryHref="/drafts/lab?screen=brake-error" open={LAB_OPEN} />;
+  if (screen === "result-unsaved") return <BrakeResult minutes={405} note="이번 밤은 기록에 못 남겼어." />;
+  if (screen === "week-no-session") return <WeekNoSession />;
 
   // 서버 시각과 상관없이 같은 그림이 나오게 고정한 예시 밤 (22:14 지금, 01:00 마지노선, 07:00 기상)
   const at = (d: number, h: number, m: number) => new Date(2026, 11, d, h, m);
@@ -152,4 +166,11 @@ const SCREENS = [
   "error",
   "not-found",
   "og",
+  "goal-loading",
+  "countdown-loading",
+  "brake-loading",
+  "brake-no-goal",
+  "brake-error",
+  "result-unsaved",
+  "week-no-session",
 ];

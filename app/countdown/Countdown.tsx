@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { formatClock, formatDuration, formatKoreanTime, deadlineHHMM, sleepStatus, type Goal } from "@/lib/sleep";
 import { Duration } from "@/lib/ui/Duration";
 import { NightBar } from "@/lib/ui/NightBar";
+import { CountdownSkeleton } from "./CountdownSkeleton";
 
 /** S2: 1초마다 남은 수면시간과 마지노선까지 남은 시간을 다시 계산한다. */
 export function Countdown({ goal }: { goal: Goal }) {
@@ -15,8 +16,8 @@ export function Countdown({ goal }: { goal: Goal }) {
     return () => clearInterval(id);
   }, []);
 
-  // 첫 화면은 서버와 브라우저 시각이 다를 수 있어 숫자를 비워 둔다
-  if (!now) return <div className="countdown" aria-busy="true" />;
+  // 첫 화면은 서버와 브라우저 시각이 다를 수 있어 숫자 자리에 옅은 덩어리만 둔다 (불러오는 중과 같은 모양)
+  if (!now) return <CountdownSkeleton />;
 
   const s = sleepStatus(goal, now);
   const over = s.msToDeadline < 0;

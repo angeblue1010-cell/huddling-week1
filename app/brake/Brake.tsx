@@ -6,19 +6,9 @@ import { recordBrake, type BrakeApp } from "./actions";
 import { Duration } from "@/lib/ui/Duration";
 import { Dial } from "@/lib/ui/Dial";
 import { Check } from "@/lib/ui/Check";
+import { APP_LABEL, openTarget } from "./target";
 
 const PAUSE_SECONDS = 3;
-
-const APP_LABEL: Record<BrakeApp, string> = { instagram: "인스타그램", youtube: "유튜브", other: "앱" };
-const APP_SCHEME: Record<BrakeApp, string | null> = { instagram: "instagram://", youtube: "youtube://", other: null };
-
-/** 단축어 자동화에서 열렸을 때는 '통과' 단축어를 거쳐 앱을 연다. 바로 앱을 열면 자동화가 다시 브레이크를 띄운다. */
-function openTarget(app: BrakeApp, viaShortcut: boolean): string | null {
-  if (viaShortcut) {
-    return `shortcuts://run-shortcut?name=${encodeURIComponent("새벽 제동 통과")}&input=text&text=${app}`;
-  }
-  return APP_SCHEME[app];
-}
 
 type Phase = "choose" | "saving" | "held";
 
@@ -26,6 +16,7 @@ type Phase = "choose" | "saving" | "held";
 export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: BrakeApp; viaShortcut: boolean; preview?: boolean }) {
   const [left, setLeft] = useState(PAUSE_SECONDS);
   const [phase, setPhase] = useState<Phase>("choose");
+  const [saveFailed, setSaveFailed] = useState(false);
   // 서버(UTC)와 브라우저의 시각대가 달라서, 숫자는 브라우저 시각을 안 뒤에 채운다 (그 전에는 같은 높이의 빈칸)
   const [now, setNow] = useState<Date | null>(null);
   // 고리 채우기와 초 세기를 같은 순간에 시작한다. 서버가 그린 화면에서 미리 차오르기 시작하면 글자와 고리가 어긋난다
@@ -55,8 +46,17 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
   async function choose(choice: "hold" | "open") {
     if (phase !== "choose") return;
     setPhase("saving");
-    if (!preview) await recordBrake(app, choice, sleepLeft);
+    // 저장이 안 돼도 사람을 붙잡지 않는다: 내려놓기는 결과 화면으로, 열기는 그대로 앱으로
+    let saved = true;
+    if (!preview) {
+      try {
+        saved = (await recordBrake(app, choice, sleepLeft)).ok;
+      } catch {
+        saved = false;
+      }
+    }
     if (choice === "hold") {
+      setSaveFailed(!saved);
       setPhase("held");
       return;
     }
@@ -71,7 +71,7 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
 
   // 폰 내려놓기를 고른 뒤: 더 볼 것이 없는 전체 화면 한 문장만 남긴다
   if (phase === "held") {
-    return <BrakeResult minutes={sleepLeft} />;
+    return <BrakeResult minutes={sleepLeft} note={saveFailed ? "이번 밤은 기록에 못 남겼어." : undefined} />;
   }
 
   const waiting = left > 0;
@@ -117,8 +117,8 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
   );
 }
 
-/** 결과 화면: 버튼·링크 없이 한 문장. 방금 누른 버튼이 켜진 채로 남는다 */
-export function BrakeResult({ minutes }: { minutes: number }) {
+/** 결과 화면: 버튼·링크 없이 한 문장. 방금 누른 버튼이 켜진 채로 남는다. 저장이 안 됐으면 그 사실만 작게 */
+export function BrakeResult({ minutes, note }: { minutes: number; note?: string }) {
   return (
     <div className="result" role="status">
       <span className="brake-dial lit">
@@ -129,6 +129,7 @@ export function BrakeResult({ minutes }: { minutes: number }) {
       </span>
       <p className="title">잘 자.</p>
       <p className="lead">{formatDuration(minutes)} 지켰어.</p>
+      {note && <p className="caption">{note}</p>}
     </div>
   );
 }

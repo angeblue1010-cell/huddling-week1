@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { requireUserId } from "@/lib/auth";
+import { getUserId } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { WeekView, type WeekNight } from "./WeekView";
+import { WeekNoSession, WeekView, type WeekNight } from "./WeekView";
 
 export const metadata: Metadata = { title: "이번 주 기록" };
 
@@ -16,7 +16,8 @@ function nightDate(daysAgo: number): string {
 
 /** S4 주간 방어 기록: 지난 7일 밤 동안 멈춘 횟수와 지킨 수면시간 */
 export default async function WeekPage() {
-  await requireUserId();
+  // 권한 없음: 이 브라우저에 로그인(익명)이 없으면 기록을 볼 수 없다. 말없이 목표 정하기로 보내지 않고 이유를 말한다
+  if (!(await getUserId())) return <WeekNoSession />;
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("weekly_nights")

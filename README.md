@@ -4,7 +4,7 @@
 
 **실제 화면:** https://saebyeok-brake.vercel.app (폰 화면 기준, 컴퓨터로 열면 폰 틀 안에 뜸. 다크·라이트는 기기 설정을 따름)
 
-**랜딩:** https://saebyeok-brake.vercel.app/intro (처음 온 사람은 위 주소에서도 랜딩부터 보고, 목표를 정한 뒤에는 바로 카운트다운으로 갑니다. 이 주소는 언제든 랜딩)
+**랜딩:** https://saebyeok-brake.vercel.app (처음 온 사람은 바로 랜딩. 목표를 정한 뒤에 다시 보려면 https://saebyeok-brake.vercel.app/intro)
 
 ## 3주차: 브랜딩과 디자인 시스템
 
@@ -14,12 +14,12 @@
 |---|---|---|
 | 1. 무드 카드로 브랜드 방향 정하기 | 타겟 · 키워드 3개(담백한·또렷한·심플한) · 레퍼런스(Luma·Vercel) · 컬러 3개 · 글꼴(Pretendard) | [무드 카드 다섯 줄 · 무드보드 3장](docs/mood-card.md) |
 | 2. 디자인 규칙 쓰기 | 9가지 질문(여백·묶기·모서리·글자·숫자·주색·보조 버튼·있음/없음 표시·결과 알림)으로 고르고, 다크·라이트 토큰으로 정리 | [docs/design.md](docs/design.md) |
-| 3. 키 스크린 5개 + 랜딩 + 배포 | 키 스크린: 목표 정하기 · 카운트다운 · 3초 멈춤 · 결과 · 주간 기록 / 랜딩: 문제 한 줄 + 3초 화면 미리보기 + 세 단계 + 시작하기 | [배포 링크](https://saebyeok-brake.vercel.app) · [랜딩](https://saebyeok-brake.vercel.app/intro) · 아래 화면 |
+| 3. 키 스크린 5개 + 랜딩 + 배포 | 키 스크린: 목표 정하기 · 카운트다운 · 3초 멈춤 · 결과 · 주간 기록 / 랜딩: 첫 화면 + 핵심 기능 3개(움직이는 아이폰 목업) + 시작하기 한 번 더 | [배포 링크](https://saebyeok-brake.vercel.app) · [랜딩](https://saebyeok-brake.vercel.app/intro) · 아래 화면 |
 | 4. 빈 화면·오류 안내 챙기기 | 기록 없음 · 불러오기 실패 · 오류 · 없는 주소 · 불러오는 중 · 마지노선 넘김 · 입력 오류 | [안내 문구](docs/messages.md) |
 | 5. 처음 본 사람 1명 테스트 | 과제 5개와 관찰·질문 기록 칸 | [테스트 메모](docs/test-memo.md) (아직 진행 전) |
 
 - 부품과 모든 상태 화면은 실험실에서 로그인 없이 볼 수 있습니다: [/drafts/lab](https://saebyeok-brake.vercel.app/drafts/lab) (`?screen=brake`, `week-empty`, `error` 등)
-- 바뀐 결정: 다크·라이트 두 모드(D9), 처음 온 사람에게 랜딩(D10) → [docs/decisions.md](docs/decisions.md)
+- 바뀐 결정: 다크·라이트 두 모드(D9), 처음 온 사람에게 랜딩(D10), 랜딩 기능 3개·빠진 상태 화면 채우기(D11) → [docs/decisions.md](docs/decisions.md)
 
 ### 키 스크린 5개
 
@@ -33,11 +33,17 @@
 
 ![랜딩 전체, 다크·라이트](docs/screenshots/jarat-landing.jpg)
 
+![랜딩 PC 폭, 다크·라이트](docs/screenshots/jarat-landing-pc.jpg)
+
 ### 기다림·빈 화면·오류
 
 ![상태 화면, 라이트](docs/screenshots/jarat-states-light.jpg)
 
 ![상태 화면, 다크](docs/screenshots/jarat-states-dark.jpg)
+
+새로 채운 상태: 불러오는 중(목표 정하기 · 카운트다운 · 3초 멈춤), 3초 멈춤의 목표 없음 · 불러오기 실패(둘 다 '그래도 열기'로 원래 앱을 열 수 있음), 기록 저장 실패, 주간 기록 권한 없음.
+
+![새로 채운 상태 화면, 다크](docs/screenshots/jarat-states-new.jpg)
 
 ### 컴퓨터로 열면
 

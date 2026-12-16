@@ -1079,274 +1079,385 @@ form {
   stroke: var(--ink-1);
 }
 
-/* ── 랜딩 ── */
-.hero {
+/* ── 랜딩 (처음 온 사람만): 첫 화면 → 핵심 기능 3개 → 시작하기 한 번 더. 휴대폰은 위아래, PC는 글 왼쪽·목업 오른쪽 ── */
+.screen:has(.landing) {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.landing {
+  flex: 1;
   display: flex;
   flex-direction: column;
+}
+
+.l-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 var(--s5);
+}
+
+.l-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--s4);
-  padding-top: var(--s3);
+  padding-top: var(--s6);
+  padding-bottom: var(--s7);
 }
 
-.demo-card {
+.l-hero .title.hero {
+  margin-top: calc(var(--s2) * -1);
+}
+
+.l-hero .lead strong {
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.l-cta {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: 0;
-  padding: var(--s5) var(--s5) var(--s6);
+  gap: var(--s2);
+  margin-top: var(--s4);
 }
 
-.demo-card .pill {
+.l-feature {
+  display: grid;
+  gap: var(--s5);
+  padding-top: var(--s7);
+  padding-bottom: var(--s7);
+}
+
+.l-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+.l-copy .pill {
+  margin-bottom: var(--s1);
+}
+
+.l-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s4);
+  text-align: center;
+  padding-top: var(--s7);
+  padding-bottom: calc(var(--s7) + var(--s6));
+}
+
+.l-end .title {
+  margin-bottom: var(--s2);
+}
+
+@media (min-width: 880px) {
+  .l-wrap {
+    padding: 0 var(--s6);
+  }
+
+  .l-hero {
+    align-items: center;
+    text-align: center;
+    padding-top: 104px;
+    padding-bottom: 120px;
+  }
+
+  .l-hero .title.hero {
+    font-size: 56px;
+  }
+
+  .l-hero .lead {
+    font-size: 19px;
+  }
+
+  .l-cta {
+    align-self: center;
+  }
+
+  .l-cta .primary,
+  .l-end .primary {
+    width: 280px;
+  }
+
+  .l-feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 80px;
+    padding-top: 88px;
+    padding-bottom: 88px;
+  }
+
+  .l-copy .title {
+    font-size: 36px;
+  }
+
+  .l-copy .body {
+    font-size: 17px;
+  }
+
+  .l-end {
+    padding-top: 96px;
+    padding-bottom: 128px;
+  }
+
+  .l-end .title {
+    font-size: 36px;
+  }
+}
+
+/* ── 랜딩 아이폰 목업: 실제 화면(375×812)을 --k 배로 줄여 넣고, 아래 1/3은 잘라 2/3만 보인다 ── */
+.phone-stage {
+  --k: 0.656;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: calc(var(--s6) + (812px * var(--k) + 20px) * 2 / 3);
+  padding-top: var(--s6);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
+  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--card-edge), var(--card-shadow);
+}
+
+.phone {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(375px * var(--k) + 20px);
+  height: calc(812px * var(--k) + 20px);
+  padding: 10px;
+  border-radius: calc(56px * var(--k) + 10px);
+  background: #141416;
+  box-shadow: 0 0 0 1px rgba(var(--fg-rgb), 0.12), 0 24px 48px -28px rgba(0, 0, 0, 0.5);
+}
+
+.phone-screen {
+  position: relative;
+  width: calc(375px * var(--k));
+  height: calc(812px * var(--k));
+  overflow: hidden;
+  border-radius: calc(56px * var(--k));
+  background: var(--bg);
+}
+
+.phone-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 375px;
+  height: 812px;
+  transform: scale(var(--k));
+  transform-origin: 0 0;
+  overflow: hidden;
+  text-align: left;
+}
+
+.phone-island {
+  position: absolute;
+  top: calc(10px + 11px * var(--k));
+  left: 50%;
+  width: calc(122px * var(--k));
+  height: calc(35px * var(--k));
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+}
+
+.phone-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 32px 0 46px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink-1);
+}
+
+.phone-battery {
+  position: relative;
+  width: 25px;
+  height: 12px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
+}
+
+.phone-battery::after {
+  content: "";
+  position: absolute;
+  inset: 3px 8px 3px 3px;
+  border-radius: 1.5px;
+  background: var(--ink-1);
+}
+
+/* 목업 안 한 장면: 실제 화면과 같은 여백. 장면이 바뀔 때 0.3초 옆으로 민다 */
+.mock-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s6);
+  padding: 54px var(--s5) 0;
+  background: radial-gradient(90% 36% at 50% 0%, var(--moonlight), transparent 70%), var(--bg);
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+
+.mock-screen.off-right {
+  transform: translateX(100%);
+}
+
+.mock-screen.off-left {
+  transform: translateX(-28%);
+  opacity: 0;
+}
+
+.mock-screen.instant,
+.mock-fill.instant {
+  transition: none;
+}
+
+.mock-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.mock-goal {
+  gap: var(--s5);
+  padding-top: 70px;
+}
+
+.mock-goal .mock-form {
+  gap: var(--s4);
+}
+
+/* 3초 멈춤 목업: 2/3만 보이므로 고리를 숫자 바로 아래로 올린다 */
+.phone-canvas .brake {
+  padding-top: var(--s2);
+}
+
+.phone-canvas .brake-button {
+  margin: var(--s5) 0 auto;
+}
+
+.mock-result {
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--s2);
+  padding-top: 150px;
+  text-align: center;
+  opacity: 0;
+}
+
+.mock-result.show {
+  opacity: 1;
+}
+
+.mock-result .brake-dial {
   margin-bottom: var(--s5);
 }
 
-.demo-card .display.sm {
-  margin: var(--s2) 0 var(--s6);
-}
-
-.demo-button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s3);
-}
-
-.demo-label {
-  display: grid;
-  justify-items: center; /* 길이가 다른 글자도 버튼 가운데에 */
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.demo-label > span {
-  grid-area: 1 / 1;
+/* 고리 칸 채우기: 한 칸에 1초 (실제 화면과 같은 속도) */
+.mock-fill {
+  stroke: var(--ink-1);
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
   opacity: 0;
-  color: var(--ink-3);
+  transition: stroke-dashoffset 1s linear, opacity 0.05s linear;
 }
 
-/* 미리보기는 저절로 6초를 되풀이: 0.4초 쉬고 → 세 칸이 1초씩 → 켜짐 → 2초 유지 → 처음으로.
-   움직임을 끄면 다 찬 고리와 켜진 버튼으로 멈춰 있다 */
-.demo-core {
-  background: var(--mint);
-  color: var(--on-mint);
-  box-shadow: 0 0 0 10px var(--mint-halo), 0 18px 52px -14px var(--mint-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  animation: demo-core 6s linear infinite both;
-}
-
-/* 글자도 진짜 화면처럼 3 → 2 → 1초, 켜지면 '폰 내려놓기'. 움직임을 끄면 '폰 내려놓기'만 보인다 */
-.demo-label .w3 {
-  animation: demo-w3 6s linear infinite both;
-}
-
-.demo-label .w2 {
-  animation: demo-w2 6s linear infinite both;
-}
-
-.demo-label .w1 {
-  animation: demo-w1 6s linear infinite both;
-}
-
-.demo-label .go {
+.mock-fill.on {
+  stroke-dashoffset: 0;
   opacity: 1;
-  color: var(--ink-1);
-  animation: demo-go 6s linear infinite both;
 }
 
-.dial.demo .f0 {
-  animation: demo-f0 6s linear infinite both;
+/* 누르는 손가락: 눌린 것은 살짝 작아지고, 옅은 원이 0.35초 퍼졌다 사라진다 */
+.phone-canvas .tapping {
+  position: relative;
+  transform: scale(0.94);
+  transition: transform 0.12s var(--ease);
 }
 
-.dial.demo .f1 {
-  animation: demo-f1 6s linear infinite both;
+.phone-canvas .tapping::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: rgba(var(--fg-rgb), 0.24);
+  animation: mock-tap 0.35s var(--ease) both;
 }
 
-.dial.demo .f2 {
-  animation: demo-f2 6s linear infinite both;
+.phone-canvas .brake-dial.tapping::after {
+  width: 120px;
+  height: 120px;
+  margin: -60px 0 0 -60px;
 }
 
-@keyframes demo-f0 {
-  0%,
-  6.6% {
-    stroke-dashoffset: 1;
+@keyframes mock-tap {
+  from {
+    transform: scale(0.3);
     opacity: 0;
-  }
-  7.4% {
-    opacity: 1;
-  }
-  23.3% {
-    stroke-dashoffset: 0;
-  }
-  88% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  96%,
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-
-@keyframes demo-f1 {
-  0%,
-  23.3% {
-    stroke-dashoffset: 1;
-    opacity: 0;
-  }
-  24.1% {
-    opacity: 1;
   }
   40% {
-    stroke-dashoffset: 0;
-  }
-  88% {
-    stroke-dashoffset: 0;
     opacity: 1;
   }
-  96%,
-  100% {
-    stroke-dashoffset: 0;
+  to {
+    transform: scale(1.15);
     opacity: 0;
   }
 }
 
-@keyframes demo-f2 {
-  0%,
-  40% {
-    stroke-dashoffset: 1;
+/* 바뀐 숫자는 아래에서 0.3초 올라오고, 새로 쌓인 밤은 톡 튀어나온다 */
+.mock-swap {
+  display: inline-block;
+  animation: mock-swap 0.3s var(--ease) both;
+}
+
+@keyframes mock-swap {
+  from {
     opacity: 0;
-  }
-  40.8% {
-    opacity: 1;
-  }
-  56.6% {
-    stroke-dashoffset: 0;
-  }
-  88% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  96%,
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
+    transform: translateY(0.3em);
   }
 }
 
-@keyframes demo-core {
-  0%,
-  56.6% {
-    background: var(--surface-2);
-    color: var(--ink-4);
-    box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent, inset 0 0 0 0 transparent;
-  }
-  59%,
-  88% {
-    background: var(--mint);
-    color: var(--on-mint);
-    box-shadow: 0 0 0 10px var(--mint-halo), 0 18px 52px -14px var(--mint-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  }
-  96%,
-  100% {
-    background: var(--surface-2);
-    color: var(--ink-4);
-    box-shadow: 0 0 0 0 transparent, 0 0 0 0 transparent, inset 0 0 0 0 transparent;
-  }
-}
-
-@keyframes demo-w3 {
-  0%,
-  23.2% {
-    opacity: 1;
-  }
-  23.3%,
-  93.9% {
-    opacity: 0;
-  }
-  94%,
-  100% {
-    opacity: 1;
-  }
-}
-
-@keyframes demo-w2 {
-  0%,
-  23.2% {
-    opacity: 0;
-  }
-  23.3%,
-  39.9% {
-    opacity: 1;
-  }
-  40%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes demo-w1 {
-  0%,
-  39.9% {
-    opacity: 0;
-  }
-  40%,
-  56.5% {
-    opacity: 1;
-  }
-  56.6%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes demo-go {
-  0%,
-  56.5% {
-    opacity: 0;
-  }
-  56.6%,
-  93.9% {
-    opacity: 1;
-  }
-  94%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.promise {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
-  padding-top: var(--s3);
-}
-
-.steps {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.step {
+.mock-pop {
   display: grid;
-  grid-template-columns: 36px 1fr;
-  column-gap: var(--s3);
-  padding: var(--s4) 0;
-  border-top: 1px solid var(--hairline);
+  animation: mock-pop 0.35s var(--ease) both;
 }
 
-.step:last-child {
-  border-bottom: 1px solid var(--hairline);
+@keyframes mock-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.15);
+  }
 }
 
-.step-num {
-  padding-top: 2px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-3);
-}
-
-.step .row-main {
-  gap: var(--s1);
+@media (min-width: 880px) {
+  .phone-stage {
+    --k: 0.76;
+    padding-top: var(--s7);
+    height: calc(var(--s7) + (812px * var(--k) + 20px) * 2 / 3);
+  }
 }
 
 /* ── 링크 미리보기 이미지(1200×630)를 찍는 판: 실험실 ?screen=og. 두 모드와 상관없이 밤 바탕 ── */
@@ -1464,24 +1575,25 @@ form {
 
 /* ── 컴퓨터 화면: 폰 크기 틀 안에 띄운다. 넓은 바탕에 좁은 기둥만 덩그러니 있지 않게 ── */
 @media (min-width: 880px) and (min-height: 720px) and (hover: hover) and (pointer: fine) {
-  html,
-  body {
+  /* 랜딩은 틀 없이 넓게 쓴다 (글 왼쪽 · 목업 오른쪽) */
+  html:not(:has(.landing)),
+  body:not(:has(.landing)) {
     height: 100%;
     background: var(--desk);
   }
 
-  body {
+  body:not(:has(.landing)) {
     overflow: hidden;
     display: grid;
     place-items: center;
   }
 
   /* 달빛은 틀 안 위쪽에 깐다 */
-  body::before {
+  body:not(:has(.landing))::before {
     display: none;
   }
 
-  .screen:not(:has(.og)) {
+  .screen:not(:has(.og, .landing)) {
     width: 400px;
     max-width: none;
     height: min(860px, calc(100dvh - 80px));

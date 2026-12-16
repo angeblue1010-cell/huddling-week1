@@ -1,6 +1,18 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getUserId } from "@/lib/auth";
 import { Landing } from "./Landing";
+
+const TITLE = "자랏 · 앱 열기 전, 딱 3초";
+const DESCRIPTION = "잠 못 드는 20–30대를 위해. 인스타·유튜브를 열기 전에 딱 3초 멈춰서, 지금 자면 몇 시간 잘 수 있는지 보여 주는 앱.";
+
+// 링크를 공유하면 보이는 제목·설명. 미리보기 이미지는 app/opengraph-image.png
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/", siteName: "자랏", locale: "ko_KR", type: "website" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
 
 /** 처음 온 사람은 랜딩, 이미 목표를 정한 사람은 바로 카운트다운으로 */
 export default async function Home() {

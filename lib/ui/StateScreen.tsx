@@ -34,11 +34,17 @@ export function StateScreen({
         {(action || secondary) && (
           <div className="actions">
             {action}
-            {secondary && (
-              <Link href={secondary.href} className="text-button">
-                {secondary.label}
-              </Link>
-            )}
+            {secondary &&
+              (secondary.href.startsWith("/") ? (
+                <Link href={secondary.href} className="text-button">
+                  {secondary.label}
+                </Link>
+              ) : (
+                // 앱 주소(instagram:// 같은)는 화면 안 이동이 아니라 그대로 연다
+                <a href={secondary.href} className="text-button">
+                  {secondary.label}
+                </a>
+              ))}
           </div>
         )}
       </div>

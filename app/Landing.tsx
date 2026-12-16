@@ -1,76 +1,83 @@
 import Link from "next/link";
-import { Duration } from "@/lib/ui/Duration";
-import { Dial } from "@/lib/ui/Dial";
-import { Check } from "@/lib/ui/Check";
-import { TopBar, Wordmark } from "@/lib/ui/TopBar";
+import { NavLink, TopBar, Wordmark } from "@/lib/ui/TopBar";
+import { BrakeDemo, GoalDemo, WeekDemo } from "./landing/Demos";
 
-const STEPS = [
-  { title: "일어날 시각을 정해", body: "늦어도 누울 시각이 나와." },
-  { title: "앱을 열면 3초 멈춰", body: "지금 자면 몇\u00a0시간 자는지 보여 줘." },
-  { title: "내려놓은 밤이 쌓여", body: "한 주에 몇 번 멈췄는지 봐." },
+/**
+ * 핵심 기능 3개. 순서는 docs/slices.md의 흐름: S1 목표 정하기 → S3 3초 멈춤 → S4 주간 기록.
+ * S2 카운트다운(지금 자면 N시간)은 2번 화면의 숫자와 3번 목업의 첫 장면으로 보여 준다.
+ * 라벨은 slices.md의 '누가, 언제'. 설명은 두 줄로 끊어 둔다.
+ */
+const FEATURES = [
+  {
+    who: "처음 연 날",
+    title: "일어날 시각만 정하면 돼",
+    body: ["기상 시각과 최소 수면시간을 고르면", "늦어도 누울 마지노선이 바로 나와."],
+    Demo: GoalDemo,
+  },
+  {
+    who: "밤, 인스타·유튜브를 열 때",
+    title: "열기 전에 딱 3초 멈춰",
+    body: ["3초 동안 지금 자면 몇 시간인지만 보여.", "내려놓을지 열지는 그다음에 네가 골라."],
+    Demo: BrakeDemo,
+  },
+  {
+    who: "낮, 한 주를 돌아볼 때",
+    title: "내려놓은 밤이 쌓여",
+    body: ["한 주에 몇 번 멈췄는지, 그 덕에", "지킨 잠이 평균 몇 시간인지 보여 줘."],
+    Demo: WeekDemo,
+  },
 ];
 
-/** 처음 온 사람에게 보이는 첫 화면. 핵심 버튼은 '시작하기' 하나 */
+/** 처음 온 사람에게 보이는 랜딩: 첫 화면 → 핵심 기능 3개 → 시작하기 한 번 더. 제목(h1)은 첫 화면에 하나 */
 export function Landing() {
   return (
-    <div className="page docked landing">
-      <TopBar left={<Wordmark href={null} />} right={<span className="caption">수면 제동 장치</span>} />
+    <div className="landing">
+      <div className="l-wrap">
+        <TopBar left={<Wordmark href={null} />} right={<NavLink href="/goal">시작하기</NavLink>} />
+      </div>
 
-      <header className="hero rise">
+      <header className="l-hero l-wrap rise">
+        <p className="eyebrow">잠 못 드는 20–30대를 위해</p>
         <h1 className="title hero">
           자려고 누웠는데
           <br />
           또 폰 보고 있지?
         </h1>
-        <p className="lead">인스타·유튜브 열기 전, 딱 3초 멈춰 세워.</p>
+        <p className="lead">
+          <strong>자랏</strong>은 인스타·유튜브를 열기 전에 딱 3초 멈춰서,
+          <br />
+          지금 자면 몇&nbsp;시간 잘 수 있는지 보여 주는 앱이야.
+        </p>
+        <div className="l-cta">
+          <Link href="/goal" className="primary">
+            시작하기
+          </Link>
+          <p className="caption">가입 없이 1분 · 이메일도 안 받아</p>
+        </div>
       </header>
 
-      {/* 실제 3초 멈춤 화면을 줄인 그림: 세 칸이 1초씩 차고, 버튼이 켜지는 6초를 되풀이한다 */}
-      <figure className="card demo-card rise" aria-label="3초 멈춤 화면 미리보기: 인스타그램 열기 전에, 지금 자면 6시간 46분 잘 수 있어">
-        <span className="pill">인스타그램 열기 전에</span>
-        <p className="eyebrow">지금 자면</p>
-        <p className="display sm">
-          <Duration minutes={406} />
-        </p>
-        <span className="demo-button" aria-hidden="true">
-          <span className="brake-dial sm">
-            <Dial mode="demo" />
-            <span className="brake-core demo-core">
-              <Check size={34} weight={2.4} />
-            </span>
-          </span>
-          <span className="demo-label">
-            <span className="w3">3초만 기다려</span>
-              <span className="w2">2초만 기다려</span>
-              <span className="w1">1초만 기다려</span>
-            <span className="go">폰 내려놓기</span>
-          </span>
-        </span>
-      </figure>
+      {FEATURES.map(({ who, title, body, Demo }) => (
+        <section key={title} className="l-feature l-wrap">
+          <div className="l-copy">
+            <p className="pill">{who}</p>
+            <h2 className="title">{title}</h2>
+            <p className="body">
+              {body[0]}
+              <br />
+              {body[1]}
+            </p>
+          </div>
+          <Demo />
+        </section>
+      ))}
 
-      <section className="promise rise">
-        <h2 className="title">막지 않고, 세운다.</h2>
-        <p className="body">앱을 막지 않아. 열 때마다 3초만 세우고, 지금 자면 몇&nbsp;시간 잘 수 있는지 보여 줘. 그다음은 네가 골라.</p>
-      </section>
-
-      <ol className="steps rise">
-        {STEPS.map((s, i) => (
-          <li key={s.title} className="step">
-            <span className="step-num">{String(i + 1).padStart(2, "0")}</span>
-            <div className="row-main">
-              <p className="heading">{s.title}</p>
-              <p className="caption">{s.body}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      <div className="dock">
+      <section className="l-end l-wrap">
+        <h2 className="title">오늘 밤부터, 딱 3초만.</h2>
         <Link href="/goal" className="primary">
           시작하기
         </Link>
-        <p className="caption">가입 없이 1분</p>
-      </div>
+        <p className="caption">가입 없이 1분 · 이메일도 안 받아</p>
+      </section>
     </div>
   );
 }

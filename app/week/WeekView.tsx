@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { NavLink, TopBar } from "@/lib/ui/TopBar";
 import { Duration } from "@/lib/ui/Duration";
 import { Mark, type NightState } from "@/lib/ui/Mark";
@@ -40,6 +41,22 @@ function subText(n: WeekNight): string {
   if (n.holds > 0) out.push(`내려놓음 ${n.holds}번`);
   if (n.opens > 0) out.push(`열기 ${n.opens}번`);
   return out.join(" · ");
+}
+
+/** 권한 없음: 이 브라우저에는 로그인이 없어 기록을 볼 수 없을 때. 기록은 처음 시작한 브라우저에만 남는다 */
+export function WeekNoSession() {
+  return (
+    <StateScreen
+      kind="empty"
+      title="이 브라우저엔 기록이 없어."
+      body="기록은 처음 시작한 브라우저에만 남아. 거기서 열거나, 여기서 새로 시작해 줘."
+      action={
+        <Link href="/goal" className="primary">
+          새로 시작하기
+        </Link>
+      }
+    />
+  );
 }
 
 /**
