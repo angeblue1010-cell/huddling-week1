@@ -6,7 +6,7 @@ import { TopBar, Wordmark } from "@/lib/ui/TopBar";
 
 const STEPS = [
   { title: "일어날 시각을 정해", body: "늦어도 누울 시각이 나와." },
-  { title: "앱을 열면 3초 멈춰", body: "지금 자면 몇 시간 자는지 보여 줘." },
+  { title: "앱을 열면 3초 멈춰", body: "지금 자면 몇&nbsp;시간 자는지 보여 줘." },
   { title: "내려놓은 밤이 쌓여", body: "한 주에 몇 번 멈췄는지 봐." },
 ];
 
@@ -50,7 +50,7 @@ export function Landing() {
 
       <section className="promise rise">
         <h2 className="title">막지 않고, 세운다.</h2>
-        <p className="body">앱을 막지 않아. 열 때마다 3초만 세우고, 지금 자면 몇 시간 잘 수 있는지 보여 줘. 그다음은 네가 골라.</p>
+        <p className="body">앱을 막지 않아. 열 때마다 3초만 세우고, 지금 자면 몇&nbsp;시간 잘 수 있는지 보여 줘. 그다음은 네가 골라.</p>
       </section>
 
       <ol className="steps rise">

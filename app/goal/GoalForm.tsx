@@ -5,7 +5,6 @@ import { saveGoal, type GoalState } from "./actions";
 import { deadlineHHMM, formatDuration, formatKoreanTime, toHHMM, toMinutes } from "@/lib/sleep";
 import { SubmitButton } from "@/lib/ui/SubmitButton";
 import { Duration, KoreanTime } from "@/lib/ui/Duration";
-import { NightBar } from "@/lib/ui/NightBar";
 
 const WAKE_STEP = 15; // 기상 시각은 15분씩
 const SLEEP_STEP = 30; // 최소 수면시간은 30분씩, 4~9시간
@@ -82,7 +81,6 @@ export function GoalForm({ initial }: { initial: { wakeTime: string; minSleepMin
           </p>
           <p className="caption">이때 누워야 {formatDuration(minSleep)} 자.</p>
         </div>
-        <NightBar mode="plan" deadline={deadline} wake={wakeTime} minSleepMinutes={minSleep} />
       </section>
 
       <div className="dock">

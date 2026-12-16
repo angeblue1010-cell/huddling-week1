@@ -103,9 +103,6 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
       <section className="stack">
         <h2 className="eyebrow">밤 타임라인</h2>
         <div className="card">
-          <NightBar mode="plan" deadline="01:00" wake="07:00" minSleepMinutes={360} />
-        </div>
-        <div className="card">
           <NightBar mode="live" now={at(16, 22, 14)} deadline={at(17, 1, 0)} wake={at(17, 7, 0)} />
         </div>
         <div className="card">
