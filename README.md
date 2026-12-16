@@ -31,6 +31,14 @@
 
 ![상태 화면, 다크](docs/screenshots/jarat-states-dark.jpg)
 
+### 컴퓨터로 열면
+
+폭이 넓은 화면에서는 폰 틀 안에 띄운다.
+
+![컴퓨터 화면, 라이트](docs/screenshots/jarat-desktop-light.jpg)
+
+![컴퓨터 화면, 다크](docs/screenshots/jarat-desktop-dark.jpg)
+
 ## 2주차: 버티컬 슬라이스 MVP
 
 | 문서 | 내용 |
