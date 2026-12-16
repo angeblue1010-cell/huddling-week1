@@ -68,7 +68,7 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
             다시 불러오기
           </a>
         }
-        secondary={{ href: "/countdown", label: "카운트다운으로" }}
+        // 돌아가는 길은 위 줄 '지금 자면' 하나로 충분하다 (같은 곳으로 가는 링크를 두 번 두지 않는다)
         top={<TopBar left={BACK} />}
       />
     );

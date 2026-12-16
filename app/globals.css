@@ -30,6 +30,8 @@
   --card-shadow: 0 0 0 transparent;
   --mint-glow: rgba(110, 223, 224, 0.4);
   --mint-halo: rgba(110, 223, 224, 0.09);
+  --desk: #000000; /* 컴퓨터 화면에서 틀 바깥 */
+  --frame-edge: rgba(var(--fg-rgb), 0.1);
 
   /* 간격 7단 */
   --s1: 4px;
@@ -66,6 +68,8 @@
     --card-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 10px 28px -14px rgba(10, 10, 10, 0.1);
     --mint-glow: rgba(30, 150, 152, 0.32);
     --mint-halo: rgba(110, 223, 224, 0.22);
+    --desk: #e6e6e6;
+    --frame-edge: rgba(var(--fg-rgb), 0.06);
   }
 }
 
@@ -1455,6 +1459,46 @@ form {
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+/* ── 컴퓨터 화면: 폰 크기 틀 안에 띄운다. 넓은 바탕에 좁은 기둥만 덩그러니 있지 않게 ── */
+@media (min-width: 880px) and (min-height: 720px) and (hover: hover) and (pointer: fine) {
+  html,
+  body {
+    height: 100%;
+    background: var(--desk);
+  }
+
+  body {
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  /* 달빛은 틀 안 위쪽에 깐다 */
+  body::before {
+    display: none;
+  }
+
+  .screen:not(:has(.og)) {
+    width: 400px;
+    max-width: none;
+    height: min(860px, calc(100dvh - 80px));
+    min-height: 0;
+    margin: 0;
+    padding-top: var(--s3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    border-radius: 44px;
+    background: radial-gradient(120% 50% at 50% 0%, var(--moonlight), transparent 70%) no-repeat, var(--bg);
+    box-shadow: 0 0 0 1px var(--frame-edge), 0 2px 4px rgba(0, 0, 0, 0.03), 0 28px 56px -28px rgba(0, 0, 0, 0.22);
+    contain: paint; /* 결과 화면(position: fixed)이 틀 안에 머물게 */
+  }
+
+  .screen::-webkit-scrollbar {
+    display: none;
   }
 }
 
