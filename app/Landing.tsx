@@ -6,7 +6,7 @@ import { TopBar, Wordmark } from "@/lib/ui/TopBar";
 
 const STEPS = [
   { title: "일어날 시각을 정해", body: "늦어도 누울 시각이 나와." },
-  { title: "앱을 열면 3초 멈춰", body: "지금 자면 몇&nbsp;시간 자는지 보여 줘." },
+  { title: "앱을 열면 3초 멈춰", body: "지금 자면 몇\u00a0시간 자는지 보여 줘." },
   { title: "내려놓은 밤이 쌓여", body: "한 주에 몇 번 멈췄는지 봐." },
 ];
 
