@@ -45,7 +45,10 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
     };
   }, []);
 
-  const sleepLeft = sleepStatus(goal, now).sleepLeftMinutes;
+  const status = sleepStatus(goal, now);
+  const sleepLeft = status.sleepLeftMinutes;
+  // 마지노선을 넘겼으면 카운트다운과 같은 말: 숫자는 흐리게, '밖에 못 자.'
+  const over = status.msToDeadline < 0;
 
   async function choose(choice: "hold" | "open") {
     if (phase !== "choose") return;
@@ -80,10 +83,10 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
         <p className="pill">{APP_LABEL[app]} 열기 전에</p>
         <div className="hero-num center">
           <p className="eyebrow">지금 자면</p>
-          <p className="display">
+          <p className={over ? "display dim" : "display"}>
             <Duration minutes={sleepLeft} />
           </p>
-          <p className="lead">잘 수 있어.</p>
+          <p className="lead">{over ? "밖에 못 자." : "잘 수 있어."}</p>
         </div>
       </div>
 

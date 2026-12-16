@@ -5,7 +5,7 @@ import { getGoal } from "@/lib/goal";
 import { Brake } from "./Brake";
 import type { BrakeApp } from "./actions";
 
-export const metadata: Metadata = { title: "잠깐" };
+export const metadata: Metadata = { title: "3초 멈춤" };
 
 /**
  * S3 3초 멈춤 브레이크.
