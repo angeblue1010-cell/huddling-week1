@@ -3,6 +3,7 @@ import { WeekView, type WeekNight } from "@/app/week/WeekView";
 import { Duration } from "@/lib/ui/Duration";
 import { Mark } from "@/lib/ui/Mark";
 import { Countdown } from "@/app/countdown/Countdown";
+import { CountdownNav } from "@/app/countdown/CountdownNav";
 import { Brake, BrakeResult } from "@/app/brake/Brake";
 import { Landing } from "@/app/Landing";
 import { ErrorPreview } from "./ErrorPreview";
@@ -37,6 +38,7 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
     return (
       <div className="page center">
         <Countdown goal={SAMPLE_GOAL} />
+        <CountdownNav />
       </div>
     );
   }
@@ -45,6 +47,7 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
     return (
       <div className="page center">
         <CountdownOverPreview />
+        <CountdownNav />
       </div>
     );
   }
