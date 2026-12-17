@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { deadlineHHMM, deadlineName, deadlineReminder, formatDuration, formatKoreanTime, sleepStatus, type Goal } from "@/lib/sleep";
@@ -8,6 +8,7 @@ import { recordBrake, type BrakeApp, type BrakeChoice } from "./actions";
 import { Clock, Duration, KoreanTime } from "@/lib/ui/Duration";
 import { Dial } from "@/lib/ui/Dial";
 import { Check } from "@/lib/ui/Check";
+import { land, takeOff, type Flight } from "@/lib/ui/motion";
 import { APP_LABEL, openTarget } from "./target";
 import { useStaleReturn } from "./useStaleReturn";
 
@@ -20,7 +21,7 @@ const SAVE_WAIT_MS = 600; // '그래도 열기'가 기록을 기다리는 시간
 const OPENING_MS = 2000; // 앱으로 넘어갈 시간. 그래도 이 화면이면(앱이 없거나 막혔으면) 다시 고를 수 있게 한다
 
 /** 내려놓은 순간의 값. 결과 화면을 켜 둔 채 시간이 흘러도 "7시간 49분 지켰어요."가 줄어들지 않는다 */
-type Held = { minutes: number; day: boolean };
+type Held = { minutes: number; day: boolean; from?: Flight };
 
 /**
  * preview: 기록을 저장하지 않고 앱도 열지 않는다 (디자인 실험실, '3초 화면 먼저 보기').
@@ -42,12 +43,14 @@ export function Brake({
   preview?: boolean;
   exit?: string;
   sample?: Date;
-  onChoose?: (choice: BrakeChoice) => void;
+  onChoose?: (choice: BrakeChoice, from?: Flight) => void;
 }) {
   const router = useRouter();
   const [left, setLeft] = useState(PAUSE_SECONDS);
   const [opening, setOpening] = useState(false);
   const [held, setHeld] = useState<Held | null>(null);
+  const [handed, setHanded] = useState(false); // 튜토리얼이 이어받았다
+  const dial = useRef<HTMLSpanElement>(null);
   const [saveFailed, setSaveFailed] = useState(false);
   const openLogged = useRef(false);
   // 서버(UTC)와 브라우저의 시각대가 달라서, 숫자는 브라우저 시각을 안 뒤에 채운다 (그 전에는 같은 높이의 빈칸)
@@ -82,6 +85,10 @@ export function Brake({
   // 한참 뒤에 이 탭으로 돌아오면 지나간 3초 화면 대신 지금 볼 화면으로 보낸다
   useStaleReturn(goal, !preview);
 
+  const waiting = left > 0;
+  // 고른 뒤: 이 화면의 글자는 물러나고, 누른 버튼만 결과 화면의 자리로 옮겨 간다
+  const gone = handed || held !== null;
+
   /** 기록을 남긴다. 한 번 안 되면 잠깐 뒤에 한 번 더 해 본다 */
   async function save(choice: BrakeChoice): Promise<boolean> {
     if (preview) return true;
@@ -96,18 +103,25 @@ export function Brake({
     return false;
   }
 
+  function handOver(choice: BrakeChoice, from?: Flight) {
+    setHanded(true);
+    onChoose?.(choice, from);
+  }
+
   // 누르는 순간 바로 결과를 보여 준다. 저장은 뒤에서 하고, 끝내 안 됐을 때만 결과 화면에 작게 알린다
+  // 3초가 덜 찼을 때는 버튼이 얕게 눌리기만 한다 (aria-disabled)
   function hold() {
-    if (onChoose) return onChoose("hold");
-    if (held || opening) return;
-    setHeld({ minutes: sleepLeft, day });
+    if (waiting || opening || gone) return;
+    const from = dial.current ? takeOff(dial.current) : undefined;
+    if (onChoose) return handOver("hold", from);
+    setHeld({ minutes: sleepLeft, day, from });
     void save("hold").then((ok) => setSaveFailed(!ok));
   }
 
   // 저장이 느려도 사람을 붙잡지 않는다: 잠깐만 기다렸다가 앱을 연다
   async function open() {
-    if (onChoose) return onChoose("open");
-    if (held || opening) return;
+    if (waiting || opening || gone) return;
+    if (onChoose) return handOver("open", dial.current ? takeOff(dial.current) : undefined);
     if (preview) {
       if (exit) router.push(exit);
       return;
@@ -124,55 +138,68 @@ export function Brake({
     window.setTimeout(() => setOpening(false), OPENING_MS);
   }
 
-  // 폰 내려놓기를 고른 뒤: 더 볼 것이 없는 전체 화면 한 문장만 남긴다
-  if (held) {
-    const note = saveFailed ? "이번 밤은 기록에 못 남겼어요." : undefined;
-    return <BrakeResult {...(held.day ? { reminder: deadlineReminder(goal) } : { minutes: held.minutes })} note={note} exit={exit} />;
-  }
-
-  const waiting = left > 0;
   // 칸마다 1초 동안 차오른다: 0초에 첫 칸, 1초에 둘째 칸, 2초에 셋째 칸이 차오르기 시작해 3초에 다 찬다
   const started = ticking ? Math.min(PAUSE_SECONDS, PAUSE_SECONDS - left + 1) : 0;
 
   return (
-    <div className="brake">
-      <div className="brake-top rise">
-        <p className="pill">{APP_LABEL[app]} 열기 전에</p>
-        <div className="hero-num center">
-          <p className="eyebrow">{status ? (day ? deadlineName(goal) : "지금 자면") : "\u00a0"}</p>
-          <p className={over ? "display dim" : "display"}>
-            {status ? day ? <KoreanTime text={deadline} /> : <Duration minutes={sleepLeft} /> : "\u00a0"}
-          </p>
-          <p className="lead">
-            {status ? (day ? `이때 누우면 ${formatDuration(goal.minSleepMinutes)} 자요.` : over ? "밖에 못 자요." : "잘 수 있어요.") : "\u00a0"}
-          </p>
+    <>
+      <div className={gone ? "brake leaving" : "brake"} inert={gone}>
+        <div className="brake-top rise">
+          <p className="pill">{APP_LABEL[app]} 열기 전에</p>
+          <div className="hero-num center">
+            <p className="eyebrow">{status ? (day ? deadlineName(goal) : "지금 자면") : "\u00a0"}</p>
+            <p className={over ? "display dim" : "display"}>
+              {status ? day ? <KoreanTime text={deadline} /> : <Duration minutes={sleepLeft} /> : "\u00a0"}
+            </p>
+            <p className="lead">
+              {status ? (day ? `이때 누우면 ${formatDuration(goal.minSleepMinutes)} 자요.` : over ? "밖에 못 자요." : "잘 수 있어요.") : "\u00a0"}
+            </p>
+          </div>
         </div>
-      </div>
 
-      {/* 3초 고리가 곧 버튼 테두리다. 세 칸이 다 차면 가운데가 민트로 켜지고, 그때부터 누를 수 있다 */}
-      <button
-        type="button"
-        className={waiting ? "brake-button" : "brake-button ready"}
-        onClick={hold}
-        disabled={waiting}
-      >
-        <span className="brake-dial">
-          <Dial started={started} />
-          <span className="brake-core">
-            <Check size={52} weight={2.4} />
+        {/* 3초 고리가 곧 버튼 테두리다. 세 칸이 다 차면 가운데가 민트로 켜지고, 그때부터 누를 수 있다 */}
+        <button
+          type="button"
+          className={waiting ? "brake-button" : "brake-button ready"}
+          onClick={hold}
+          aria-disabled={waiting || undefined}
+        >
+          <span className="brake-dial" ref={dial}>
+            <Dial started={started} />
+            <span className="brake-core">
+              <Check size={52} weight={2.4} />
+            </span>
           </span>
-        </span>
-        <span key={waiting ? "wait" : "go"} className={waiting ? "brake-label" : "brake-label swap up"}>
-          {waiting ? `${left}초만 기다려요` : "폰 내려놓기"}
-        </span>
-      </button>
+          <span key={waiting ? "wait" : "go"} className={waiting ? "brake-label" : "brake-label swap up"}>
+            {waiting ? `${left}초만 기다려요` : "폰 내려놓기"}
+          </span>
+        </button>
 
-      {/* 숨기지 않지만 작게. 3초 동안은 보이지 않는다 */}
-      <button type="button" className="text-button" onClick={open} disabled={waiting} aria-busy={opening || undefined}>
-        {opening ? "여는 중…" : "그래도 열기"}
-      </button>
-    </div>
+        {/* 숨기지 않지만 작게. 3초 동안은 보이지 않는다 */}
+        <button type="button" className="text-button" onClick={open} disabled={waiting} aria-busy={opening || undefined}>
+          {opening ? "여는 중…" : "그래도 열기"}
+        </button>
+      </div>
+      {/* 폰 내려놓기를 고른 뒤: 더 볼 것이 없는 전체 화면 한 문장만 남긴다 */}
+      {held && (
+        <BrakeResult
+          {...(held.day ? { reminder: deadlineReminder(goal) } : { minutes: held.minutes })}
+          note={saveFailed ? "이번 밤은 기록에 못 남겼어요." : undefined}
+          exit={exit}
+          from={held.from}
+        />
+      )}
+    </>
   );
+}
+
+/** 3초 버튼을 누른 자리(from)에서 이 자리로 옮겨 온다. 튜토리얼의 끝 화면도 같이 쓴다 */
+export function useLanding(from?: Flight) {
+  const dial = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    if (from && dial.current) land(dial.current, from);
+  }, [from]);
+  return dial;
 }
 
 /**
@@ -180,9 +207,11 @@ export function Brake({
  * 고리가 1초에 한 칸씩 꺼지고 화면도 검게 꺼진다 (globals.css '불 끄기'). 저장이 안 됐으면 그 사실만 작게.
  * exit: 먼저 보기에서만. 돌아갈 길을 하나 둔다
  * minutes: 밤에 내려놓았을 때 지킨 잠 / reminder: 낮에 내려놓았을 때 오늘 밤 마지노선 한 문장
+ * from: 방금 누른 버튼이 있던 자리. 버튼이 거기서 이 화면의 자리로 옮겨 온다 (없으면 제자리에서 나타난다)
  */
-export function BrakeResult({ minutes, reminder = "", note, exit }: { minutes?: number; reminder?: string; note?: string; exit?: string }) {
+export function BrakeResult({ minutes, reminder = "", note, exit, from }: { minutes?: number; reminder?: string; note?: string; exit?: string; from?: Flight }) {
   const day = minutes === undefined;
+  const dial = useLanding(from);
 
   // 화면이 꺼질 때 브라우저의 위아래 띠도 같이 어두워지게 한다. 낮이거나 움직임 줄이기면 켜진 채로 둔다
   useEffect(() => {
@@ -201,8 +230,8 @@ export function BrakeResult({ minutes, reminder = "", note, exit }: { minutes?: 
   }, [day]);
 
   return (
-    <div className={day ? "result" : "result night"} role="status">
-      <span className="brake-dial lit">
+    <div className={`result${day ? "" : " night"}${from ? " flown" : ""}`} role="status">
+      <span className="brake-dial lit" ref={dial}>
         <Dial mode="done" />
         <span className="brake-core">
           <Check size={52} weight={2.4} />
