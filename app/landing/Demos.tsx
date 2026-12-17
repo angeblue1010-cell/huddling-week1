@@ -174,23 +174,26 @@ export function GoalDemo() {
 }
 
 /* ── 3초 멈춤 화면 한 장: 첫 화면 목업과 둘째 기능 목업이 같이 쓴다 ── */
+/** simple: 첫 화면용. 위 배지와 아래 링크를 빼고 숫자와 고리만 */
 function BrakeScene({
   filled,
   instant,
   ready,
   label,
   tapping,
+  simple,
 }: {
   filled: number;
   instant?: boolean;
   ready: boolean;
   label: string;
   tapping?: boolean;
+  simple?: boolean;
 }) {
   return (
-    <div className="brake">
+    <div className={simple ? "brake simple" : "brake"}>
       <div className="brake-top">
-        <p className="pill">인스타그램 열기 전에</p>
+        {!simple && <p className="pill">인스타그램 열기 전에</p>}
         <div className="hero-num center">
           <p className="eyebrow">지금 자면</p>
           <p className="display">
@@ -208,7 +211,7 @@ function BrakeScene({
         </span>
         <span className="brake-label">{label}</span>
       </span>
-      <span className="text-button">그래도 열기</span>
+      {!simple && <span className="text-button">그래도 열기</span>}
     </div>
   );
 }
@@ -234,6 +237,7 @@ export function BrakeDemo() {
           ready={ready}
           label={label}
           tapping={step === 5}
+          simple
         />
       </div>
       <div

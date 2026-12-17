@@ -1080,7 +1080,8 @@ form {
 }
 
 /* ── 랜딩 (처음 온 사람만): 민트 첫 화면 → 핵심 기능 카드 3장 → 시작하기 한 번 더 ──
-   큰 제목, 넉넉한 여백, 선·그림자 없는 평평한 카드. 휴대폰은 위아래, PC는 글 왼쪽 · 목업 오른쪽 */
+   큰 제목, 넉넉한 여백, 선·그림자 없는 평평한 카드. 글은 섹션마다 제목과 한 줄.
+   첫 화면은 가운데 정렬(제목 · 한 줄 · 버튼 · 목업), 기능 카드는 휴대폰 위아래 · PC 글 왼쪽 목업 오른쪽 */
 .screen:has(.landing) {
   max-width: none;
   padding-top: 0;
@@ -1135,26 +1136,34 @@ form {
   background: linear-gradient(180deg, var(--l-mint-a), var(--l-mint-b));
 }
 
-.l-hero-grid {
-  display: grid;
-  gap: var(--s6);
+.l-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
   padding-top: var(--s5);
+  text-align: center;
+}
+
+.l-hero-copy .primary {
+  margin-top: var(--s3);
+}
+
+.l-hero-copy .primary,
+.l-end .primary {
+  width: 200px;
+}
+
+/* 첫 화면 목업: 글 아래 가운데. 아래 1/3은 첫 화면 아래 가장자리에서 잘린다 */
+.l-hero .phone-stage {
+  margin-top: 56px;
 }
 
 .l-copy {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--s3);
-}
-
-.l-label {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink-2);
 }
 
 .landing .title {
@@ -1167,24 +1176,6 @@ form {
   font-size: clamp(36px, 11.8vw, 48px);
   line-height: 1.26;
   letter-spacing: -0.04em;
-}
-
-.landing .lead {
-  line-height: 1.6;
-}
-
-.landing .lead strong {
-  font-weight: 700;
-  color: var(--ink-1);
-}
-
-.l-cta {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s3);
-  margin-top: var(--s4);
 }
 
 .l-features {
@@ -1209,7 +1200,7 @@ form {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--s3);
+  gap: var(--s5);
   text-align: center;
   padding-top: 96px;
   padding-bottom: 96px;
@@ -1217,7 +1208,6 @@ form {
 
 .l-end .title {
   font-size: 36px;
-  margin-bottom: var(--s4);
 }
 
 @media (min-width: 880px) {
@@ -1225,51 +1215,32 @@ form {
     padding: 0 var(--s6);
   }
 
-  .l-hero-grid,
-  .l-feature {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: end;
-    column-gap: 64px;
-  }
-
-  .l-hero-grid {
-    padding-top: 56px;
-  }
-
-  .l-copy {
-    align-self: center;
-    gap: var(--s4);
-    padding-bottom: 64px;
-  }
-
-  .l-label {
-    font-size: 18px;
-  }
-
-  .landing .title {
-    font-size: 44px;
-  }
-
+  /* PC 첫 화면 제목은 한 줄 */
   .landing .title.hero {
-    font-size: 68px;
+    font-size: 60px;
+  }
+
+  .l-hero-copy .title br {
+    display: none;
   }
 
   .landing .lead {
-    font-size: 20px;
+    font-size: 21px;
   }
 
-  .l-cta {
-    align-self: flex-start;
-    flex-direction: row;
-    gap: var(--s4);
-    margin-top: var(--s5);
-  }
-
-  .l-cta .primary,
+  .l-hero-copy .primary,
   .l-end .primary {
-    width: 200px;
     height: 60px;
     font-size: 18px;
+  }
+
+  .l-hero .l-hero-copy {
+    gap: var(--s4);
+    padding-top: 72px;
+  }
+
+  .l-hero .phone-stage {
+    margin-top: 72px;
   }
 
   .l-features {
@@ -1278,8 +1249,21 @@ form {
   }
 
   .l-feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: 64px;
     padding: 72px 72px 0;
     border-radius: 36px;
+  }
+
+  .l-copy {
+    align-self: center;
+    gap: var(--s4);
+    padding-bottom: 72px;
+  }
+
+  .landing .title {
+    font-size: 44px;
   }
 
   .l-end {
@@ -1531,6 +1515,11 @@ form {
 /* 3초 멈춤 목업: 2/3만 보이므로 고리를 숫자 바로 아래로 올린다 */
 .phone-canvas .brake {
   padding-top: var(--s2);
+}
+
+/* 첫 화면 목업은 위 배지가 없어서 숫자를 조금 내린다 */
+.phone-canvas .brake.simple {
+  padding-top: 28px;
 }
 
 .phone-canvas .brake-button {
