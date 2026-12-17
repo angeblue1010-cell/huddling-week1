@@ -1,7 +1,7 @@
 "use client";
 
 import { Check } from "@/lib/ui/Check";
-import { Duration, KoreanTime } from "@/lib/ui/Duration";
+import { Clock, Duration, KoreanTime } from "@/lib/ui/Duration";
 import { Mark, type NightState } from "@/lib/ui/Mark";
 import { NightBar } from "@/lib/ui/NightBar";
 import { Symbol } from "@/lib/ui/Symbol";
@@ -36,7 +36,9 @@ function Phone({
           <div className="phone-canvas">
             {children}
             <div className="phone-status">
-              <span>{time}</span>
+              <span>
+                <Clock text={time} />
+              </span>
               <span className="phone-battery" />
             </div>
           </div>
@@ -282,7 +284,9 @@ export function HomeDemo() {
       <div className="mock-screen mock-home">
         <div className="home-widget">
           <span className="home-date">12월 17일 목요일</span>
-          <span className="home-time">12:14</span>
+          <span className="home-time">
+            <Clock text="12:14" />
+          </span>
         </div>
         <div className="home-grid">
           {HOME_APPS.map(({ name, icon }) => (
@@ -360,7 +364,9 @@ export function WeekDemo() {
           <section className="card timeline-card">
             <div className="intro">
               <p className="caption">마지노선까지</p>
-              <p className="figure">1:23:49</p>
+              <p className="figure">
+                <Clock text="1:23:49" />
+              </p>
             </div>
             <NightBar mode="live" now={NOW} deadline={DEADLINE} wake={WAKE} />
           </section>

@@ -19,13 +19,19 @@
 | 5. 처음 본 사람 1명 테스트 | 과제 5개와 관찰·질문 기록 칸 | [테스트 메모](docs/test-memo.md) (아직 진행 전) |
 
 - 부품과 모든 상태 화면은 실험실에서 로그인 없이 볼 수 있습니다: [/drafts/lab](https://saebyeok-brake.vercel.app/drafts/lab) (`?screen=brake`, `week-empty`, `error` 등)
-- 바뀐 결정: 다크·라이트 두 모드(D9), 처음 온 사람에게 랜딩(D10), 랜딩 기능 3개·빠진 상태 화면 채우기(D11) → [docs/decisions.md](docs/decisions.md)
+- 바뀐 결정: 다크·라이트 두 모드(D9), 처음 온 사람에게 랜딩(D10), 랜딩 기능 3개·빠진 상태 화면 채우기(D11), 앱 화면 전체 다시 다듬기(D12), 존댓말(D13), 실제 폰 높이·누름 반응 마감(D14) → [docs/decisions.md](docs/decisions.md)
 
 ### 키 스크린 5개
 
 ![키 스크린 5개, 다크](docs/screenshots/jarat-key-dark.jpg)
 
 ![키 스크린 5개, 라이트](docs/screenshots/jarat-key-light.jpg)
+
+### 실제 폰 높이에서
+
+사파리의 주소창·도구 막대가 보이면 화면이 훨씬 낮습니다(아이폰 SE는 높이 553쯤, 기본 크기는 659쯤). 그 높이에서도 목표 정하기 · 카운트다운 · 3초 멈춤이 스크롤 없이 한 화면에 담기도록 간격을 두 단계로 줄였습니다. 크롬에서 같은 크기로 재어 확인했고, 실제 아이폰 사파리에서는 아직 확인하지 못했습니다.
+
+![실제 폰 높이, SE와 기본](docs/screenshots/jarat-real-heights.jpg)
 
 ### 랜딩
 

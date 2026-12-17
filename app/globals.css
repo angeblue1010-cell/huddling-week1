@@ -119,6 +119,25 @@ button {
   cursor: pointer;
 }
 
+/* 누르는 것들: 빠르게 두 번 눌러도 화면이 확대되지 않고, 길게 눌러도 글자가 선택되거나 메뉴가 뜨지 않는다 */
+a,
+button,
+label,
+input {
+  touch-action: manipulation;
+}
+
+button,
+.primary,
+.text-button,
+.nav-link,
+.wordmark,
+.inputs {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
 /* ── 화면 틀: 위 줄 → 내용 → 아래 버튼 자리. 모든 화면이 같은 뼈대를 쓴다 ── */
 .screen {
   position: relative;
@@ -185,6 +204,11 @@ button {
   letter-spacing: -0.05em;
   color: var(--ink-1);
   text-decoration: none;
+  transition: opacity 0.15s var(--ease);
+}
+
+a.wordmark:active {
+  opacity: 0.55;
 }
 
 .nav-link {
@@ -230,6 +254,7 @@ button {
   letter-spacing: -0.055em;
   line-height: 1;
   white-space: nowrap;
+  font-variant-numeric: proportional-nums; /* 큰 숫자는 1이 헐렁하지 않게 제 폭으로. 1초마다 바뀌는 숫자와 목록은 고정폭(본문 기본값) */
   transition: color 0.3s var(--ease);
 }
 
@@ -358,6 +383,39 @@ button {
   font-size: 0.44em;
 }
 
+/* 시각의 쌍점: 숫자 가운데 높이로 올린다 (Pretendard의 쌍점은 글줄 바닥에 앉아 숫자 사이에서 처진다). 자리는 그대로 두고 눈에만 올린다 */
+.colon {
+  position: relative;
+  top: -0.1em;
+}
+
+/* 바뀐 숫자는 바뀐 방향으로 살짝 밀려 들어온다: 늘면 아래에서, 줄면 위에서 */
+.swap {
+  display: inline-block;
+}
+
+.swap.up {
+  animation: swap-up 0.26s var(--ease) both;
+}
+
+.swap.down {
+  animation: swap-down 0.26s var(--ease) both;
+}
+
+@keyframes swap-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.2em);
+  }
+}
+
+@keyframes swap-down {
+  from {
+    opacity: 0;
+    transform: translateY(-0.2em);
+  }
+}
+
 /* 크게 보여 줄 숫자 한 덩어리: 한 문장을 세 줄로 (지금 자면 → 큰 숫자 → 잘 수 있어요.) */
 .hero-num {
   display: flex;
@@ -466,13 +524,22 @@ button {
 }
 
 .primary:active:not(:disabled) {
-  transform: scale(0.985);
+  transform: scale(0.98);
+  filter: brightness(0.95);
 }
 
 .primary:disabled {
   background: var(--surface-2);
   color: var(--ink-4);
   cursor: default;
+}
+
+/* 저장하는 중: 회색으로 꺼뜨리지 않고 민트인 채로 숨만 쉰다 (곧 다음 화면으로 넘어간다) */
+.primary[aria-busy="true"] {
+  background: var(--mint);
+  color: var(--on-mint);
+  cursor: progress;
+  animation: breathe 1.2s ease-in-out infinite;
 }
 
 a.primary {
@@ -515,6 +582,10 @@ a.primary {
   align-self: flex-start;
   height: auto;
   padding: 0;
+}
+
+.text-button svg {
+  margin-left: 3px;
 }
 
 .actions {
@@ -806,6 +877,23 @@ form {
   flex: 1;
 }
 
+/* 답(마지노선)은 카드와 버튼 사이 남는 자리의 가운데에 둔다 */
+.goal-form .hero-num {
+  margin-block: auto;
+}
+
+.goal-form .dock {
+  margin-top: 0;
+}
+
+/* 화면이 길면 답도 다른 화면의 큰 숫자와 같은 크기로 */
+@media (min-height: 760px) and (min-width: 360px) {
+  .goal-form .display.md {
+    font-size: 92px;
+    font-weight: 250;
+  }
+}
+
 .inputs {
   gap: 0;
   padding: 0 var(--s4);
@@ -832,6 +920,7 @@ form {
   display: grid;
   place-items: center;
   transition: transform 0.15s var(--ease), background-color 0.15s var(--ease), opacity 0.2s var(--ease);
+  touch-action: none; /* 길게 누르는 동안 손가락이 조금 밀려도 화면 넘기기로 바뀌어 끊기지 않게 */
 }
 
 .step-btn:active:not(:disabled) {
@@ -1023,12 +1112,11 @@ label.step-value {
   font-weight: 500;
 }
 
+/* 지키지 못한 밤: 요일을 가늘고 흐리게. 글자는 읽혀야 하니 3단까지만 내린다 (표시만 4단) */
 .row.dim .row-day,
 .row.dim .row-date,
-.row.dim .row-sub,
-.row.dim .row-kept,
-.row.dim .unit {
-  color: var(--ink-4);
+.row.dim .row-sub {
+  color: var(--ink-3);
 }
 
 .empty-card {
@@ -1053,6 +1141,34 @@ label.step-value {
 .result .brake-dial {
   margin-bottom: var(--s7);
   animation: pop 0.7s var(--ease) 0.1s both;
+}
+
+/* 버튼이 켜지고 → 체크가 한 획으로 그려지고 → 한 문장이 차례로 올라온다 */
+.result .brake-core path {
+  stroke-dasharray: 1 1;
+  animation: check-draw 0.45s var(--ease) 0.32s both;
+}
+
+.result .title {
+  animation: rise 0.6s var(--ease) 0.3s both;
+}
+
+.result .lead {
+  animation: rise 0.6s var(--ease) 0.4s both;
+}
+
+.result .caption {
+  animation: rise 0.6s var(--ease) 0.55s both;
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
 }
 
 .result .title,
@@ -1285,6 +1401,26 @@ label.step-value {
 
 .l-end .primary {
   margin-top: 40px;
+}
+
+/* 맨 아래 한 줄: 이름과 연도만 */
+.l-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--hairline);
+}
+
+.l-foot .wordmark {
+  height: auto;
+  padding: 0;
+  font-size: 16px;
+  color: var(--ink-3);
+}
+
+.l-foot .symbol path.on {
+  stroke: var(--ink-3);
 }
 
 /* 스크롤로 들어올 때 한 번 아래에서 떠오른다 (landing/Reveal.tsx가 붙인다) */
@@ -1911,10 +2047,171 @@ label.step-value {
   }
 }
 
+/* ── 낮은 화면: 사파리의 주소창·도구 막대가 보일 때 아이폰의 실제 높이는 어림잡아 SE 553 · 미니 629 · 기본 659다.
+   기본 간격으로는 높이 696, 한 단계 줄이면 640이 있어야 스크롤 없이 담긴다(재 본 값). 그래서 720 · 644에서 한 단계씩 줄인다.
+   랜딩 목업 속 화면은 건드리지 않는다 ── */
+@media (max-height: 720px) {
+  :where(.screen:not(:has(.landing))) .page,
+  :where(.screen:not(:has(.landing))) form {
+    gap: var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .stepper {
+    padding: var(--s3) 0;
+  }
+
+  :where(.screen:not(:has(.landing))) .dock {
+    padding-top: var(--s4);
+  }
+
+  :where(.screen:not(:has(.landing))) .countdown {
+    gap: var(--s6);
+    padding-bottom: var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .brake {
+    padding-top: var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .brake-top {
+    gap: var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .hero-num .display {
+    margin-block: 0;
+  }
+}
+
+/* 컴퓨터의 폰 틀은 창 높이보다 80 낮다: 창이 720~800이면 틀 안은 640~720 */
+@media (min-width: 880px) and (min-height: 720px) and (max-height: 800px) and (hover: hover) and (pointer: fine) {
+  :where(.screen:not(:has(.landing))) .page,
+  :where(.screen:not(:has(.landing))) form {
+    gap: var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .stepper {
+    padding: var(--s3) 0;
+  }
+
+  :where(.screen:not(:has(.landing))) .dock {
+    padding-top: var(--s4);
+  }
+
+  :where(.screen:not(:has(.landing))) .countdown {
+    gap: var(--s6);
+    padding-bottom: var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .brake {
+    padding-top: var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .brake-top {
+    gap: var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .hero-num .display {
+    margin-block: 0;
+  }
+}
+
+/* 틀 안이 664보다 낮으면(창 744 이하) 카운트다운만 한 단계 더 줄인다: 마지노선을 넘긴 뒤의 카드가 가장 길다 */
+@media (min-width: 880px) and (min-height: 720px) and (max-height: 744px) and (hover: hover) and (pointer: fine) {
+  :where(.screen:not(:has(.landing))) .countdown {
+    gap: var(--s5);
+    padding-bottom: var(--s3);
+  }
+}
+
+/* 틀 안이 760보다 낮으면(창 840 미만) 목표 화면의 답은 기본 크기로 둔다 */
+@media (min-width: 880px) and (min-height: 720px) and (max-height: 839px) and (hover: hover) and (pointer: fine) {
+  .goal-form .display.md {
+    font-size: 68px;
+    font-weight: 260;
+  }
+}
+
+/* 아주 낮은 화면(아이폰 SE · 미니): 한 단계 더 줄이고, 큰 숫자와 3초 고리도 한 치수 작게 */
+@media (max-height: 644px) {
+  :where(.screen:not(:has(.landing))) .page,
+  :where(.screen:not(:has(.landing))) form {
+    gap: var(--s4);
+  }
+
+  :where(.screen:not(:has(.landing))) .stepper {
+    padding: var(--s2) 0;
+  }
+
+  :where(.screen:not(:has(.landing))) .topbar {
+    min-height: 44px;
+  }
+
+  :where(.screen:not(:has(.landing))) .dock {
+    padding: var(--s2) 0 var(--s3);
+  }
+
+  :where(.screen:not(:has(.landing))) .display:not(.md, .sm) {
+    font-size: 80px;
+  }
+
+  :where(.screen:not(:has(.landing))) .hero-num {
+    gap: var(--s1);
+  }
+
+  :where(.screen:not(:has(.landing))) .hero-num .display {
+    margin-block: 0;
+  }
+
+  :where(.screen:not(:has(.landing))) .goal-form .display.md {
+    font-size: 56px;
+  }
+
+  :where(.screen:not(:has(.landing))) .countdown {
+    gap: var(--s5);
+    padding-bottom: var(--s3);
+  }
+
+  :where(.screen:not(:has(.landing))) .timeline-card {
+    gap: var(--s4);
+    padding: var(--s4) var(--s5);
+  }
+
+  :where(.screen:not(:has(.landing))) .brake {
+    padding-top: var(--s4);
+  }
+
+  :where(.screen:not(:has(.landing))) .brake-top {
+    gap: var(--s4);
+  }
+
+  :where(.screen:not(:has(.landing))) .brake-button {
+    gap: var(--s4);
+    padding-top: var(--s2);
+  }
+
+  :where(.screen:not(:has(.landing))) .brake-dial:not(.sm, .xs) {
+    width: 180px;
+    height: 180px;
+  }
+
+  :where(.screen:not(:has(.landing))) .brake-dial:not(.sm, .xs) .brake-core {
+    width: 132px;
+    height: 132px;
+  }
+
+  :where(.screen:not(:has(.landing))) .state {
+    gap: var(--s5);
+  }
+}
+
 /* 마우스가 있는 기기에서만 올려 두었을 때 반응 */
 @media (hover: hover) {
   .primary:hover:not(:disabled) {
     filter: brightness(1.05);
+  }
+
+  .primary:hover:active:not(:disabled) {
+    filter: brightness(0.95);
   }
 
   .text-button:hover,

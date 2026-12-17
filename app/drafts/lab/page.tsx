@@ -25,7 +25,7 @@ const SAMPLE_GOAL = { wakeTime: "07:00", minSleepMinutes: 360 };
 // 실험실에서 '그래도 열기'는 아무 데도 가지 않게
 const LAB_OPEN = { href: "#", label: "그래도 열기" };
 
-export const metadata: Metadata = { title: "디자인 실험실" };
+export const metadata: Metadata = { title: "디자인 실험실", robots: { index: false } };
 
 /** 예시 데이터: 실제 화면은 weekly_nights 뷰에서 읽는다 (slices.md S4) */
 const NIGHTS: WeekNight[] = [

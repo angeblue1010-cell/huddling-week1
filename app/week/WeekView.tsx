@@ -121,6 +121,10 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
             {/* 기록이 안 쌓이는 가장 흔한 이유는 단축어 자동화를 아직 안 만든 것 */}
             <a href={SHORTCUTS_GUIDE} target="_blank" rel="noopener noreferrer" className="text-button inline">
               3초 화면 켜는 법
+              {/* 앱 밖(설명서)으로 나가는 링크 */}
+              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 16L16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </a>
           </div>
         </section>
@@ -159,7 +163,11 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
                       </span>
                       <span className="row-sub">{subText(n)}</span>
                     </div>
-                    <span className="row-kept">{n.keptMinutes === null ? "–" : <Duration minutes={n.keptMinutes} />}</span>
+                    {n.keptMinutes !== null && (
+                      <span className="row-kept">
+                        <Duration minutes={n.keptMinutes} />
+                      </span>
+                    )}
                   </li>
                 );
               })}

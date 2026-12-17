@@ -106,7 +106,9 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
             <Check size={52} weight={2.4} />
           </span>
         </span>
-        <span className="brake-label">{waiting ? `${left}초만 기다려요` : "폰 내려놓기"}</span>
+        <span key={waiting ? "wait" : "go"} className={waiting ? "brake-label" : "brake-label swap up"}>
+          {waiting ? `${left}초만 기다려요` : "폰 내려놓기"}
+        </span>
       </button>
 
       {/* 숨기지 않지만 작게. 3초 동안은 보이지 않는다 */}

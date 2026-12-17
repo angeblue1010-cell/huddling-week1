@@ -1,5 +1,5 @@
 import { formatKoreanTime, toHHMM } from "@/lib/sleep";
-import { KoreanTime } from "./Duration";
+import { Clock, KoreanTime } from "./Duration";
 
 type Live = { mode: "live"; now: Date; deadline: Date; wake: Date };
 type Part = { kind: "buffer" | "sleep" | "missed"; size: number };
@@ -39,7 +39,9 @@ export function NightBar({ now, deadline, wake }: Live) {
         data-tick={mark.tick ? "" : undefined}
         style={{ left: `${(mark.at * 100).toFixed(2)}%` }}
       >
-        <span className="nb-label">{mark.label}</span>
+        <span className="nb-label">
+          <Clock text={mark.label} />
+        </span>
       </div>
       <div className="nb-track">
         {parts.map((p) => (

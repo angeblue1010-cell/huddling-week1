@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { formatClock, formatDuration, formatKoreanTime, deadlineHHMM, sleepStatus, type Goal } from "@/lib/sleep";
-import { Duration } from "@/lib/ui/Duration";
+import { Clock, Duration } from "@/lib/ui/Duration";
 import { NightBar } from "@/lib/ui/NightBar";
 import { CountdownSkeleton } from "./CountdownSkeleton";
 
@@ -36,14 +36,18 @@ export function Countdown({ goal }: { goal: Goal }) {
       <section className="card timeline-card">
         {over ? (
           <div className="intro">
-            <p className="caption">마지노선 {formatKoreanTime(deadlineHHMM(goal))}</p>
+            <p className="caption">
+              <Clock text={`마지노선 ${formatKoreanTime(deadlineHHMM(goal))}`} />
+            </p>
             <p className="heading">벌써 {formatDuration(Math.floor(-s.msToDeadline / 60000))} 지났어요.</p>
             <p className="caption">지금이라도 누워요.</p>
           </div>
         ) : (
           <div className="intro">
             <p className="caption">마지노선까지</p>
-            <p className="figure">{formatClock(s.msToDeadline)}</p>
+            <p className="figure">
+              <Clock text={formatClock(s.msToDeadline)} />
+            </p>
           </div>
         )}
         <NightBar mode="live" now={now} deadline={s.deadline} wake={s.wake} />

@@ -27,7 +27,7 @@ const FEATURES = [
   },
 ];
 
-/** 처음 온 사람에게 보이는 랜딩: 민트 첫 화면 → 기능 섹션 3개 → 시작하기 한 번 더. 제목(h1)은 첫 화면에 하나 */
+/** 처음 온 사람에게 보이는 랜딩: 민트 첫 화면 → 기능 섹션 3개 → 시작하기 한 번 더 → 맨 아래 이름 한 줄. 제목(h1)은 첫 화면에 하나 */
 export function Landing() {
   return (
     <div className="landing">
@@ -76,6 +76,14 @@ export function Landing() {
           시작하기
         </Link>
       </Reveal>
+
+      {/* 맨 아래 한 줄: 이름만. 더 읽을 것은 두지 않는다 */}
+      <footer className="l-wrap">
+        <div className="l-foot">
+          <Wordmark href={null} />
+          <span className="caption">© 2026 자랏</span>
+        </div>
+      </footer>
     </div>
   );
 }

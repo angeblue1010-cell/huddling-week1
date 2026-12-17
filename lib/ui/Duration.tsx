@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 /** 372 → 6<시간>12<분>. 숫자는 크게, 단위는 작고 흐리게 (docs/design.md 5번) */
 export function Duration({ minutes }: { minutes: number }) {
   const h = Math.floor(minutes / 60);
@@ -26,7 +28,24 @@ export function KoreanTime({ text }: { text: string }) {
   return (
     <>
       <span className="unit before">{label}</span>
-      {time}
+      <Clock text={time} />
+    </>
+  );
+}
+
+/**
+ * "7:00" · "11:49:06" · "마지노선 새벽 1:00": 쌍점(:)을 숫자 가운데 높이로 올린다.
+ * Pretendard의 쌍점은 글줄 바닥에 앉아 있어서 숫자 사이에서 처져 보인다 (globals.css .colon)
+ */
+export function Clock({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(":").map((part, i) => (
+        <Fragment key={i}>
+          {i > 0 && <span className="colon">:</span>}
+          {part}
+        </Fragment>
+      ))}
     </>
   );
 }
