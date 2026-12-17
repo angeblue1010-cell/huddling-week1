@@ -16,7 +16,7 @@ const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
 const BACK = (
   <NavLink href="/countdown" icon="back">
-    지금 자면
+    오늘 밤
   </NavLink>
 );
 
@@ -38,8 +38,8 @@ function stateOf(n: WeekNight): NightState {
 function subText(n: WeekNight): string {
   if (n.holds === 0 && n.opens === 0) return "기록 없음";
   const out = [];
-  if (n.holds > 0) out.push(`내려놓음 ${n.holds}번`);
-  if (n.opens > 0) out.push(`열기 ${n.opens}번`);
+  if (n.holds > 0) out.push(`${n.holds}번 멈췄어요`);
+  if (n.opens > 0) out.push(`${n.opens}번 열었어요`);
   return out.join(" · ");
 }
 
@@ -79,19 +79,27 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
       <StateScreen
         kind="error"
         title="기록을 못 불러왔어요."
-        body="기록은 그대로 있어요. 인터넷 연결을 확인하고 다시 불러와 주세요."
+        body={"기록은 그대로 있어요. 인터넷 연결을 확인하고 다시\u00a0불러와 주세요."}
         action={
           <a href="/week" className="primary">
             다시 불러오기
           </a>
         }
-        // 돌아가는 길은 위 줄 '지금 자면' 하나로 충분하다 (같은 곳으로 가는 링크를 두 번 두지 않는다)
+        // 돌아가는 길은 위 줄 '오늘 밤' 하나로 충분하다 (같은 곳으로 가는 링크를 두 번 두지 않는다)
         top={<TopBar left={BACK} />}
       />
     );
   }
 
   const empty = holds === 0 && opens === 0;
+  // 열기만 하고 한 번도 못 내려놓은 주: "0번 멈췄네요"라고 세어 주지 않고, 할 수 있는 것 하나만 말한다
+  const noHold = !empty && holds === 0;
+  const strip = nights.map((n, i) => (
+    <div key={n.date} className={i === nights.length - 1 ? "strip-day today" : "strip-day"}>
+      <Mark state={stateOf(n)} />
+      {parts(n.date).day}
+    </div>
+  ));
 
   return (
     <div className="page week">
@@ -100,24 +108,21 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
         <h1 className="title">
           이번 주
           <br />
-          {empty ? "아직 기록이 없어요." : `${holds}번 멈췄네요.`}
+          {empty ? "아직 기록이 없어요." : noHold ? "아직 못 멈췄어요." : `${holds}번 멈췄네요.`}
         </h1>
-        {!empty && <p className="body">{opens > 0 ? `그래도 연 건 ${opens}번이에요.` : "한 번도 안 열었어요."}</p>}
+        {!empty && (
+          <p className="body">
+            {noHold ? "오늘 밤엔 한 번만 내려놓아 봐요." : opens > 0 ? `그래도 연 건 ${opens}번이에요.` : "한 번도 안 열었어요."}
+          </p>
+        )}
       </header>
 
       {empty ? (
         <section className="card empty-card rise">
-          <div className="strip flush">
-            {nights.map((n, i) => (
-              <div key={n.date} className={i === nights.length - 1 ? "strip-day today" : "strip-day"}>
-                <Mark state="none" />
-                {parts(n.date).day}
-              </div>
-            ))}
-          </div>
+          <div className="strip flush">{strip}</div>
           {/* 제목이 이미 '기록이 없어'라고 말하므로 카드에는 어떻게 쌓이는지만 */}
           <div className="stack">
-            <p className="body">인스타·유튜브를 열 때 3초 화면이 뜨면, 그 밤이 여기에 하나씩 쌓여요.</p>
+            <p className="body">{"인스타·유튜브를 열 때 3초 화면이 뜨면, 그\u00a0밤이 여기에 하나씩 쌓여요."}</p>
             {/* 기록이 안 쌓이는 가장 흔한 이유는 단축어 자동화를 아직 안 만든 것 */}
             <a href={SHORTCUTS_GUIDE} target="_blank" rel="noopener noreferrer" className="text-button inline">
               3초 화면 켜는 법
@@ -130,22 +135,21 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
         </section>
       ) : (
         <>
-          <section className="card rise" aria-label="평균 지킨 잠">
-            <div className="card-head">
-              <p className="caption">평균 지킨 잠</p>
-              <span className="badge">7일 중 {heldNights}일</span>
-            </div>
-            <p className={avgKept === null ? "display sm dim" : "display sm"}>
-              {avgKept === null ? "—" : <Duration minutes={avgKept} />}
-            </p>
-            <div className="strip">
-              {nights.map((n, i) => (
-                <div key={n.date} className={i === nights.length - 1 ? "strip-day today" : "strip-day"}>
-                  <Mark state={stateOf(n)} />
-                  {parts(n.date).day}
-                </div>
-              ))}
-            </div>
+          {/* 지킨 잠이 하나도 없으면(못 멈춘 주, 낮에만 멈춘 주) 빈 숫자 대신 7일 줄만 */}
+          <section className="card rise" aria-label={avgKept === null ? "내려놓은 밤" : "평균 지킨 잠"}>
+            {/* 한 번도 못 멈춘 주에 '7일 중 0일'을 또 세지 않는다 */}
+            {heldNights > 0 && (
+              <div className="card-head">
+                <p className="caption">{avgKept === null ? "내려놓은 밤" : "평균 지킨 잠"}</p>
+                <span className="badge">7일 중 {heldNights}일</span>
+              </div>
+            )}
+            {avgKept !== null && (
+              <p className="display sm">
+                <Duration minutes={avgKept} />
+              </p>
+            )}
+            <div className={avgKept === null ? "strip flush" : "strip"}>{strip}</div>
           </section>
 
           <section className="stack rise">

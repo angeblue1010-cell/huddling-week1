@@ -3,6 +3,8 @@ import { WeekView, type WeekNight } from "@/app/week/WeekView";
 import { Duration } from "@/lib/ui/Duration";
 import { Mark } from "@/lib/ui/Mark";
 import Link from "next/link";
+import { GoalScreen } from "@/app/goal/GoalScreen";
+import { deadlineReminder } from "@/lib/sleep";
 import { CountdownScreen } from "@/app/countdown/CountdownScreen";
 import { Dial } from "@/lib/ui/Dial";
 import { Check } from "@/lib/ui/Check";
@@ -45,15 +47,21 @@ const NIGHTS: WeekNight[] = [
 export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">) {
   // 로그인 없이 화면을 보려고: ?screen= 뒤에 아래 SCREENS 중 하나. 예시 데이터로 그 화면만 그린다.
   // 버튼을 눌러도 기록은 저장되지 않는다. 목표 설정은 /goal 이 로그인 없이 열린다
-  const { screen } = await searchParams;
+  const { screen, wake, sleep } = await searchParams;
+  // ?wake=14:45&sleep=540 으로 다른 목표를 넣어 볼 수 있다 (카운트다운·3초 멈춤·목표 고치기)
+  const goal = { wakeTime: typeof wake === "string" ? wake : SAMPLE_GOAL.wakeTime, minSleepMinutes: Number(sleep) || SAMPLE_GOAL.minSleepMinutes };
   if (screen === "landing") return <Landing />;
-  if (screen === "countdown") return <CountdownScreen goal={SAMPLE_GOAL} />;
+  if (screen === "goal-edit") return <GoalScreen goal={goal} />;
+  if (screen === "countdown") return <CountdownScreen goal={goal} />;
   if (screen === "countdown-over") return <CountdownOverPreview />;
-  if (screen === "brake") return <Brake goal={SAMPLE_GOAL} app="instagram" viaShortcut={false} preview />;
+  if (screen === "brake") return <Brake goal={goal} app="instagram" viaShortcut={false} preview />;
   if (screen === "result") return <BrakeResult minutes={405} />;
   if (screen === "week") return <WeekView nights={NIGHTS} />;
   if (screen === "week-loading") return <WeekLoading />;
   if (screen === "week-empty") return <WeekView nights={NIGHTS.map((n) => ({ ...n, holds: 0, opens: 0, keptMinutes: null }))} />;
+  if (screen === "week-no-hold") return <WeekView nights={NIGHTS.map((n, i) => ({ ...n, holds: 0, opens: i % 3 === 0 ? 1 : 0, keptMinutes: null }))} />;
+  if (screen === "week-day-only") return <WeekView nights={NIGHTS.map((n) => ({ ...n, keptMinutes: null }))} />;
+  if (screen === "result-day") return <BrakeResult reminder={deadlineReminder(goal)} />;
   if (screen === "week-error") return <WeekView nights={NIGHTS} error />;
   if (screen === "error") return <ErrorPreview />;
   if (screen === "not-found") return <NotFound />;
@@ -155,13 +163,17 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
 
 const SCREENS = [
   "landing",
+  "goal-edit",
   "countdown",
   "countdown-over",
   "brake",
   "result",
+  "result-day",
   "week",
   "week-loading",
   "week-empty",
+  "week-no-hold",
+  "week-day-only",
   "week-error",
   "error",
   "not-found",

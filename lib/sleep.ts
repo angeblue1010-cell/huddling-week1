@@ -22,6 +22,22 @@ export function deadlineHHMM(goal: Goal): string {
   return toHHMM(toMinutes(goal.wakeTime) - goal.minSleepMinutes);
 }
 
+/** 낮에 자는 사람은 마지노선이 아침·낮이라 '오늘 밤'이라고 하지 않는다 */
+function sleepsAtNight(goal: Goal): boolean {
+  const h = Math.floor(toMinutes(deadlineHHMM(goal)) / 60);
+  return h < 6 || h >= 18;
+}
+
+/** "오늘 밤 마지노선" */
+export function deadlineName(goal: Goal): string {
+  return sleepsAtNight(goal) ? "오늘 밤 마지노선" : "다음 마지노선";
+}
+
+/** "오늘 밤엔 새벽 1:00 전에 누워요." */
+export function deadlineReminder(goal: Goal): string {
+  return `${sleepsAtNight(goal) ? "오늘 밤엔 " : ""}${formatKoreanTime(deadlineHHMM(goal))} 전에 누워요.`;
+}
+
 /** now 이후 처음 오는 기상 시각 */
 export function nextWake(goal: Goal, now: Date): Date {
   const wake = new Date(now);
@@ -36,16 +52,30 @@ export type SleepStatus = {
   sleepLeftMinutes: number;
   /** 마지노선까지 남은 시간(밀리초). 음수면 마지노선을 넘었다 */
   msToDeadline: number;
+  /** 아직 밤이 아니다. 낮에 "지금 자면 16시간"은 말이 안 되니, 화면은 큰 숫자를 오늘 밤 마지노선으로 바꾼다 */
+  day: boolean;
   deadline: Date;
   wake: Date;
 };
 
+const NIGHT_MINUTES = 600; // 기상까지 10시간 안쪽이면 밤으로 본다 (7시 기상이면 밤 9시부터)
+const NIGHT_MARGIN = 120; // 최소 수면시간이 길면 마지노선 2시간 전부터
+/** 이보다 많이 남았을 때 내려놓은 것은 낮에 누른 것이라 '지킨 잠'으로 세지 않는다 */
+export const KEPT_MAX_MINUTES = 660;
+
+function isDay(goal: Goal, now: Date, sleepLeftMinutes: number): boolean {
+  // 자정부터 새벽 6시까지는 늦게 일어나는 사람에게도 밤이다
+  return now.getHours() >= 6 && sleepLeftMinutes > Math.max(NIGHT_MINUTES, goal.minSleepMinutes + NIGHT_MARGIN);
+}
+
 export function sleepStatus(goal: Goal, now: Date = new Date()): SleepStatus {
   const wake = nextWake(goal, now);
   const deadline = new Date(wake.getTime() - goal.minSleepMinutes * MIN);
+  const sleepLeftMinutes = Math.floor((wake.getTime() - now.getTime()) / MIN);
   return {
-    sleepLeftMinutes: Math.floor((wake.getTime() - now.getTime()) / MIN),
+    sleepLeftMinutes,
     msToDeadline: deadline.getTime() - now.getTime(),
+    day: isDay(goal, now, sleepLeftMinutes),
     deadline,
     wake,
   };

@@ -12,7 +12,8 @@ const SLEEP_MIN = 240;
 const SLEEP_MAX = 540;
 const DAY = 1440;
 
-export function GoalForm({ initial }: { initial: { wakeTime: string; minSleepMinutes: number } }) {
+/** editing: 이미 정한 목표를 고치는 중 */
+export function GoalForm({ initial, editing }: { initial: { wakeTime: string; minSleepMinutes: number }; editing?: boolean }) {
   const [state, action] = useActionState<GoalState, FormData>(saveGoal, {});
   const [wakeTime, setWakeTime] = useState(initial.wakeTime);
   const [minSleep, setMinSleep] = useState(initial.minSleepMinutes);
@@ -41,6 +42,10 @@ export function GoalForm({ initial }: { initial: { wakeTime: string; minSleepMin
           <label className="step-value" onClick={openPicker}>
             <span className="caption" id="wake-label">
               기상 시각
+              {/* 시각을 누르면 시간 고르기 창이 열린다는 표시 */}
+              <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </span>
             <span className="figure">
               <Swap value={toMinutes(wakeTime)} wrap={DAY}>
@@ -89,7 +94,7 @@ export function GoalForm({ initial }: { initial: { wakeTime: string; minSleepMin
       </section>
 
       <div className="dock">
-        <SubmitButton pendingText="저장하는 중…">이대로 시작</SubmitButton>
+        <SubmitButton pendingText="저장하는 중…">{editing ? "이대로 바꾸기" : "이대로 시작"}</SubmitButton>
         {state.error && (
           <p className="error" role="alert">
             {state.error}

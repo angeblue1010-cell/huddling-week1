@@ -4,7 +4,7 @@ import { requireUserId } from "@/lib/auth";
 import { getGoal } from "@/lib/goal";
 import { CountdownScreen } from "./CountdownScreen";
 
-export const metadata: Metadata = { title: "지금 자면" };
+export const metadata: Metadata = { title: "오늘 밤" };
 
 /**
  * S2 남은 수면시간 카운트다운.

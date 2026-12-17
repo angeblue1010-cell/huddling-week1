@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatDuration, sleepStatus, type Goal } from "@/lib/sleep";
+import { deadlineHHMM, deadlineName, deadlineReminder, formatDuration, formatKoreanTime, sleepStatus, type Goal } from "@/lib/sleep";
 import { recordBrake, type BrakeApp } from "./actions";
-import { Duration } from "@/lib/ui/Duration";
+import { Clock, Duration, KoreanTime } from "@/lib/ui/Duration";
 import { Dial } from "@/lib/ui/Dial";
 import { Check } from "@/lib/ui/Check";
 import { APP_LABEL, openTarget } from "./target";
 
 const PAUSE_SECONDS = 3;
+const LIGHTS_OFF_MS = 5600; // 결과가 뜨고 2.6초 뒤부터 고리 세 칸이 1초씩 꺼진 다음 (globals.css와 같은 값)
 
 type Phase = "choose" | "saving" | "held";
 
@@ -42,6 +43,9 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
   const sleepLeft = status?.sleepLeftMinutes ?? 0;
   // 마지노선을 넘겼으면 카운트다운과 같은 말: 숫자는 흐리게, '밖에 못 자요.'
   const over = (status?.msToDeadline ?? 0) < 0;
+  // 낮에 앱을 열었을 때: '지금 자면 16시간' 대신 오늘 밤 마지노선을 보여 준다
+  const day = status?.day ?? false;
+  const deadline = formatKoreanTime(deadlineHHMM(goal));
 
   async function choose(choice: "hold" | "open") {
     if (phase !== "choose") return;
@@ -71,7 +75,8 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
 
   // 폰 내려놓기를 고른 뒤: 더 볼 것이 없는 전체 화면 한 문장만 남긴다
   if (phase === "held") {
-    return <BrakeResult minutes={sleepLeft} note={saveFailed ? "이번 밤은 기록에 못 남겼어요." : undefined} />;
+    const note = saveFailed ? "이번 밤은 기록에 못 남겼어요." : undefined;
+    return day ? <BrakeResult reminder={deadlineReminder(goal)} note={note} /> : <BrakeResult minutes={sleepLeft} note={note} />;
   }
 
   const waiting = left > 0;
@@ -84,11 +89,13 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
       <div className="brake-top rise">
         <p className="pill">{APP_LABEL[app]} 열기 전에</p>
         <div className="hero-num center">
-          <p className="eyebrow">지금 자면</p>
+          <p className="eyebrow">{status ? (day ? deadlineName(goal) : "지금 자면") : "\u00a0"}</p>
           <p className={over ? "display dim" : "display"}>
-            {status ? <Duration minutes={sleepLeft} /> : "\u00a0"}
+            {status ? day ? <KoreanTime text={deadline} /> : <Duration minutes={sleepLeft} /> : "\u00a0"}
           </p>
-          <p className="lead">{status ? (over ? "밖에 못 자요." : "잘 수 있어요.") : "\u00a0"}</p>
+          <p className="lead">
+            {status ? (day ? `이때 누우면 ${formatDuration(goal.minSleepMinutes)} 자요.` : over ? "밖에 못 자요." : "잘 수 있어요.") : "\u00a0"}
+          </p>
         </div>
       </div>
 
@@ -119,18 +126,40 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
   );
 }
 
-/** 결과 화면: 버튼·링크 없이 한 문장. 방금 누른 버튼이 켜진 채로 남는다. 저장이 안 됐으면 그 사실만 작게 */
-export function BrakeResult({ minutes, note }: { minutes: number; note?: string }) {
+/**
+ * 결과 화면: 버튼·링크 없이 한 문장. 방금 누른 버튼이 켜진 채로 나타났다가,
+ * 고리가 1초에 한 칸씩 꺼지고 화면도 검게 꺼진다 (globals.css '불 끄기'). 저장이 안 됐으면 그 사실만 작게.
+ * minutes: 밤에 내려놓았을 때 지킨 잠 / reminder: 낮에 내려놓았을 때 오늘 밤 마지노선 한 문장
+ */
+export function BrakeResult({ minutes, reminder = "", note }: { minutes?: number; reminder?: string; note?: string }) {
+  const day = minutes === undefined;
+
+  // 화면이 꺼질 때 브라우저의 위아래 띠도 같이 어두워지게 한다. 낮이거나 움직임 줄이기면 켜진 채로 둔다
+  useEffect(() => {
+    if (day || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const metas = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')];
+    const before = metas.map((m) => m.content);
+    const id = window.setTimeout(() => {
+      document.documentElement.classList.add("lights-off");
+      metas.forEach((m) => (m.content = "#000000"));
+    }, LIGHTS_OFF_MS);
+    return () => {
+      window.clearTimeout(id);
+      document.documentElement.classList.remove("lights-off");
+      metas.forEach((m, i) => (m.content = before[i]));
+    };
+  }, [day]);
+
   return (
-    <div className="result" role="status">
+    <div className={day ? "result" : "result night"} role="status">
       <span className="brake-dial lit">
         <Dial mode="done" />
         <span className="brake-core">
           <Check size={52} weight={2.4} />
         </span>
       </span>
-      <p className="title">잘 자요.</p>
-      <p className="lead">{formatDuration(minutes)} 지켰어요.</p>
+      <p className="title">{day ? "잘했어요." : "잘 자요."}</p>
+      <p className="lead">{day ? <Clock text={reminder} /> : `${formatDuration(minutes)} 지켰어요.`}</p>
       {note && <p className="caption">{note}</p>}
     </div>
   );

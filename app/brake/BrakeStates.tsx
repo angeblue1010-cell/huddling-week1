@@ -14,7 +14,7 @@ export function BrakeNoGoal({ open }: { open?: Open }) {
     <StateScreen
       kind="empty"
       title="아직 목표가 없어요."
-      body="일어날 시각을 정하면, 다음부터 여기서 지금 자면 몇 시간인지 보여 드릴게요."
+      body={"일어날 시각을 정하면, 다음부터 여기서 지금 자면 몇\u00a0시간인지 보여 드릴게요."}
       action={
         <Link href="/goal" className="primary">
           목표 정하기
@@ -31,7 +31,7 @@ export function BrakeLoadError({ retryHref, open }: { retryHref: string; open?: 
     <StateScreen
       kind="error"
       title="목표를 못 불러왔어요."
-      body="인터넷 연결을 확인하고 다시 불러와 주세요. 앱은 그냥 열어도 돼요."
+      body={"인터넷 연결을 확인하고 다시\u00a0불러와 주세요. 앱은 그냥 열어도 돼요."}
       action={
         <a href={retryHref} className="primary">
           다시 불러오기

@@ -378,7 +378,7 @@ export function WeekDemo() {
           <div>
             <span className="nav-link back">
               <Chevron back />
-              지금 자면
+              오늘 밤
             </span>
           </div>
           <div>

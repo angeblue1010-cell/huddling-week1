@@ -364,7 +364,7 @@ a.wordmark:active {
   font-weight: 400;
   letter-spacing: -0.01em;
   color: var(--ink-3);
-  margin: 0 0.36em 0 0.1em;
+  margin: 0 0.36em 0 0.16em;
 }
 
 .unit:last-child {
@@ -945,6 +945,11 @@ label.step-value {
   cursor: pointer;
 }
 
+.step-value .caption svg {
+  margin-left: 3px;
+  vertical-align: -1px;
+}
+
 /* 진짜 시간 입력칸은 숫자 위에 투명하게 겹쳐 둔다: 누르면 기기의 시간 고르기 창이 열린다 */
 .step-value input {
   position: absolute;
@@ -1196,29 +1201,109 @@ label.step-value {
   }
 }
 
-/* ── 빈 화면·오류: 꺼진 3초 고리 하나, 큰 제목, 설명. 할 일은 아래 버튼 자리에 하나 ── */
+/* ── 불 끄기: 밤에 내려놓으면 2.6초 뒤부터 고리가 1초에 한 칸씩 꺼지고(차오른 순서의 반대), 버튼과 화면이 검게 꺼진다.
+   3초를 채워 켠 버튼이 3초에 걸쳐 꺼진다. 글자는 어두운 채로 남는다. 움직임을 끄면 켜진 채로 둔다 ── */
+.result.night {
+  animation: fade-in 0.6s var(--ease) both, lights-bg 1.4s ease-in-out 5.6s forwards;
+}
+
+.result.night .dial-fill {
+  animation: dial-drain 1s linear both;
+}
+
+.result.night .dial-fill.f2 {
+  animation-delay: 2.6s;
+}
+
+.result.night .dial-fill.f1 {
+  animation-delay: 3.6s;
+}
+
+.result.night .dial-fill.f0 {
+  animation-delay: 4.6s;
+}
+
+.result.night .dial-track {
+  animation: lights-track 1.4s ease-in-out 5.6s forwards;
+}
+
+.result.night .brake-core {
+  animation: lights-core 1.4s ease-in-out 5.6s forwards;
+}
+
+.result.night .title {
+  animation: rise 0.6s var(--ease) 0.3s both, lights-title 1.4s ease-in-out 5.6s forwards;
+}
+
+.result.night .lead,
+.result.night .caption {
+  animation: rise 0.6s var(--ease) 0.4s both, lights-lead 1.4s ease-in-out 5.6s forwards;
+}
+
+@keyframes dial-drain {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+
+@keyframes lights-bg {
+  to {
+    background-color: #000000;
+  }
+}
+
+@keyframes lights-track {
+  to {
+    stroke: rgba(237, 237, 237, 0.1);
+  }
+}
+
+@keyframes lights-core {
+  to {
+    background-color: rgba(237, 237, 237, 0.06);
+    color: rgba(237, 237, 237, 0.28);
+    box-shadow: 0 0 0 14px rgba(110, 223, 224, 0), 0 24px 64px -14px rgba(110, 223, 224, 0);
+  }
+}
+
+@keyframes lights-title {
+  to {
+    color: rgba(237, 237, 237, 0.72);
+  }
+}
+
+@keyframes lights-lead {
+  to {
+    color: rgba(237, 237, 237, 0.52);
+  }
+}
+
+/* 화면이 꺼지면 브라우저 띠 뒤에 비치는 바탕도 같이 (Brake.tsx가 붙인다). 컴퓨터에서는 폰 틀 바깥도 같이 꺼진다 */
+html.lights-off,
+html.lights-off body {
+  background: #000000;
+  transition: background-color 1.4s ease-in-out;
+}
+
+html.lights-off .screen.screen {
+  background: #000000;
+  box-shadow: none;
+}
+
+/* ── 빈 화면·오류: 제목과 설명은 다른 화면과 같은 위쪽 자리에, 남는 자리 가운데에 꺼진 3초 버튼 하나 ── */
 .state {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s6);
-  text-align: center;
-  padding-bottom: var(--s5);
-}
-
-.state .intro {
-  max-width: 304px;
-  gap: var(--s3);
-}
-
-.state .title {
-  font-size: 26px;
-}
-
-.state-icon {
-  color: var(--ink-4);
+  display: grid;
+  place-items: center;
+  min-height: 0;
 }
 
 /* ── 심볼(작은 3초 고리): 앱 안에서는 밝기로만 켠다 ── */
@@ -2199,9 +2284,6 @@ label.step-value {
     height: 132px;
   }
 
-  :where(.screen:not(:has(.landing))) .state {
-    gap: var(--s5);
-  }
 }
 
 /* 마우스가 있는 기기에서만 올려 두었을 때 반응 */

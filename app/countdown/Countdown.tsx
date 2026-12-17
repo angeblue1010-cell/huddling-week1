@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { formatClock, formatDuration, formatKoreanTime, deadlineHHMM, sleepStatus, type Goal } from "@/lib/sleep";
-import { Clock, Duration } from "@/lib/ui/Duration";
+import { formatClock, formatDuration, formatKoreanTime, deadlineHHMM, deadlineName, sleepStatus, type Goal } from "@/lib/sleep";
+import { Clock, Duration, KoreanTime } from "@/lib/ui/Duration";
 import { NightBar } from "@/lib/ui/NightBar";
 import { CountdownSkeleton } from "./CountdownSkeleton";
 
-/** S2: 1초마다 남은 수면시간과 마지노선까지 남은 시간을 다시 계산한다. */
+/** S2: 1초마다 남은 수면시간과 마지노선까지 남은 시간을 다시 계산한다. 낮에는 오늘 밤 마지노선이 주인공이다. */
 export function Countdown({ goal }: { goal: Goal }) {
   const [now, setNow] = useState<Date | null>(null);
 
@@ -22,11 +22,36 @@ export function Countdown({ goal }: { goal: Goal }) {
   const s = sleepStatus(goal, now);
   const over = s.msToDeadline < 0;
 
+  // 낮: 지금 잘 사람이 없으니 '지금 자면' 대신 오늘 밤 마지노선을 크게. 초는 세지 않는다 (아직 급하지 않다)
+  if (s.day) {
+    return (
+      <div className="countdown rise">
+        <section className="hero-num">
+          <h1 className="eyebrow">{deadlineName(goal)}</h1>
+          <p className="display">
+            <KoreanTime text={formatKoreanTime(deadlineHHMM(goal))} />
+          </p>
+          <p className="lead">이때 누우면 {formatDuration(goal.minSleepMinutes)} 자요.</p>
+        </section>
+
+        <section className="card timeline-card">
+          <div className="intro">
+            <p className="caption">마지노선까지</p>
+            <p className="figure">
+              <Duration minutes={Math.floor(s.msToDeadline / 60000)} />
+            </p>
+          </div>
+          <NightBar mode="live" now={now} deadline={s.deadline} wake={s.wake} day />
+        </section>
+      </div>
+    );
+  }
+
   // 마지노선을 넘겨도 색은 바꾸지 않는다: 숫자를 흐리게 하고, 놓친 시간은 빗금, 문장으로 알린다 (design.md 화면 패턴 4)
   return (
     <div className="countdown rise">
       <section className="hero-num" aria-live="off">
-        <p className="eyebrow">지금 자면</p>
+        <h1 className="eyebrow">지금 자면</h1>
         <p className={over ? "display dim" : "display"}>
           <Duration minutes={s.sleepLeftMinutes} />
         </p>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getUserId } from "@/lib/auth";
+import { KEPT_MAX_MINUTES } from "@/lib/sleep";
 import { createClient } from "@/lib/supabase/server";
 import { WeekNoSession, WeekView, type WeekNight } from "./WeekView";
 
@@ -29,7 +30,9 @@ export default async function WeekPage() {
   const nights: WeekNight[] = [6, 5, 4, 3, 2, 1, 0].map((ago) => {
     const date = nightDate(ago);
     const r = byDate.get(date);
-    return { date, holds: r?.holds ?? 0, opens: r?.opens ?? 0, keptMinutes: r?.kept_minutes ?? null };
+    // 낮에 내려놓은 것("16시간 남음")은 멈춘 횟수로만 세고, 지킨 잠과 평균에는 넣지 않는다
+    const kept = r?.kept_minutes ?? null;
+    return { date, holds: r?.holds ?? 0, opens: r?.opens ?? 0, keptMinutes: kept !== null && kept <= KEPT_MAX_MINUTES ? kept : null };
   });
 
   return <WeekView nights={nights} error={Boolean(error)} />;

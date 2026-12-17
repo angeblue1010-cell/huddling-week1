@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { ringSegments } from "./ring";
+import { Dial } from "./Dial";
 import { TopBar } from "./TopBar";
 
 type Kind = "empty" | "error";
 
-const SEGMENTS = ringSegments(50, 50, 40, 24);
-
-/** 빈 화면·오류 화면 공통 틀: 위 줄, 가운데 모양 하나 + 큰 제목 + 설명 한 줄, 맨 아래 할 일 하나 (docs/design.md 빈 화면·오류) */
+/** 빈 화면·오류 화면 공통 틀. 다른 화면과 같은 뼈대: 위 줄 → 큰 제목과 설명 → 가운데 꺼진 3초 버튼 → 맨 아래 할 일 하나 (docs/design.md 빈 화면·오류) */
 export function StateScreen({
   kind,
   title,
@@ -25,12 +23,12 @@ export function StateScreen({
   return (
     <div className="page docked">
       {top ?? <TopBar />}
-      <div className="state rise" role={kind === "error" ? "alert" : undefined}>
-        <StateIcon kind={kind} />
-        <div className="intro">
-          <h1 className="title">{title}</h1>
-          <p className="body">{body}</p>
-        </div>
+      <header className="intro rise" role={kind === "error" ? "alert" : undefined}>
+        <h1 className="title">{title}</h1>
+        <p className="body">{body}</p>
+      </header>
+      <div className="state rise">
+        <OffButton kind={kind} />
       </div>
       {/* 할 일은 다른 화면과 같은 자리(맨 아래)에 둔다 */}
       {(action || secondary) && (
@@ -53,19 +51,21 @@ export function StateScreen({
   );
 }
 
-/** 모양은 3초 고리에서 가져온다: 빈 화면은 꺼진 세 칸, 오류는 꺼진 세 칸 안에 느낌표. 색은 쓰지 않는다 */
-function StateIcon({ kind }: { kind: Kind }) {
+/** 모양은 3초 버튼에서 가져온다: 아직 켜지지 않은 버튼. 가운데는 빈 화면이면 점(기록의 '없음' 표시와 같은 말), 오류면 느낌표. 색은 쓰지 않고, 누를 수 없는 그림이다 */
+function OffButton({ kind }: { kind: Kind }) {
   return (
-    <svg className="state-icon" width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
-      {SEGMENTS.map((d) => (
-        <path key={d} d={d} fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
-      ))}
-      {kind === "error" && (
-        <>
-          <path d="M50 34v19" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          <circle cx="50" cy="65" r="3.6" fill="currentColor" />
-        </>
-      )}
-    </svg>
+    <span className="brake-dial sm off" aria-hidden="true">
+      <Dial mode="done" started={0} />
+      <span className="brake-core">
+        <svg width="40" height="40" viewBox="0 0 24 24">
+          <path
+            d={kind === "error" ? "M12 5v8.5M12 18.6v.1" : "M12 12v.1"}
+            stroke="currentColor"
+            strokeWidth={kind === "error" ? 2.8 : 5}
+            strokeLinecap="round"
+          />
+        </svg>
+      </span>
+    </span>
   );
 }
