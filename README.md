@@ -4,7 +4,7 @@
 
 **실제 화면:** https://saebyeok-brake.vercel.app (폰 화면 기준, 컴퓨터로 열면 폰 틀 안에 뜸. 다크·라이트는 기기 설정을 따름)
 
-**랜딩:** https://saebyeok-brake.vercel.app (처음 온 사람은 바로 랜딩. 목표를 정한 뒤에 다시 보려면 https://saebyeok-brake.vercel.app/intro)
+**랜딩:** https://saebyeok-brake.vercel.app (언제 열어도 랜딩이 먼저 보입니다. 목표를 정한 뒤에는 버튼이 '오늘 밤 보기'로 바뀝니다)
 
 ## 3주차: 브랜딩과 디자인 시스템
 
@@ -35,7 +35,7 @@
 
 ### 랜딩
 
-[saebyeok-brake.vercel.app/intro](https://saebyeok-brake.vercel.app/intro) · 처음 온 사람만 보고, 목표를 정한 뒤에는 이 주소로 다시 볼 수 있습니다.
+[saebyeok-brake.vercel.app](https://saebyeok-brake.vercel.app) · 첫 주소는 언제나 랜딩입니다.
 
 ![랜딩 전체, 다크·라이트](docs/screenshots/jarat-landing.jpg)
 

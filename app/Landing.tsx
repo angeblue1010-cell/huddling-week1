@@ -27,8 +27,17 @@ const FEATURES = [
   },
 ];
 
-/** 처음 온 사람에게 보이는 랜딩: 민트 첫 화면 → 기능 섹션 3개 → 시작하기 한 번 더 → 맨 아래 이름 한 줄. 제목(h1)은 첫 화면에 하나 */
-export function Landing() {
+/** 핵심 버튼. 목표를 이미 정한 사람에게 튜토리얼부터 다시 시키지 않는다 */
+function Start({ started }: { started?: boolean }) {
+  return (
+    <Link href={started ? "/countdown" : "/try"} className="primary">
+      {started ? "오늘 밤 보기" : "시작하기"}
+    </Link>
+  );
+}
+
+/** 랜딩: 민트 첫 화면 → 기능 섹션 3개 → 시작하기 한 번 더 → 맨 아래 이름 한 줄. 제목(h1)은 첫 화면에 하나. started: 이미 목표를 정한 사람 */
+export function Landing({ started }: { started?: boolean }) {
   return (
     <div className="landing">
       {/* 첫 화면: 가운데에 제목 · 한 줄 · 시작하기, 그 아래 움직이는 3초 멈춤 목업. 그림이나 무늬는 깔지 않는다 */}
@@ -41,9 +50,7 @@ export function Landing() {
             자려고 누웠는데 <br />또 폰 보고 있죠?
           </h1>
           <p className="lead">앱 열기 전에, 딱 3초 멈춰 드릴게요.</p>
-          <Link href="/try" className="primary">
-            시작하기
-          </Link>
+          <Start started={started} />
         </div>
         <BrakeDemo />
       </section>
@@ -72,9 +79,7 @@ export function Landing() {
           오늘 밤부터,
           <br />딱 3초만.
         </h2>
-        <Link href="/try" className="primary">
-          시작하기
-        </Link>
+        <Start started={started} />
       </Reveal>
 
       {/* 맨 아래 한 줄: 이름만. 더 읽을 것은 두지 않는다 */}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Symbol } from "./Symbol";
 
-/** 워드마크: 세 칸 고리(세 칸 모두 켜짐) + 자랏. 누르면 처음으로 (목표가 있으면 카운트다운으로 간다) */
+/** 워드마크: 세 칸 고리(세 칸 모두 켜짐) + 자랏. 누르면 랜딩으로 */
 export function Wordmark({ href = "/" }: { href?: string | null }) {
   const inner = (
     <>
