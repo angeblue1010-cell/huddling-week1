@@ -37,7 +37,7 @@ export function Countdown({ goal }: { goal: Goal }) {
         <section className="card timeline-card">
           <div className="intro">
             <p className="caption">마지노선까지</p>
-            <p className="figure">
+            <p className="figure steady">
               <Duration minutes={Math.floor(s.msToDeadline / 60000)} />
             </p>
           </div>

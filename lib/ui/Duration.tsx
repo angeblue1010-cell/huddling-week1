@@ -43,7 +43,8 @@ export function Clock({ text }: { text: string }) {
       {text.split(":").map((part, i) => (
         <Fragment key={i}>
           {i > 0 && <span className="colon">:</span>}
-          {part}
+          {/* 맨 앞 숫자는 제 폭으로: 고정폭의 1은 왼쪽이 비어 위아래 글자와 줄이 어긋난다. 초마다 바뀌는 뒤 숫자는 고정폭 그대로 */}
+          {i === 0 ? <span className="num-lead">{part}</span> : part}
         </Fragment>
       ))}
     </>

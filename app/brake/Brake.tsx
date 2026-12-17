@@ -1,23 +1,50 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { deadlineHHMM, deadlineName, deadlineReminder, formatDuration, formatKoreanTime, sleepStatus, type Goal } from "@/lib/sleep";
-import { recordBrake, type BrakeApp } from "./actions";
+import { recordBrake, type BrakeApp, type BrakeChoice } from "./actions";
 import { Clock, Duration, KoreanTime } from "@/lib/ui/Duration";
 import { Dial } from "@/lib/ui/Dial";
 import { Check } from "@/lib/ui/Check";
 import { APP_LABEL, openTarget } from "./target";
+import { useStaleReturn } from "./useStaleReturn";
+
+const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
 const PAUSE_SECONDS = 3;
 const LIGHTS_OFF_MS = 5600; // 결과가 뜨고 2.6초 뒤부터 고리 세 칸이 1초씩 꺼진 다음 (globals.css와 같은 값)
 
-type Phase = "choose" | "saving" | "held";
+const SAVE_WAIT_MS = 600; // '그래도 열기'가 기록을 기다리는 시간. 넘으면 저장은 뒤에서 이어지고 앱부터 연다
+const OPENING_MS = 2000; // 앱으로 넘어갈 시간. 그래도 이 화면이면(앱이 없거나 막혔으면) 다시 고를 수 있게 한다
 
-/** preview: 디자인 실험실에서 쓸 때. 기록을 저장하지 않고 앱도 열지 않는다. */
-export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: BrakeApp; viaShortcut: boolean; preview?: boolean }) {
+/** 내려놓은 순간의 값. 결과 화면을 켜 둔 채 시간이 흘러도 "7시간 49분 지켰어요."가 줄어들지 않는다 */
+type Held = { minutes: number; day: boolean };
+
+/**
+ * preview: 기록을 저장하지 않고 앱도 열지 않는다 (디자인 실험실, '3초 화면 먼저 보기').
+ * exit: 먼저 보기가 끝나면 돌아갈 주소. 진짜로 내려놓은 화면에는 아무 링크도 두지 않는다
+ */
+export function Brake({
+  goal,
+  app,
+  viaShortcut,
+  preview,
+  exit,
+}: {
+  goal: Goal;
+  app: BrakeApp;
+  viaShortcut: boolean;
+  preview?: boolean;
+  exit?: string;
+}) {
+  const router = useRouter();
   const [left, setLeft] = useState(PAUSE_SECONDS);
-  const [phase, setPhase] = useState<Phase>("choose");
+  const [opening, setOpening] = useState(false);
+  const [held, setHeld] = useState<Held | null>(null);
   const [saveFailed, setSaveFailed] = useState(false);
+  const openLogged = useRef(false);
   // 서버(UTC)와 브라우저의 시각대가 달라서, 숫자는 브라우저 시각을 안 뒤에 채운다 (그 전에는 같은 높이의 빈칸)
   const [now, setNow] = useState<Date | null>(null);
   // 고리 채우기와 초 세기를 같은 순간에 시작한다. 서버가 그린 화면에서 미리 차오르기 시작하면 글자와 고리가 어긋난다
@@ -47,40 +74,56 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
   const day = status?.day ?? false;
   const deadline = formatKoreanTime(deadlineHHMM(goal));
 
-  async function choose(choice: "hold" | "open") {
-    if (phase !== "choose") return;
-    setPhase("saving");
-    // 저장이 안 돼도 사람을 붙잡지 않는다: 내려놓기는 결과 화면으로, 열기는 그대로 앱으로
-    let saved = true;
-    if (!preview) {
+  // 한참 뒤에 이 탭으로 돌아오면 지나간 3초 화면 대신 지금 볼 화면으로 보낸다
+  useStaleReturn(goal, !preview);
+
+  /** 기록을 남긴다. 한 번 안 되면 잠깐 뒤에 한 번 더 해 본다 */
+  async function save(choice: BrakeChoice): Promise<boolean> {
+    if (preview) return true;
+    for (const wait of [0, 1500]) {
+      if (wait) await pause(wait);
       try {
-        saved = (await recordBrake(app, choice, sleepLeft)).ok;
+        if ((await recordBrake(app, choice, sleepLeft)).ok) return true;
       } catch {
-        saved = false;
+        /* 인터넷이 끊겼을 때 등: 한 번 더 */
       }
     }
-    if (choice === "hold") {
-      setSaveFailed(!saved);
-      setPhase("held");
+    return false;
+  }
+
+  // 누르는 순간 바로 결과를 보여 준다. 저장은 뒤에서 하고, 끝내 안 됐을 때만 결과 화면에 작게 알린다
+  function hold() {
+    if (held || opening) return;
+    setHeld({ minutes: sleepLeft, day });
+    void save("hold").then((ok) => setSaveFailed(!ok));
+  }
+
+  // 저장이 느려도 사람을 붙잡지 않는다: 잠깐만 기다렸다가 앱을 연다
+  async function open() {
+    if (held || opening) return;
+    if (preview) {
+      if (exit) router.push(exit);
       return;
     }
-    if (preview) {
-      setPhase("choose");
-      return;
+    setOpening(true);
+    // 앱이 안 열려 다시 눌러도 한 번으로 센다
+    if (!openLogged.current) {
+      openLogged.current = true;
+      await Promise.race([save("open"), pause(SAVE_WAIT_MS)]);
     }
     const target = openTarget(app, viaShortcut);
     if (target) window.location.href = target;
     else history.back();
+    window.setTimeout(() => setOpening(false), OPENING_MS);
   }
 
   // 폰 내려놓기를 고른 뒤: 더 볼 것이 없는 전체 화면 한 문장만 남긴다
-  if (phase === "held") {
+  if (held) {
     const note = saveFailed ? "이번 밤은 기록에 못 남겼어요." : undefined;
-    return day ? <BrakeResult reminder={deadlineReminder(goal)} note={note} /> : <BrakeResult minutes={sleepLeft} note={note} />;
+    return <BrakeResult {...(held.day ? { reminder: deadlineReminder(goal) } : { minutes: held.minutes })} note={note} exit={exit} />;
   }
 
   const waiting = left > 0;
-  const saving = phase === "saving";
   // 칸마다 1초 동안 차오른다: 0초에 첫 칸, 1초에 둘째 칸, 2초에 셋째 칸이 차오르기 시작해 3초에 다 찬다
   const started = ticking ? Math.min(PAUSE_SECONDS, PAUSE_SECONDS - left + 1) : 0;
 
@@ -103,9 +146,8 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
       <button
         type="button"
         className={waiting ? "brake-button" : "brake-button ready"}
-        onClick={() => choose("hold")}
+        onClick={hold}
         disabled={waiting}
-        aria-busy={saving || undefined}
       >
         <span className="brake-dial">
           <Dial started={started} />
@@ -119,8 +161,8 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
       </button>
 
       {/* 숨기지 않지만 작게. 3초 동안은 보이지 않는다 */}
-      <button type="button" className="text-button" onClick={() => choose("open")} disabled={waiting || saving}>
-        그래도 열기
+      <button type="button" className="text-button" onClick={open} disabled={waiting} aria-busy={opening || undefined}>
+        {opening ? "여는 중…" : "그래도 열기"}
       </button>
     </div>
   );
@@ -129,9 +171,10 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
 /**
  * 결과 화면: 버튼·링크 없이 한 문장. 방금 누른 버튼이 켜진 채로 나타났다가,
  * 고리가 1초에 한 칸씩 꺼지고 화면도 검게 꺼진다 (globals.css '불 끄기'). 저장이 안 됐으면 그 사실만 작게.
+ * exit: 먼저 보기에서만. 돌아갈 길을 하나 둔다
  * minutes: 밤에 내려놓았을 때 지킨 잠 / reminder: 낮에 내려놓았을 때 오늘 밤 마지노선 한 문장
  */
-export function BrakeResult({ minutes, reminder = "", note }: { minutes?: number; reminder?: string; note?: string }) {
+export function BrakeResult({ minutes, reminder = "", note, exit }: { minutes?: number; reminder?: string; note?: string; exit?: string }) {
   const day = minutes === undefined;
 
   // 화면이 꺼질 때 브라우저의 위아래 띠도 같이 어두워지게 한다. 낮이거나 움직임 줄이기면 켜진 채로 둔다
@@ -161,6 +204,11 @@ export function BrakeResult({ minutes, reminder = "", note }: { minutes?: number
       <p className="title">{day ? "잘했어요." : "잘 자요."}</p>
       <p className="lead">{day ? <Clock text={reminder} /> : `${formatDuration(minutes)} 지켰어요.`}</p>
       {note && <p className="caption">{note}</p>}
+      {exit && (
+        <Link href={exit} className="text-button result-exit">
+          돌아가기
+        </Link>
+      )}
     </div>
   );
 }

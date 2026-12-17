@@ -352,6 +352,19 @@ a.wordmark:active {
   text-wrap: pretty;
 }
 
+/* 문장 속 숫자는 제 폭으로. 고정폭의 1은 왼쪽이 비어 "12번"이 안으로 들여쓴 것처럼 보인다 */
+.title,
+.heading,
+.lead,
+.body,
+.row-sub,
+.badge,
+.brake-label,
+.figure.steady,
+.num-lead {
+  font-variant-numeric: proportional-nums;
+}
+
 .error {
   font-size: 15px;
   color: var(--ink-2);
@@ -736,10 +749,6 @@ a.primary {
 
 .brake-button:active:not(:disabled) .brake-core {
   transform: scale(0.96);
-}
-
-.brake-button[aria-busy] .brake-core {
-  animation: breathe 1.2s ease-in-out infinite;
 }
 
 .brake-label {
@@ -1128,6 +1137,160 @@ label.step-value {
   gap: var(--s5);
 }
 
+/* ── 3초 화면 켜기(설정 안내): 번호 · 단축어 앱에 보이는 이름 · 할 일 한 줄 · 옮겨 적을 값 ── */
+.page.docked.setup {
+  gap: var(--s7);
+}
+
+.setup .topbar {
+  margin-bottom: calc(var(--s6) * -1);
+}
+
+.setup .intro .text-button {
+  margin-top: var(--s2);
+}
+
+.setup-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.steps {
+  list-style: none;
+  gap: 0;
+  padding: var(--s2) var(--s5);
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  column-gap: var(--s4);
+  padding: 20px 0;
+}
+
+.step + .step {
+  border-top: 1px solid var(--hairline);
+}
+
+.step-n {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--chip);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.step-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.step-name {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 24px;
+}
+
+.step-text {
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  line-height: 1.6;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.step-text b {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+
+/* 옮겨 적을 값: 줄 전체가 복사 버튼 */
+.copy {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 44px;
+  margin-top: var(--s2);
+  padding: 10px 14px;
+  border: none;
+  border-radius: 12px;
+  background: var(--chip);
+  text-align: left;
+  letter-spacing: -0.015em;
+  transition: opacity 0.15s var(--ease);
+}
+
+.copy:active {
+  opacity: 0.6;
+}
+
+.copy-value {
+  min-width: 0;
+  overflow-wrap: anywhere; /* 주소는 길어도 자르지 않는다: 어느 앱 주소인지 보여야 한다 */
+  word-break: keep-all;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink-1);
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.copy-act {
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* 둘 중 하나 고르기 */
+.segment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s1);
+  padding: var(--s1);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.segment button {
+  height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-3);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.segment button[aria-pressed="true"] {
+  background: var(--chip);
+  color: var(--ink-1);
+}
+
+@media (max-width: 359px) {
+  .steps {
+    padding-inline: var(--s4);
+  }
+
+  .step {
+    column-gap: var(--s3);
+  }
+}
+
 /* ── 결과: 방금 누른 버튼이 켜진 채로, 한 문장 ── */
 .result {
   position: fixed;
@@ -1164,6 +1327,13 @@ label.step-value {
 
 .result .caption {
   animation: rise 0.6s var(--ease) 0.55s both;
+}
+
+/* 먼저 보기에서만 나오는 돌아가는 길: 문장을 밀지 않게 화면 아래에 따로 둔다 */
+.result-exit {
+  position: absolute;
+  bottom: calc(var(--s4) + env(safe-area-inset-bottom));
+  animation: rise 0.6s var(--ease) 0.9s both;
 }
 
 @keyframes check-draw {
@@ -2253,7 +2423,7 @@ html.lights-off .screen.screen {
 
   :where(.screen:not(:has(.landing))) .countdown {
     gap: var(--s5);
-    padding-bottom: var(--s3);
+    padding-bottom: var(--s2);
   }
 
   :where(.screen:not(:has(.landing))) .timeline-card {

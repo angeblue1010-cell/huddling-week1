@@ -1,6 +1,8 @@
 import type { BrakeApp } from "./actions";
 
 export const APP_LABEL: Record<BrakeApp, string> = { instagram: "인스타그램", youtube: "유튜브", other: "앱" };
+/** iOS 단축어 이름. 사용자 폰에 만든 단축어와 글자까지 같아야 해서, 브랜드 이름이 바뀌어도 그대로 둔다 */
+export const PASS_SHORTCUT = "새벽 제동 통과";
 const APP_SCHEME: Record<BrakeApp, string | null> = { instagram: "instagram://", youtube: "youtube://", other: null };
 
 /**
@@ -9,7 +11,7 @@ const APP_SCHEME: Record<BrakeApp, string | null> = { instagram: "instagram://",
  */
 export function openTarget(app: BrakeApp, viaShortcut: boolean): string | null {
   if (viaShortcut) {
-    return `shortcuts://run-shortcut?name=${encodeURIComponent("새벽 제동 통과")}&input=text&text=${app}`;
+    return `shortcuts://run-shortcut?name=${encodeURIComponent(PASS_SHORTCUT)}&input=text&text=${app}`;
   }
   return APP_SCHEME[app];
 }

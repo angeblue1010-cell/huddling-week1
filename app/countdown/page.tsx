@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { requireUserId } from "@/lib/auth";
+import { hasUsedBrake } from "@/lib/brakeUsed";
 import { getGoal } from "@/lib/goal";
 import { CountdownScreen } from "./CountdownScreen";
 
@@ -12,8 +13,8 @@ export const metadata: Metadata = { title: "오늘 밤" };
  */
 export default async function CountdownPage() {
   await requireUserId();
-  const goal = await getGoal();
+  const [goal, used] = await Promise.all([getGoal(), hasUsedBrake()]);
   if (!goal) redirect("/goal");
 
-  return <CountdownScreen goal={goal} />;
+  return <CountdownScreen goal={goal} setup={!used} />;
 }

@@ -11,6 +11,7 @@ import { Check } from "@/lib/ui/Check";
 import { NightBar } from "@/lib/ui/NightBar";
 import { TopBar } from "@/lib/ui/TopBar";
 import { Brake, BrakeResult } from "@/app/brake/Brake";
+import { SetupScreen } from "@/app/setup/SetupScreen";
 import { Landing } from "@/app/Landing";
 import { ErrorPreview } from "./ErrorPreview";
 import { CountdownOverPreview } from "./CountdownOverPreview";
@@ -53,6 +54,10 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   if (screen === "landing") return <Landing />;
   if (screen === "goal-edit") return <GoalScreen goal={goal} />;
   if (screen === "countdown") return <CountdownScreen goal={goal} />;
+  if (screen === "countdown-new") return <CountdownScreen goal={goal} setup />;
+  if (screen === "setup") return <SetupScreen iphone />;
+  if (screen === "setup-other") return <SetupScreen iphone={false} />;
+  if (screen === "result-try") return <BrakeResult minutes={405} exit="/drafts/lab?screen=setup" />;
   if (screen === "countdown-over") return <CountdownOverPreview />;
   if (screen === "brake") return <Brake goal={goal} app="instagram" viaShortcut={false} preview />;
   if (screen === "result") return <BrakeResult minutes={405} />;
@@ -165,10 +170,14 @@ const SCREENS = [
   "landing",
   "goal-edit",
   "countdown",
+  "countdown-new",
+  "setup",
+  "setup-other",
   "countdown-over",
   "brake",
   "result",
   "result-day",
+  "result-try",
   "week",
   "week-loading",
   "week-empty",

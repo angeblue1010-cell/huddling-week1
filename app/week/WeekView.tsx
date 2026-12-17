@@ -20,9 +20,6 @@ const BACK = (
   </NavLink>
 );
 
-/** iOS 단축어 자동화 설정법 (docs/shortcuts.md) */
-const SHORTCUTS_GUIDE = "https://github.com/angeblue1010-cell/huddling-week1/blob/main/docs/shortcuts.md";
-
 function parts(date: string) {
   const [y, m, d] = date.split("-").map(Number);
   const day = DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
@@ -36,7 +33,6 @@ function stateOf(n: WeekNight): NightState {
 }
 
 function subText(n: WeekNight): string {
-  if (n.holds === 0 && n.opens === 0) return "기록 없음";
   const out = [];
   if (n.holds > 0) out.push(`${n.holds}번 멈췄어요`);
   if (n.opens > 0) out.push(`${n.opens}번 열었어요`);
@@ -124,13 +120,9 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
           <div className="stack">
             <p className="body">{"인스타·유튜브를 열 때 3초 화면이 뜨면, 그\u00a0밤이 여기에 하나씩 쌓여요."}</p>
             {/* 기록이 안 쌓이는 가장 흔한 이유는 단축어 자동화를 아직 안 만든 것 */}
-            <a href={SHORTCUTS_GUIDE} target="_blank" rel="noopener noreferrer" className="text-button inline">
+            <Link href="/setup" className="text-button inline">
               3초 화면 켜는 법
-              {/* 앱 밖(설명서)으로 나가는 링크 */}
-              <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M8 16L16 8M9.5 8H16v6.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            </Link>
           </div>
         </section>
       ) : (
@@ -155,7 +147,8 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
           <section className="stack rise">
             <h2 className="heading">기록</h2>
             <ul className="rows">
-              {[...nights].reverse().map((n) => {
+              {/* 안 쓴 밤은 위의 7일 줄이 이미 점으로 보여 준다. 목록에는 쓴 밤만 */}
+              {[...nights].reverse().filter((n) => stateOf(n) !== "none").map((n) => {
                 const p = parts(n.date);
                 const state = stateOf(n);
                 return (
@@ -177,6 +170,11 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
               })}
             </ul>
           </section>
+
+          {/* 다른 앱에도 켜거나, 3초 화면이 안 뜰 때 다시 볼 곳 */}
+          <Link href="/setup" className="text-button rise">
+            3초 화면 켜는 법
+          </Link>
         </>
       )}
     </div>
