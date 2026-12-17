@@ -1468,6 +1468,107 @@ html.lights-off .screen.screen {
   box-shadow: none;
 }
 
+/* ── 튜토리얼(/try): 밤의 홈 화면에서 인스타를 누르면 진짜 3초 화면이 올라온다. 앱 그림은 랜딩 목업과 같은 부품 ── */
+.try {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  outline: none; /* 장면이 바뀔 때 초점만 옮기는 자리라 테두리를 그리지 않는다 */
+}
+
+.try > .brake {
+  animation: scene-up 0.45s var(--ease) both;
+}
+
+@keyframes scene-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+.try-home {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* 누를 것 하나만 켜 둔다. 나머지 앱은 배경으로 물러난다 */
+.try-home .home-app:not(.go) {
+  opacity: 0.4;
+}
+
+.home-app.go {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.home-app.go .home-icon {
+  position: relative;
+  color: var(--on-mint);
+  background: var(--mint);
+  transition: transform 0.15s var(--ease);
+}
+
+.home-app.go .home-label {
+  font-weight: 700;
+  color: var(--ink-1);
+}
+
+.home-app.go:active .home-icon {
+  transform: scale(0.94);
+}
+
+/* 여기를 누르라는 표시: 아이콘 테두리가 천천히 퍼졌다 사라진다 */
+.home-app.go .home-icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink-1);
+  border-radius: inherit;
+  opacity: 0;
+  animation: tap-hint 2s var(--ease) 0.8s infinite;
+}
+
+@keyframes tap-hint {
+  0% {
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.34);
+  }
+}
+
+/* 연습이 끝난 자리: 결과 화면과 같은 모양 + 아래에 다음 할 일. 글은 버튼 자리만큼 위로 올린다 */
+.result.next {
+  padding: 0 var(--s5) 112px;
+}
+
+.result-next {
+  position: absolute;
+  inset: auto var(--s5) calc(var(--s4) + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  animation: rise 0.6s var(--ease) 1.1s both;
+}
+
+/* 아주 좁은 화면(360 미만): 앱 네 칸이 위젯 폭 안에, '그냥 열어도 돼요.'가 한 줄에 들어가게 */
+@media (max-width: 359px) {
+  .try-home .home-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .result.next .title {
+    font-size: 36px;
+  }
+}
+
 /* ── 빈 화면·오류: 제목과 설명은 다른 화면과 같은 위쪽 자리에, 남는 자리 가운데에 꺼진 3초 버튼 하나 ── */
 .state {
   flex: 1;
@@ -1980,6 +2081,7 @@ html.lights-off .screen.screen {
 .home-time {
   font-size: 60px;
   font-weight: 300;
+  font-variant-numeric: proportional-nums;
   line-height: 1;
   letter-spacing: -0.04em;
 }
@@ -2007,7 +2109,7 @@ html.lights-off .screen.screen {
   background: rgba(var(--fg-rgb), 0.08);
 }
 
-.home-icon > svg > path {
+.home-icon > svg:not(.symbol) > path {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -2454,6 +2556,18 @@ html.lights-off .screen.screen {
     height: 132px;
   }
 
+  .try-home {
+    gap: var(--s5);
+  }
+
+  .try-home .home-widget {
+    height: 104px;
+    padding: var(--s4) 20px;
+  }
+
+  .try-home .home-time {
+    font-size: 48px;
+  }
 }
 
 /* 마우스가 있는 기기에서만 올려 두었을 때 반응 */

@@ -12,6 +12,7 @@ import { NightBar } from "@/lib/ui/NightBar";
 import { TopBar } from "@/lib/ui/TopBar";
 import { Brake, BrakeResult } from "@/app/brake/Brake";
 import { SetupScreen } from "@/app/setup/SetupScreen";
+import { TryScreen } from "@/app/try/TryScreen";
 import { Landing } from "@/app/Landing";
 import { ErrorPreview } from "./ErrorPreview";
 import { CountdownOverPreview } from "./CountdownOverPreview";
@@ -52,6 +53,10 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   // ?wake=14:45&sleep=540 으로 다른 목표를 넣어 볼 수 있다 (카운트다운·3초 멈춤·목표 고치기)
   const goal = { wakeTime: typeof wake === "string" ? wake : SAMPLE_GOAL.wakeTime, minSleepMinutes: Number(sleep) || SAMPLE_GOAL.minSleepMinutes };
   if (screen === "landing") return <Landing />;
+  if (screen === "try") return <TryScreen />;
+  if (screen === "try-brake") return <TryScreen start="brake" />;
+  if (screen === "try-held") return <TryScreen start="held" />;
+  if (screen === "try-opened") return <TryScreen start="opened" />;
   if (screen === "goal-edit") return <GoalScreen goal={goal} />;
   if (screen === "countdown") return <CountdownScreen goal={goal} />;
   if (screen === "countdown-new") return <CountdownScreen goal={goal} setup />;
@@ -168,6 +173,10 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
 
 const SCREENS = [
   "landing",
+  "try",
+  "try-brake",
+  "try-held",
+  "try-opened",
   "goal-edit",
   "countdown",
   "countdown-new",

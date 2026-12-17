@@ -25,6 +25,7 @@ type Held = { minutes: number; day: boolean };
 /**
  * preview: 기록을 저장하지 않고 앱도 열지 않는다 (디자인 실험실, '3초 화면 먼저 보기').
  * exit: 먼저 보기가 끝나면 돌아갈 주소. 진짜로 내려놓은 화면에는 아무 링크도 두지 않는다
+ * sample · onChoose: 튜토리얼(app/try). 지금 시각 대신 예시 밤 시각을 쓰고, 고른 뒤는 튜토리얼이 이어받는다
  */
 export function Brake({
   goal,
@@ -32,12 +33,16 @@ export function Brake({
   viaShortcut,
   preview,
   exit,
+  sample,
+  onChoose,
 }: {
   goal: Goal;
   app: BrakeApp;
   viaShortcut: boolean;
   preview?: boolean;
   exit?: string;
+  sample?: Date;
+  onChoose?: (choice: BrakeChoice) => void;
 }) {
   const router = useRouter();
   const [left, setLeft] = useState(PAUSE_SECONDS);
@@ -46,17 +51,17 @@ export function Brake({
   const [saveFailed, setSaveFailed] = useState(false);
   const openLogged = useRef(false);
   // 서버(UTC)와 브라우저의 시각대가 달라서, 숫자는 브라우저 시각을 안 뒤에 채운다 (그 전에는 같은 높이의 빈칸)
-  const [now, setNow] = useState<Date | null>(null);
+  const [now, setNow] = useState<Date | null>(sample ?? null);
   // 고리 채우기와 초 세기를 같은 순간에 시작한다. 서버가 그린 화면에서 미리 차오르기 시작하면 글자와 고리가 어긋난다
   const [ticking, setTicking] = useState(false);
 
   useEffect(() => {
-    setNow(new Date());
+    if (!sample) setNow(new Date());
     let id: ReturnType<typeof setInterval> | undefined;
     const raf = requestAnimationFrame(() => {
       setTicking(true);
       id = setInterval(() => {
-        setNow(new Date());
+        if (!sample) setNow(new Date());
         setLeft((s) => Math.max(0, s - 1));
       }, 1000);
     });
@@ -64,7 +69,7 @@ export function Brake({
       cancelAnimationFrame(raf);
       if (id) clearInterval(id);
     };
-  }, []);
+  }, [sample]);
 
   const status = now ? sleepStatus(goal, now) : null;
   const sleepLeft = status?.sleepLeftMinutes ?? 0;
@@ -93,6 +98,7 @@ export function Brake({
 
   // 누르는 순간 바로 결과를 보여 준다. 저장은 뒤에서 하고, 끝내 안 됐을 때만 결과 화면에 작게 알린다
   function hold() {
+    if (onChoose) return onChoose("hold");
     if (held || opening) return;
     setHeld({ minutes: sleepLeft, day });
     void save("hold").then((ok) => setSaveFailed(!ok));
@@ -100,6 +106,7 @@ export function Brake({
 
   // 저장이 느려도 사람을 붙잡지 않는다: 잠깐만 기다렸다가 앱을 연다
   async function open() {
+    if (onChoose) return onChoose("open");
     if (held || opening) return;
     if (preview) {
       if (exit) router.push(exit);

@@ -41,7 +41,7 @@ export function Landing() {
             자려고 누웠는데 <br />또 폰 보고 있죠?
           </h1>
           <p className="lead">앱 열기 전에, 딱 3초 멈춰 드릴게요.</p>
-          <Link href="/goal" className="primary">
+          <Link href="/try" className="primary">
             시작하기
           </Link>
         </div>
@@ -72,7 +72,7 @@ export function Landing() {
           오늘 밤부터,
           <br />딱 3초만.
         </h2>
-        <Link href="/goal" className="primary">
+        <Link href="/try" className="primary">
           시작하기
         </Link>
       </Reveal>

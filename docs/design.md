@@ -2,10 +2,10 @@
 
 # 디자인 시스템 (design.md)
 
-- **날짜:** 2026-12-16 (v4 · v5 · v6 · v7: 2026-12-17)
+- **날짜:** 2026-12-16 (v4 · v5 · v6 · v7 · v8: 2026-12-17)
 - **근거:** [mood-card.md](./mood-card.md)(무드 카드·무드보드), [04-prd.md](./04-prd.md), [slices.md](./slices.md), [decisions.md](./decisions.md) D8·D9
 - **코드:** 토큰과 부품은 `app/globals.css` 하나에 있다. 공통 부품은 `lib/ui/`(Duration·Mark·Symbol·StateScreen)
-- **미리 보기:** `/drafts/lab` — 주간 기록 화면과 부품. `?screen=` 뒤에 `landing` · `countdown` · `countdown-new` · `setup` · `setup-other` · `countdown-over` · `brake` · `result` · `goal-edit` · `result-day` · `week` · `week-loading` · `week-empty` · `week-no-hold` · `week-error` · `error` · `not-found`를 붙이면 그 화면만 예시 데이터로 그린다 (기록은 저장되지 않음)
+- **미리 보기:** `/drafts/lab` — 주간 기록 화면과 부품. `?screen=` 뒤에 `landing` · `try` · `try-brake` · `try-held` · `try-opened` · `countdown` · `countdown-new` · `setup` · `setup-other` · `countdown-over` · `brake` · `result` · `goal-edit` · `result-day` · `week` · `week-loading` · `week-empty` · `week-no-hold` · `week-error` · `error` · `not-found`를 붙이면 그 화면만 예시 데이터로 그린다 (기록은 저장되지 않음)
 - **함께 볼 것:** [messages.md](./messages.md)(빈 화면·오류 안내 문구), [test-memo.md](./test-memo.md)(처음 본 사람 테스트)
 - **정한 방법:** 아래 9가지를 하나씩 골랐다. 고르지 않은 선택지는 맨 아래 '하지 말 것'에 남겼다.
 
@@ -35,6 +35,8 @@
 > 3. **돌아왔을 때.** 남아 있던 3초 화면·결과 화면을 10분 넘게 지나 다시 보면, 아침·낮에는 기록으로, 밤에는 카운트다운으로 바뀐다.
 > 4. **숫자 줄 맞춤.** 문장 속 숫자와 시계의 맨 앞 숫자는 제 폭으로. "12번", "1:49:58"이 안으로 들여쓴 것처럼 보이던 것을 고쳤다.
 > 5. **쓴 밤만 목록에.** '기록 없음' 줄을 뺐다. 안 쓴 밤은 7일 줄의 점이 이미 보여 준다.
+>
+> **v8 튜토리얼 (12/17 피드백 "온보딩이 부담되면 튜토리얼로"):** 시작하기를 누르면 설명이나 입력 대신 3초 화면부터 한 번 눌러 본다 (`/try`, decisions.md D17). 홈 화면에서 인스타 누르기 → 진짜 3초 화면 → 결과 → 목표 정하기. 새 부품은 만들지 않고 랜딩의 홈 화면 그림과 진짜 3초 화면을 그대로 쓴다.
 
 ---
 
@@ -205,6 +207,8 @@
 | **목록 한 줄 (기록)** | 표시 22 · 두 줄(요일+날짜 / 내용) · 오른쪽 지킨 시간 20. 위아래 16, 줄 사이에만 선 | 쓴 밤만, 최근 밤부터. 지키지 못한 밤은 글자 ink-3(요일은 가늘게 500), 표시만 ink-4. 지킨 시간이 없으면 오른쪽 칸을 비운다(줄표를 넣지 않는다) |
 | **있음·없음 표시** `Mark` | 지킨 밤: ink-1로 채운 원 + 바탕색 체크 / 연 밤: 빈 원(ink-4 1.5px) / 기록 없음: 4px 점 / 오늘 밤 기다리는 중: 점선 원(ink-3 1.5px) | 색이 아니라 모양과 채움으로 구분. 채운 원은 지킨 밤과 결과 화면에만 |
 | **설정 순서** `.steps` | 카드 하나 안에 번호 줄. 번호 24 동그라미(chip, 13/700) · 이름 17/650 · 할 일 15 ink-3. 단축어 앱에 보이는 이름은 600 ink-1로 굵게. 줄 위아래 20, 사이에만 선 | `/setup`에만. 이름은 이 맥의 단축어 앱에서 확인한 글자 그대로 쓴다 |
+| **연습용 홈 화면** `.try-home` | 시계 위젯(높이 136) + 앱 8개(64, 모서리 18). 누를 인스타그램만 민트 바탕 + 밤색 선 + 이름 700, 나머지는 투명도 0.4. 2초마다 테두리가 한 번 퍼진다 | `/try`에만. 이 화면의 핵심 버튼은 인스타그램 아이콘이라 아래 버튼을 두지 않는다 |
+| **연습의 끝** `.result.next` | 결과 화면과 같은 모양 + 아래에 핵심 버튼 '내 시간으로 맞추기'. '그래도 열기'를 골랐으면 버튼을 켜지 않고 보조 버튼 '다시 해 보기'를 더한다 | 연습이라 불을 끄지 않는다. 진짜 결과 화면에는 여전히 버튼을 두지 않는다 |
 | **복사 칸** `.copy` | 높이 44 이상, chip, 모서리 12. 왼쪽 값 15/500, 오른쪽 "복사" → "복사됨" 14/600. 줄 전체가 버튼 | 그대로 옮겨 적어야 하는 값에만. 주소는 자르지 않고 뜻이 나뉘는 곳에서 줄을 바꾼다 |
 | **둘 중 하나** `.segment` | 높이 44 칸 둘, 바탕 card, 고른 칸만 chip + ink-1 | 인스타그램 / 유튜브 |
 | **배지** `.badge` | 높이 28, 좌우 10, 카드 안에서는 chip(카드 밖은 surface-2), 선 없음, 모서리 8, 13/600 ink-2 | 상태를 짧게 ("7일 중 5일"). 주색 바탕 배지는 만들지 않는다 |
@@ -238,6 +242,8 @@
 | 결과 (S3 다음) | `/brake`에서 폰 내려놓기를 누른 뒤 | 켜진 3초 고리 버튼 + "잘 자요." + N시간 M분 지켰어 | 없음 (화면 전체가 한 문장) |
 | 주간 기록 (S4) | `/week` | 이번 주 N번 멈췄네 + 평균 지킨 잠 | 없음 (보조 링크 하나) |
 
+키 스크린 앞: **튜토리얼** `/try` — 처음 온 사람이 목표를 정하기 전에 3초 화면을 한 번 눌러 본다. 건너뛰면 바로 목표 정하기.
+
 키 스크린 다음: **3초 화면 켜기** `/setup` — 단축어 만드는 순서 둘 + 핵심 버튼 '단축어 앱 열기'. 아이폰이 아니면 '3초 화면 먼저 보기'.
 
 ## 랜딩
@@ -250,7 +256,7 @@
 
 빈 화면·오류·불러오는 중·없는 주소는 위 패턴 5~7과 [messages.md](./messages.md)를 따른다.
 
-캡처: 이번에 바꾼 화면 [v7](./screenshots/jarat-v7.jpg) · [v6](./screenshots/jarat-v6.jpg) / 아래는 v5 때 찍은 것 (375×812): 실제 폰 높이 [SE 553 · 기본 659](./screenshots/jarat-real-heights.jpg) / 키 스크린 [다크](./screenshots/jarat-key-dark.jpg) · [라이트](./screenshots/jarat-key-light.jpg) / 랜딩 전체 [휴대폰 다크·라이트](./screenshots/jarat-landing.jpg) · [PC 다크·라이트](./screenshots/jarat-landing-pc.jpg) / 새로 채운 상태 화면 [다크](./screenshots/jarat-states-new.jpg) / 상태 화면 [라이트](./screenshots/jarat-states-light.jpg) · [다크](./screenshots/jarat-states-dark.jpg) / 컴퓨터 화면 [라이트](./screenshots/jarat-desktop-light.jpg) · [다크](./screenshots/jarat-desktop-dark.jpg)
+캡처: 튜토리얼 [v8](./screenshots/jarat-v8-try.jpg) · 이전에 바꾼 화면 [v7](./screenshots/jarat-v7.jpg) · [v6](./screenshots/jarat-v6.jpg) / 아래는 v5 때 찍은 것 (375×812): 실제 폰 높이 [SE 553 · 기본 659](./screenshots/jarat-real-heights.jpg) / 키 스크린 [다크](./screenshots/jarat-key-dark.jpg) · [라이트](./screenshots/jarat-key-light.jpg) / 랜딩 전체 [휴대폰 다크·라이트](./screenshots/jarat-landing.jpg) · [PC 다크·라이트](./screenshots/jarat-landing-pc.jpg) / 새로 채운 상태 화면 [다크](./screenshots/jarat-states-new.jpg) / 상태 화면 [라이트](./screenshots/jarat-states-light.jpg) · [다크](./screenshots/jarat-states-dark.jpg) / 컴퓨터 화면 [라이트](./screenshots/jarat-desktop-light.jpg) · [다크](./screenshots/jarat-desktop-dark.jpg)
 
 ---
 

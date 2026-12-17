@@ -7,6 +7,7 @@ import { NightBar } from "@/lib/ui/NightBar";
 import { Symbol } from "@/lib/ui/Symbol";
 import { ringSegments } from "@/lib/ui/ring";
 import { formatKoreanTime, toHHMM } from "@/lib/sleep";
+import { HOME_APPS } from "./homeApps";
 import { useDemoLoop } from "./useDemoLoop";
 
 /*
@@ -260,17 +261,6 @@ export function BrakeDemo() {
 
 /* ── 2. 인스타·유튜브를 열 때 (S3): 홈 화면에서 인스타그램을 누르면 3초 화면이 먼저 올라온다 ── */
 const HOME_STEPS = [700, 350, 300, 1000, 1000, 1000, 1300] as const;
-
-// 다른 앱은 로고 대신 뜻만 그린 아이콘
-const HOME_APPS: { name: string; icon: React.ReactNode }[] = [
-  { name: "메시지", icon: <path d="M5 6.5h14v9h-8l-4 3.2v-3.2H5z" /> },
-  { name: "사진", icon: <path d="M4.5 17.5l5-6.2 3.6 4 2.4-2.6 4 4.8zM15.8 6.8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" /> },
-  { name: "카메라", icon: <path d="M4.5 8.5h3.6l1.4-2.2h5l1.4 2.2h3.6v9.2h-15zM12 10.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z" /> },
-  { name: "시계", icon: <path d="M12 4.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zM12 8v4l2.8 1.8" /> },
-  { name: "인스타그램", icon: <path d="M12 18.6s-7.2-4.3-7.2-9.1A3.8 3.8 0 0 1 12 7.7a3.8 3.8 0 0 1 7.2 1.8c0 4.8-7.2 9.1-7.2 9.1z" /> },
-  { name: "유튜브", icon: <path d="M8.5 6.2l9.5 5.8-9.5 5.8z" /> },
-  { name: "음악", icon: <path d="M9.6 16.8V6.6l8-1.6v10.2M7.6 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM15.6 13.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" /> },
-];
 
 export function HomeDemo() {
   const { ref, step } = useDemoLoop(HOME_STEPS, 4);
