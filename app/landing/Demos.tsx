@@ -17,9 +17,20 @@ import { useDemoLoop } from "./useDemoLoop";
 
 const RING = ringSegments(100, 100, 92, 14);
 
-function Phone({ stageRef, time, children }: { stageRef: React.Ref<HTMLDivElement>; time: string; children: React.ReactNode }) {
+/** big: 첫 화면에서 조금 더 크게 */
+function Phone({
+  stageRef,
+  time,
+  big,
+  children,
+}: {
+  stageRef: React.Ref<HTMLDivElement>;
+  time: string;
+  big?: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="phone-stage" ref={stageRef} aria-hidden="true" inert>
+    <div className={big ? "phone-stage big" : "phone-stage"} ref={stageRef} aria-hidden="true" inert>
       <div className="phone">
         <div className="phone-screen">
           <div className="phone-canvas">
@@ -48,7 +59,14 @@ function MockWordmark() {
 function Chevron({ back }: { back?: boolean }) {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24">
-      <path d={back ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d={back ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -56,7 +74,12 @@ function Chevron({ back }: { back?: boolean }) {
 function Sign({ plus }: { plus?: boolean }) {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24">
-      <path d={plus ? "M12 5v14M5 12h14" : "M5 12h14"} stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path
+        d={plus ? "M12 5v14M5 12h14" : "M5 12h14"}
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -68,7 +91,12 @@ function Fills({ filled, instant }: { filled: number; instant?: boolean }) {
         <path key={`t${d}`} d={d} className="dial-track" />
       ))}
       {RING.map((d, i) => (
-        <path key={`f${d}`} d={d} pathLength={1} className={`mock-fill${i < filled ? " on" : ""}${instant ? " instant" : ""}`} />
+        <path
+          key={`f${d}`}
+          d={d}
+          pathLength={1}
+          className={`mock-fill${i < filled ? " on" : ""}${instant ? " instant" : ""}`}
+        />
       ))}
     </svg>
   );
@@ -103,7 +131,11 @@ export function GoalDemo() {
                   <KoreanTime text={formatKoreanTime(toHHMM(wake))} />
                 </span>
               </span>
-              <span className={step === 1 || step === 3 ? "step-btn tapping" : "step-btn"}>
+              <span
+                className={
+                  step === 1 || step === 3 ? "step-btn tapping" : "step-btn"
+                }
+              >
                 <Sign plus />
               </span>
             </div>
@@ -141,42 +173,76 @@ export function GoalDemo() {
   );
 }
 
-/* ── 2. 3초 멈춤 (S3): 세 칸이 1초씩 차면 버튼이 켜지고, 누르면 '잘 자.' ── */
+/* ── 3초 멈춤 화면 한 장: 첫 화면 목업과 둘째 기능 목업이 같이 쓴다 ── */
+function BrakeScene({
+  filled,
+  instant,
+  ready,
+  label,
+  tapping,
+}: {
+  filled: number;
+  instant?: boolean;
+  ready: boolean;
+  label: string;
+  tapping?: boolean;
+}) {
+  return (
+    <div className="brake">
+      <div className="brake-top">
+        <p className="pill">인스타그램 열기 전에</p>
+        <div className="hero-num center">
+          <p className="eyebrow">지금 자면</p>
+          <p className="display">
+            <Duration minutes={406} />
+          </p>
+          <p className="lead">잘 수 있어.</p>
+        </div>
+      </div>
+      <span className={ready ? "brake-button ready" : "brake-button"}>
+        <span className={tapping ? "brake-dial tapping" : "brake-dial"}>
+          <Fills filled={filled} instant={instant} />
+          <span className="brake-core">
+            <Check size={44} weight={2.4} />
+          </span>
+        </span>
+        <span className="brake-label">{label}</span>
+      </span>
+      <span className="text-button">그래도 열기</span>
+    </div>
+  );
+}
+
+const waitLabel = (secondsLeft: number) => `${secondsLeft}초만 기다려`;
+
+/* ── 첫 화면: 3초 멈춤 (S3). 세 칸이 1초씩 차면 버튼이 켜지고, 누르면 '잘 자.' ── */
 const BRAKE_STEPS = [300, 1000, 1000, 1000, 800, 350, 1550] as const;
 
 export function BrakeDemo() {
   const { ref, step } = useDemoLoop(BRAKE_STEPS, 4);
-  const filled = Math.min(step, 3);
   const ready = step >= 4;
-  const label = ready ? "폰 내려놓기" : `${step <= 1 ? 3 : step === 2 ? 2 : 1}초만 기다려`;
+  const label = ready
+    ? "폰 내려놓기"
+    : waitLabel(step <= 1 ? 3 : step === 2 ? 2 : 1);
 
   return (
-    <Phone stageRef={ref} time="12:14">
+    <Phone stageRef={ref} time="12:14" big>
       <div className="mock-screen">
-        <div className="brake">
-          <div className="brake-top">
-            <p className="pill">인스타그램 열기 전에</p>
-            <div className="hero-num center">
-              <p className="eyebrow">지금 자면</p>
-              <p className="display">
-                <Duration minutes={406} />
-              </p>
-              <p className="lead">잘 수 있어.</p>
-            </div>
-          </div>
-          <span className={ready ? "brake-button ready" : "brake-button"}>
-            <span className={step === 5 ? "brake-dial tapping" : "brake-dial"}>
-              <Fills filled={filled} instant={step === 0} />
-              <span className="brake-core">
-                <Check size={44} weight={2.4} />
-              </span>
-            </span>
-            <span className="brake-label">{label}</span>
-          </span>
-          <span className="text-button">그래도 열기</span>
-        </div>
+        <BrakeScene
+          filled={Math.min(step, 3)}
+          instant={step === 0}
+          ready={ready}
+          label={label}
+          tapping={step === 5}
+        />
       </div>
-      <div className={step === 6 ? "mock-screen mock-result show" : "mock-screen mock-result"}>
+      <div
+        className={
+          step === 6
+            ? "mock-screen mock-result show"
+            : "mock-screen mock-result"
+        }
+      >
         <span className="brake-dial lit">
           <Fills filled={3} instant />
           <span className="brake-core">
@@ -185,6 +251,60 @@ export function BrakeDemo() {
         </span>
         <p className="title">잘 자.</p>
         <p className="lead">6시간 46분 지켰어.</p>
+      </div>
+    </Phone>
+  );
+}
+
+/* ── 2. 인스타·유튜브를 열 때 (S3): 홈 화면에서 인스타그램을 누르면 3초 화면이 먼저 올라온다 ── */
+const HOME_STEPS = [700, 350, 300, 1000, 1000, 1000, 1300] as const;
+
+// 다른 앱은 로고 대신 뜻만 그린 아이콘
+const HOME_APPS: { name: string; icon: React.ReactNode }[] = [
+  { name: "메시지", icon: <path d="M5 6.5h14v9h-8l-4 3.2v-3.2H5z" /> },
+  { name: "사진", icon: <path d="M4.5 17.5l5-6.2 3.6 4 2.4-2.6 4 4.8zM15.8 6.8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" /> },
+  { name: "카메라", icon: <path d="M4.5 8.5h3.6l1.4-2.2h5l1.4 2.2h3.6v9.2h-15zM12 10.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6z" /> },
+  { name: "시계", icon: <path d="M12 4.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15zM12 8v4l2.8 1.8" /> },
+  { name: "인스타그램", icon: <path d="M12 18.6s-7.2-4.3-7.2-9.1A3.8 3.8 0 0 1 12 7.7a3.8 3.8 0 0 1 7.2 1.8c0 4.8-7.2 9.1-7.2 9.1z" /> },
+  { name: "유튜브", icon: <path d="M8.5 6.2l9.5 5.8-9.5 5.8z" /> },
+  { name: "음악", icon: <path d="M9.6 16.8V6.6l8-1.6v10.2M7.6 15a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM15.6 13.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" /> },
+];
+
+export function HomeDemo() {
+  const { ref, step } = useDemoLoop(HOME_STEPS, 4);
+  // 0: 3초 화면이 내려가고 홈 화면 → 1: 인스타그램 누르기 → 2: 3초 화면이 올라옴 → 3~5: 한 칸씩 1초 → 6: 버튼 켜짐
+  const filled = step === 0 || step >= 5 ? 3 : step >= 3 ? step - 2 : 0;
+  const ready = step === 0 || step === 6;
+  const label = ready ? "폰 내려놓기" : waitLabel(step === 4 ? 2 : step === 5 ? 1 : 3);
+
+  return (
+    <Phone stageRef={ref} time="12:14">
+      <div className="mock-screen mock-home">
+        <div className="home-widget">
+          <span className="home-date">12월 17일 목요일</span>
+          <span className="home-time">12:14</span>
+        </div>
+        <div className="home-grid">
+          {HOME_APPS.map(({ name, icon }) => (
+            <span key={name} className="home-app">
+              <span className={name === "인스타그램" && step === 1 ? "home-icon tapping" : "home-icon"}>
+                <svg width="30" height="30" viewBox="0 0 24 24">
+                  {icon}
+                </svg>
+              </span>
+              <span className="home-label">{name}</span>
+            </span>
+          ))}
+          <span className="home-app">
+            <span className="home-icon">
+              <Symbol size={30} lit={3} />
+            </span>
+            <span className="home-label">자랏</span>
+          </span>
+        </div>
+      </div>
+      <div className={step >= 2 ? "mock-screen" : "mock-screen off-down"}>
+        <BrakeScene filled={filled} instant={step < 3} ready={ready} label={label} />
       </div>
     </Phone>
   );
@@ -221,7 +341,9 @@ export function WeekDemo() {
             <MockWordmark />
           </div>
           <div>
-            <span className={step === 1 ? "nav-link next tapping" : "nav-link next"}>
+            <span
+              className={step === 1 ? "nav-link next tapping" : "nav-link next"}
+            >
               기록
               <Chevron />
             </span>

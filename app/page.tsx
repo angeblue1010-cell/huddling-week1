@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { redirect } from "next/navigation";
 import { getUserId } from "@/lib/auth";
 import { Landing } from "./Landing";
@@ -12,6 +12,14 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/", siteName: "자랏", locale: "ko_KR", type: "website" },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
+
+// 브라우저 위쪽 띠도 첫 화면 민트와 잇는다
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#9eebeb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f3d3f" },
+  ],
 };
 
 /** 처음 온 사람은 랜딩, 이미 목표를 정한 사람은 바로 카운트다운으로 */
