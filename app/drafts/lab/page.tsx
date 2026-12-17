@@ -63,7 +63,7 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   if (screen === "brake-loading") return <BrakeLoading />;
   if (screen === "brake-no-goal") return <BrakeNoGoal open={LAB_OPEN} />;
   if (screen === "brake-error") return <BrakeLoadError retryHref="/drafts/lab?screen=brake-error" open={LAB_OPEN} />;
-  if (screen === "result-unsaved") return <BrakeResult minutes={405} note="이번 밤은 기록에 못 남겼어." />;
+  if (screen === "result-unsaved") return <BrakeResult minutes={405} note="이번 밤은 기록에 못 남겼어요." />;
   if (screen === "week-no-session") return <WeekNoSession />;
 
   // 서버 시각과 상관없이 같은 그림이 나오게 고정한 예시 밤 (22:14 지금, 01:00 마지노선, 07:00 기상)
@@ -90,9 +90,9 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
           <Duration minutes={406} />
         </p>
         <p className="figure">2:46:44</p>
-        <p className="title">이번 주 12번 멈췄네.</p>
+        <p className="title">이번 주 12번 멈췄네요.</p>
         <p className="heading">첫 밤을 기다리는 중</p>
-        <p className="body">인스타·유튜브 열기 전, 딱 3초 멈춰 세워.</p>
+        <p className="body">인스타·유튜브 열기 전, 딱 3초 멈춰 세워요.</p>
         <p className="caption">마지노선 새벽 1:00</p>
       </section>
 

@@ -22,8 +22,8 @@ export default async function GoalPage() {
         }
       />
       <header className="intro rise">
-        <h1 className="title">몇 시에 일어나?</h1>
-        <p className="body">가입 없이, 나만 봐.</p>
+        <h1 className="title">몇 시에 일어나세요?</h1>
+        <p className="body">가입 없이, 나만 볼 수 있어요.</p>
       </header>
       <GoalForm initial={goal ?? { wakeTime: "07:00", minSleepMinutes: 360 }} />
     </div>

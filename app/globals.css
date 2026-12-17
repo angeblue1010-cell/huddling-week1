@@ -1,4 +1,5 @@
-/* 자랏 v3: 3초 고리를 화면의 중심에 둔다. 다크(기본)·라이트 두 모드는 기기 설정을 따른다 (D9). 값은 docs/design.md */
+/* 자랏 v4: 3초 고리를 화면의 중심에 둔다. 글자는 크게, 묶음은 선·그림자 없는 면 하나, 여백은 넓게.
+   다크(기본)·라이트 두 모드는 기기 설정을 따른다 (D9). 값은 docs/design.md */
 :root {
   color-scheme: light dark;
 
@@ -18,22 +19,20 @@
   --ink-2: rgba(var(--fg-rgb), 0.72);
   --ink-3: rgba(var(--fg-rgb), 0.52);
   --ink-4: rgba(var(--fg-rgb), 0.28);
-  --surface-2: rgba(var(--fg-rgb), 0.07);
+  --card: #171717; /* 카드 면: 선·그림자 없이 면 하나 */
+  --chip: rgba(var(--fg-rgb), 0.1); /* 카드 위에 얹는 작은 면: +/- 버튼, 배지 */
+  --surface-2: rgba(var(--fg-rgb), 0.08);
   --hairline: rgba(var(--fg-rgb), 0.08);
-  --track: rgba(var(--fg-rgb), 0.13); /* 3초 고리·타임라인의 빈 칸 */
+  --track: rgba(var(--fg-rgb), 0.14); /* 3초 고리·타임라인의 빈 칸 */
 
-  /* 깊이: 위에서 내려오는 옅은 달빛, 카드 위 1px 빛, 켜진 버튼의 빛 */
+  /* 깊이: 위에서 내려오는 옅은 달빛(다크만), 켜진 3초 버튼의 빛 */
   --moonlight: rgba(var(--fg-rgb), 0.075);
-  --card-top: rgba(var(--fg-rgb), 0.055);
-  --card-bottom: rgba(var(--fg-rgb), 0.022);
-  --card-edge: rgba(var(--fg-rgb), 0.07);
-  --card-shadow: 0 0 0 transparent;
   --mint-glow: rgba(110, 223, 224, 0.4);
   --mint-halo: rgba(110, 223, 224, 0.09);
   --desk: #000000; /* 컴퓨터 화면에서 틀 바깥 */
   --frame-edge: rgba(var(--fg-rgb), 0.1);
 
-  /* 간격 7단 */
+  /* 간격 8단 */
   --s1: 4px;
   --s2: 8px;
   --s3: 12px;
@@ -41,34 +40,33 @@
   --s5: 24px;
   --s6: 32px;
   --s7: 48px;
+  --s8: 64px;
 
-  --radius-card: 16px;
-  --radius-button: 14px;
+  --radius-card: 20px;
+  --radius-button: 16px;
   --radius-badge: 8px;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* 기본(라이트) 모드: 달빛 바탕 + 밤 글자, 카드는 흰 종이 */
+/* 라이트 모드: 흰 바탕 + 밤 글자, 카드는 옅은 회색 면 */
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f5f5f5;
-    --bg-rgb: 245, 245, 245;
+    --bg: #ffffff;
+    --bg-rgb: 255, 255, 255;
     --fg-rgb: 10, 10, 10;
     --ink-2: rgba(var(--fg-rgb), 0.7);
-    --ink-3: rgba(var(--fg-rgb), 0.58);
+    --ink-3: rgba(var(--fg-rgb), 0.62);
     --ink-4: rgba(var(--fg-rgb), 0.26);
+    --card: #f2f2f2;
+    --chip: #ffffff;
     --surface-2: rgba(var(--fg-rgb), 0.055);
     --hairline: rgba(var(--fg-rgb), 0.08);
     --track: rgba(var(--fg-rgb), 0.1);
-    --moonlight: rgba(255, 255, 255, 0.95);
-    --card-top: #ffffff;
-    --card-bottom: #ffffff;
-    --card-edge: rgba(255, 255, 255, 0);
-    --card-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 10px 28px -14px rgba(10, 10, 10, 0.1);
+    --moonlight: rgba(255, 255, 255, 0);
     --mint-glow: rgba(30, 150, 152, 0.32);
     --mint-halo: rgba(110, 223, 224, 0.22);
-    --desk: #e6e6e6;
+    --desk: #ebebeb;
     --frame-edge: rgba(var(--fg-rgb), 0.06);
   }
 }
@@ -91,7 +89,7 @@ body {
   word-break: keep-all;
 }
 
-/* 화면 위에서 내려오는 옅은 달빛 한 겹 */
+/* 화면 위에서 내려오는 옅은 달빛 한 겹 (다크만 보인다) */
 body::before {
   content: "";
   position: fixed;
@@ -121,7 +119,7 @@ button {
   cursor: pointer;
 }
 
-/* ── 화면 틀 ── */
+/* ── 화면 틀: 위 줄 → 내용 → 아래 버튼 자리. 모든 화면이 같은 뼈대를 쓴다 ── */
 .screen {
   position: relative;
   min-height: 100dvh;
@@ -137,7 +135,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--s6);
-  padding-bottom: var(--s6);
+  padding-bottom: var(--s7);
 }
 
 /* 아래에 버튼 자리(.dock)가 붙는 화면 */
@@ -182,7 +180,7 @@ button {
   gap: var(--s2);
   height: 44px;
   padding: 0 var(--s2);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 760;
   letter-spacing: -0.05em;
   color: var(--ink-1);
@@ -195,7 +193,7 @@ button {
   gap: 2px;
   height: 44px;
   padding: 0 var(--s2);
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink-2);
@@ -220,14 +218,14 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--s2);
+  gap: var(--s1);
   padding: var(--s5) 0 var(--s4);
   background: linear-gradient(180deg, rgba(var(--bg-rgb), 0), var(--bg) 32px);
 }
 
-/* ── 글자 ── */
+/* ── 글자: 큰 숫자 하나가 주인공, 나머지는 굵기와 밝기로만 나눈다 ── */
 .display {
-  font-size: 80px;
+  font-size: 92px;
   font-weight: 250;
   letter-spacing: -0.055em;
   line-height: 1;
@@ -235,8 +233,15 @@ button {
   transition: color 0.3s var(--ease);
 }
 
+/* 한 단계 작은 주인공 숫자: 목표 정하기의 마지노선 */
+.display.md {
+  font-size: 68px;
+  font-weight: 260;
+}
+
+/* 카드 안 주인공 숫자 */
 .display.sm {
-  font-size: 52px;
+  font-size: 56px;
   font-weight: 280;
   letter-spacing: -0.05em;
 }
@@ -246,7 +251,7 @@ button {
 }
 
 .figure {
-  font-size: 34px;
+  font-size: 40px;
   font-weight: 300;
   letter-spacing: -0.04em;
   line-height: 1.1;
@@ -254,7 +259,7 @@ button {
 }
 
 .figure.lg {
-  font-size: 44px;
+  font-size: 48px;
   font-weight: 280;
 }
 
@@ -262,7 +267,7 @@ button {
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .title.hero {
@@ -272,38 +277,40 @@ button {
 }
 
 .heading {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
   line-height: 1.4;
 }
 
 .lead {
-  font-size: 17px;
-  font-weight: 450;
+  font-size: 18px;
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.5;
   color: var(--ink-2);
 }
 
 .body {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: 1.6;
   color: var(--ink-2);
 }
 
 .eyebrow {
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink-3);
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+  color: var(--ink-2);
 }
 
 .caption {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
+  letter-spacing: -0.01em;
   line-height: 1.45;
   color: var(--ink-3);
 }
@@ -321,7 +328,7 @@ button {
 }
 
 .error {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-2);
   text-align: center;
 }
@@ -348,10 +355,10 @@ button {
 }
 
 .figure .unit {
-  font-size: 0.46em;
+  font-size: 0.44em;
 }
 
-/* 크게 보여 줄 숫자 한 덩어리: 작은 머리말 → 큰 숫자 → 한 줄 */
+/* 크게 보여 줄 숫자 한 덩어리: 한 문장을 세 줄로 (지금 자면 → 큰 숫자 → 잘 수 있어요.) */
 .hero-num {
   display: flex;
   flex-direction: column;
@@ -360,6 +367,11 @@ button {
 
 .hero-num .display {
   margin: var(--s1) 0 var(--s1) -4px; /* 큰 숫자의 왼쪽 여백을 눈으로 맞춘다 */
+}
+
+/* 앞에 '새벽·오전'이 붙는 숫자는 왼쪽으로 당기지 않는다 */
+.hero-num .display:has(.unit.before) {
+  margin-left: 0;
 }
 
 .hero-num.center {
@@ -371,10 +383,24 @@ button {
   margin-left: 0;
 }
 
-/* ── 카드·배지 ── */
+/* 아주 좁은 화면(360 미만): 가장 긴 숫자(23시간 59분)도 한 줄에 들어가게 */
+@media (max-width: 359px) {
+  .display {
+    font-size: 80px;
+  }
+
+  .display.md {
+    font-size: 60px;
+  }
+
+  .figure {
+    font-size: 34px;
+  }
+}
+
+/* ── 카드·배지: 선도 그림자도 없이 면 하나 ── */
 .card {
-  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
-  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--card-edge), var(--card-shadow);
+  background: var(--card);
   border-radius: var(--radius-card);
   padding: var(--s5);
   display: flex;
@@ -393,27 +419,31 @@ button {
 .badge {
   display: inline-flex;
   align-items: center;
-  height: 24px;
+  height: 28px;
   padding: 0 10px;
   border-radius: var(--radius-badge);
   background: var(--surface-2);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
+  letter-spacing: -0.01em;
   color: var(--ink-2);
   white-space: nowrap;
   text-decoration: none;
+}
+
+.card .badge {
+  background: var(--chip);
 }
 
 /* 어느 앱을 열려던 건지: 3초 멈춤 화면 맨 위 */
 .pill {
   display: inline-flex;
   align-items: center;
-  height: 32px;
-  padding: 0 14px;
-  border-radius: 10px;
+  height: 36px;
+  padding: 0 var(--s4);
+  border-radius: 12px;
   background: var(--surface-2);
-  box-shadow: inset 0 0 0 1px var(--hairline);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--ink-2);
@@ -421,19 +451,18 @@ button {
 }
 
 /* ── 버튼 ── */
-/* 핵심 버튼: 한 화면에 하나, 주색 바탕. 켜진 빛이 아래로 살짝 번진다 */
+/* 핵심 버튼: 한 화면에 하나, 주색 바탕 한 면 */
 .primary {
   width: 100%;
-  height: 56px;
+  height: 58px;
   border: none;
   border-radius: var(--radius-button);
   background: var(--mint);
   color: var(--on-mint);
-  font-size: 16px;
-  font-weight: 650;
+  font-size: 17px;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 14px 32px -16px var(--mint-glow);
-  transition: transform 0.15s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: transform 0.15s var(--ease), background-color 0.3s var(--ease), color 0.3s var(--ease);
 }
 
 .primary:active:not(:disabled) {
@@ -443,7 +472,6 @@ button {
 .primary:disabled {
   background: var(--surface-2);
   color: var(--ink-4);
-  box-shadow: none;
   cursor: default;
 }
 
@@ -464,8 +492,9 @@ a.primary {
   border: none;
   background: transparent;
   color: var(--ink-3);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
+  letter-spacing: -0.01em;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-decoration-color: var(--ink-4);
@@ -534,8 +563,8 @@ a.primary {
 /* 고리 + 가운데 버튼 */
 .brake-dial {
   position: relative;
-  width: 188px;
-  height: 188px;
+  width: 216px;
+  height: 216px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -549,8 +578,8 @@ a.primary {
 }
 
 .brake-core {
-  width: 140px;
-  height: 140px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -564,7 +593,7 @@ a.primary {
 .brake-dial.lit .brake-core {
   background: var(--mint);
   color: var(--on-mint);
-  box-shadow: 0 0 0 12px var(--mint-halo), 0 22px 64px -14px var(--mint-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 0 14px var(--mint-halo), 0 24px 64px -14px var(--mint-glow);
 }
 
 .brake-button.ready .brake-core svg {
@@ -624,8 +653,8 @@ a.primary {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--s4);
-  padding: var(--s2);
+  gap: var(--s5);
+  padding: var(--s4) var(--s2) var(--s2);
   border: none;
   background: none;
 }
@@ -643,9 +672,10 @@ a.primary {
 }
 
 .brake-label {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
   color: var(--ink-3);
   transition: color 0.3s var(--ease);
 }
@@ -661,20 +691,20 @@ a.primary {
   flex-direction: column;
   justify-content: center;
   gap: var(--s7);
-  padding-bottom: var(--s5);
+  padding-bottom: var(--s6);
 }
 
 /* ── 밤 타임라인 ── */
 .nightbar {
   position: relative;
-  padding-top: 28px;
+  padding-top: 32px;
 }
 
 .nb-mark {
   position: absolute;
   top: 0;
   width: 0;
-  height: 28px;
+  height: 32px;
 }
 
 .nb-label {
@@ -683,9 +713,9 @@ a.primary {
   left: 0;
   transform: translateX(-50%);
   white-space: nowrap;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 16px;
+  line-height: 18px;
   letter-spacing: -0.01em;
   color: var(--ink-2);
 }
@@ -702,22 +732,22 @@ a.primary {
   content: "";
   position: absolute;
   left: -0.5px;
-  top: 20px;
+  top: 23px;
   width: 1px;
-  height: 8px;
+  height: 9px;
   background: var(--ink-3);
 }
 
 .nb-track {
   display: flex;
   gap: 3px;
-  height: 8px;
+  height: 10px;
 }
 
 .nb-part {
   flex-basis: 0;
-  min-width: 4px;
-  border-radius: 4px;
+  min-width: 5px;
+  border-radius: 5px;
 }
 
 .nb-part.sleep {
@@ -743,7 +773,7 @@ a.primary {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
@@ -754,51 +784,50 @@ a.primary {
 }
 
 .nb-ends small {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   color: var(--ink-3);
 }
 
 .nb-ends .unit {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 
-/* ── 목표 정하기: 숫자를 크게 보여 주는 +/- 칸 ── */
+/* ── 목표 정하기: 카드 하나에 +/- 줄 둘, 그 아래 답(마지노선)을 큰 숫자로 ── */
 form {
   display: flex;
   flex-direction: column;
-  gap: var(--s5);
+  gap: var(--s6);
 }
 
 .goal-form {
   flex: 1;
 }
 
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
+.inputs {
+  gap: 0;
+  padding: 0 var(--s4);
 }
 
 .stepper {
   display: grid;
   grid-template-columns: 48px 1fr 48px;
   align-items: center;
-  height: 80px;
-  padding: 0 var(--s4);
-  border-radius: var(--radius-card);
-  background: linear-gradient(180deg, var(--card-top), var(--card-bottom));
-  box-shadow: inset 0 0 0 1px var(--hairline), inset 0 1px 0 var(--card-edge), var(--card-shadow);
+  padding: var(--s4) 0;
+}
+
+.stepper + .stepper {
+  border-top: 1px solid var(--hairline);
 }
 
 .step-btn {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   border: none;
-  border-radius: 12px;
-  background: var(--surface-2);
+  border-radius: 14px;
+  background: var(--chip);
   color: var(--ink-1);
   display: grid;
   place-items: center;
@@ -811,25 +840,26 @@ form {
 }
 
 .step-btn:disabled {
-  opacity: 0.3;
+  opacity: 0.35;
   cursor: default;
 }
 
 .step-value {
   position: relative;
   display: flex;
-  justify-content: center;
-  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
-.step-value .figure {
-  font-size: 36px;
+label.step-value {
+  cursor: pointer;
 }
 
 /* 진짜 시간 입력칸은 숫자 위에 투명하게 겹쳐 둔다: 누르면 기기의 시간 고르기 창이 열린다 */
 .step-value input {
   position: absolute;
-  inset: -18px 0;
+  inset: calc(var(--s2) * -1) 0;
   width: 100%;
   opacity: 0;
   border: none;
@@ -850,13 +880,8 @@ form {
 }
 
 .mark.small {
-  width: 18px;
-  height: 18px;
-}
-
-.mark.small svg {
-  width: 9px;
-  height: 9px;
+  width: 22px;
+  height: 22px;
 }
 
 .mark.held {
@@ -898,19 +923,19 @@ form {
   flex-direction: column;
   align-items: center;
   gap: var(--s2);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-3);
 }
 
 .strip-day .mark {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
 }
 
 .strip-day .mark svg {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
 }
 
 /* 오늘 밤: 요일 글자만 진하게. 아직 기록이 없으면 점선 원으로 '기다리는 중' */
@@ -932,6 +957,10 @@ form {
   gap: var(--s4);
 }
 
+.week .card .display {
+  margin-left: -2px;
+}
+
 .rows {
   list-style: none;
   display: flex;
@@ -940,7 +969,7 @@ form {
 
 .row {
   display: grid;
-  grid-template-columns: 18px 1fr auto;
+  grid-template-columns: 22px 1fr auto;
   align-items: center;
   column-gap: var(--s4);
   padding: var(--s4) 0;
@@ -957,30 +986,32 @@ form {
 }
 
 .row-day {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .row-date {
-  margin-left: var(--s1);
+  margin-left: 6px;
+  font-size: 15px;
   font-weight: 400;
   color: var(--ink-3);
 }
 
 .row-sub {
-  font-size: 13px;
+  font-size: 14px;
+  letter-spacing: -0.01em;
   color: var(--ink-3);
 }
 
 .row-kept {
-  font-size: 17px;
+  font-size: 20px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 .row-kept .unit {
-  font-size: 12px;
+  font-size: 13px;
   margin: 0 var(--s1) 0 2px;
 }
 
@@ -1020,12 +1051,20 @@ form {
 }
 
 .result .brake-dial {
-  margin-bottom: var(--s6);
+  margin-bottom: var(--s7);
   animation: pop 0.7s var(--ease) 0.1s both;
 }
 
-.result .title {
-  font-size: 34px;
+.result .title,
+.mock-result .title {
+  font-size: 44px;
+  letter-spacing: -0.05em;
+  line-height: 1.2;
+}
+
+.result .lead,
+.mock-result .lead {
+  font-size: 20px;
 }
 
 @keyframes fade-in {
@@ -1041,24 +1080,25 @@ form {
   }
 }
 
-/* ── 빈 화면·오류: 꺼진 3초 고리 하나, 제목, 설명, 할 일 하나 ── */
+/* ── 빈 화면·오류: 꺼진 3초 고리 하나, 큰 제목, 설명. 할 일은 아래 버튼 자리에 하나 ── */
 .state {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--s5);
+  gap: var(--s6);
   text-align: center;
-  padding-bottom: var(--s7);
+  padding-bottom: var(--s5);
 }
 
 .state .intro {
-  max-width: 280px;
+  max-width: 304px;
+  gap: var(--s3);
 }
 
-.state .actions {
-  margin-top: var(--s3);
+.state .title {
+  font-size: 26px;
 }
 
 .state-icon {
@@ -1123,7 +1163,7 @@ form {
   .landing .phone-canvas {
     --ink-1: rgb(var(--fg-rgb));
     --ink-2: rgba(var(--fg-rgb), 0.7);
-    --ink-3: rgba(var(--fg-rgb), 0.58);
+    --ink-3: rgba(var(--fg-rgb), 0.62);
     color: var(--ink-1);
   }
 
@@ -1360,7 +1400,7 @@ form {
   position: relative;
   display: flex;
   justify-content: center;
-  height: calc((812px * var(--k) + var(--b) * 2) * 2 / 3);
+  height: calc((812px * var(--k) + var(--b) * 2) * 0.72); /* 아래 28%는 판 아래 가장자리에서 잘린다 */
 }
 
 .phone-stage.big {
@@ -1597,7 +1637,7 @@ form {
 }
 
 .mock-goal .mock-form {
-  gap: var(--s4);
+  gap: var(--s5);
 }
 
 /* 3초 멈춤 목업: 2/3만 보이므로 고리를 숫자 바로 아래로 올린다 */
@@ -1610,8 +1650,12 @@ form {
   padding-top: 28px;
 }
 
+.phone-canvas .brake-top {
+  gap: var(--s4);
+}
+
 .phone-canvas .brake-button {
-  margin: var(--s5) 0 auto;
+  margin: 0 0 auto;
 }
 
 .mock-result {

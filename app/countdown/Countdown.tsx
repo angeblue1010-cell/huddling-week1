@@ -30,15 +30,15 @@ export function Countdown({ goal }: { goal: Goal }) {
         <p className={over ? "display dim" : "display"}>
           <Duration minutes={s.sleepLeftMinutes} />
         </p>
-        <p className="lead">{over ? "밖에 못 자." : "잘 수 있어."}</p>
+        <p className="lead">{over ? "밖에 못 자요." : "잘 수 있어요."}</p>
       </section>
 
       <section className="card timeline-card">
         {over ? (
           <div className="intro">
             <p className="caption">마지노선 {formatKoreanTime(deadlineHHMM(goal))}</p>
-            <p className="heading">벌써 {formatDuration(Math.floor(-s.msToDeadline / 60000))} 지났어.</p>
-            <p className="caption">지금이라도 누워.</p>
+            <p className="heading">벌써 {formatDuration(Math.floor(-s.msToDeadline / 60000))} 지났어요.</p>
+            <p className="caption">지금이라도 누워요.</p>
           </div>
         ) : (
           <div className="intro">

@@ -3,11 +3,11 @@ export function CountdownSkeleton() {
   return (
     <div className="countdown">
       <div className="hero-num">
-        <span className="sk" style={{ width: 64, height: 16 }} />
-        <span className="sk" style={{ width: 232, height: 72, margin: "4px 0" }} />
-        <span className="sk" style={{ width: 88, height: 18 }} />
+        <span className="sk" style={{ width: 76, height: 20 }} />
+        <span className="sk" style={{ width: 264, height: 84, margin: "4px 0" }} />
+        <span className="sk" style={{ width: 96, height: 22 }} />
       </div>
-      <span className="sk" style={{ height: 212, borderRadius: "var(--radius-card)" }} />
+      <span className="sk" style={{ height: 242, borderRadius: "var(--radius-card)" }} />
     </div>
   );
 }

@@ -113,20 +113,20 @@ export function GoalDemo() {
 
   return (
     <Phone stageRef={ref} time="11:42">
-      {/* 2/3만 보이므로 위 줄(로고)과 아래 버튼은 빼고, 결과인 마지노선 카드까지 보이게 붙인다 */}
+      {/* 2/3만 보이므로 위 줄(로고)과 아래 버튼은 빼고, 답인 마지노선까지 보이게 붙인다 */}
       <div className="mock-screen mock-goal">
         <div className="intro">
-          <p className="title">몇 시에 일어나?</p>
-          <p className="body">가입 없이, 나만 봐.</p>
+          <p className="title">몇 시에 일어나세요?</p>
+          <p className="body">가입 없이, 나만 볼 수 있어요.</p>
         </div>
         <div className="mock-form">
-          <div className="field">
-            <span className="caption">기상 시각</span>
+          <section className="card inputs">
             <div className="stepper">
               <span className="step-btn">
                 <Sign />
               </span>
               <span className="step-value">
+                <span className="caption">기상 시각</span>
                 <span className="figure mock-swap" key={wake}>
                   <KoreanTime text={formatKoreanTime(toHHMM(wake))} />
                 </span>
@@ -139,14 +139,12 @@ export function GoalDemo() {
                 <Sign plus />
               </span>
             </div>
-          </div>
-          <div className="field">
-            <span className="caption">최소 수면시간</span>
             <div className="stepper">
               <span className="step-btn">
                 <Sign />
               </span>
               <span className="step-value">
+                <span className="caption">최소 수면시간</span>
                 <span className="figure">
                   <Duration minutes={360} />
                 </span>
@@ -155,17 +153,15 @@ export function GoalDemo() {
                 <Sign plus />
               </span>
             </div>
-          </div>
-          <section className="card">
-            <div className="intro">
-              <p className="caption">마지노선</p>
-              <p className="figure lg">
-                <span className="mock-swap" key={deadline}>
-                  <KoreanTime text={formatKoreanTime(toHHMM(deadline))} />
-                </span>
-              </p>
-              <p className="caption">이때 누워야 6시간 자.</p>
-            </div>
+          </section>
+          <section className="hero-num">
+            <p className="eyebrow">마지노선</p>
+            <p className="display md">
+              <span className="mock-swap" key={deadline}>
+                <KoreanTime text={formatKoreanTime(toHHMM(deadline))} />
+              </span>
+            </p>
+            <p className="lead">이때 누워야 6시간 자요.</p>
           </section>
         </div>
       </div>
@@ -199,14 +195,14 @@ function BrakeScene({
           <p className="display">
             <Duration minutes={406} />
           </p>
-          <p className="lead">잘 수 있어.</p>
+          <p className="lead">잘 수 있어요.</p>
         </div>
       </div>
       <span className={ready ? "brake-button ready" : "brake-button"}>
         <span className={tapping ? "brake-dial tapping" : "brake-dial"}>
           <Fills filled={filled} instant={instant} />
           <span className="brake-core">
-            <Check size={44} weight={2.4} />
+            <Check size={52} weight={2.4} />
           </span>
         </span>
         <span className="brake-label">{label}</span>
@@ -216,9 +212,9 @@ function BrakeScene({
   );
 }
 
-const waitLabel = (secondsLeft: number) => `${secondsLeft}초만 기다려`;
+const waitLabel = (secondsLeft: number) => `${secondsLeft}초만 기다려요`;
 
-/* ── 첫 화면: 3초 멈춤 (S3). 세 칸이 1초씩 차면 버튼이 켜지고, 누르면 '잘 자.' ── */
+/* ── 첫 화면: 3초 멈춤 (S3). 세 칸이 1초씩 차면 버튼이 켜지고, 누르면 '잘 자요.' ── */
 const BRAKE_STEPS = [300, 1000, 1000, 1000, 800, 350, 1550] as const;
 
 export function BrakeDemo() {
@@ -250,11 +246,11 @@ export function BrakeDemo() {
         <span className="brake-dial lit">
           <Fills filled={3} instant />
           <span className="brake-core">
-            <Check size={44} weight={2.4} />
+            <Check size={52} weight={2.4} />
           </span>
         </span>
-        <p className="title">잘 자.</p>
-        <p className="lead">6시간 46분 지켰어.</p>
+        <p className="title">잘 자요.</p>
+        <p className="lead">6시간 46분 지켰어요.</p>
       </div>
     </Phone>
   );
@@ -359,7 +355,7 @@ export function WeekDemo() {
             <p className="display">
               <Duration minutes={443} />
             </p>
-            <p className="lead">잘 수 있어.</p>
+            <p className="lead">잘 수 있어요.</p>
           </section>
           <section className="card timeline-card">
             <div className="intro">
@@ -390,9 +386,9 @@ export function WeekDemo() {
             <span className="mock-swap" key={today ? 13 : 12}>
               {today ? 13 : 12}
             </span>
-            번 멈췄네.
+            번 멈췄네요.
           </p>
-          <p className="body">그래도 연 건 2번.</p>
+          <p className="body">그래도 연 건 2번이에요.</p>
         </div>
         <section className="card">
           <div className="card-head">

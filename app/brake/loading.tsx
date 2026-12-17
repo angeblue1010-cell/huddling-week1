@@ -3,16 +3,16 @@ export default function BrakeLoading() {
   return (
     <div className="brake" aria-busy="true" aria-label="불러오는 중">
       <div className="brake-top">
-        <span className="sk" style={{ width: 148, height: 32, borderRadius: 10 }} />
+        <span className="sk" style={{ width: 164, height: 36, borderRadius: 12 }} />
         <div className="hero-num center">
-          <span className="sk" style={{ width: 64, height: 16 }} />
-          <span className="sk" style={{ width: 232, height: 72, margin: "4px 0" }} />
-          <span className="sk" style={{ width: 88, height: 18 }} />
+          <span className="sk" style={{ width: 76, height: 20 }} />
+          <span className="sk" style={{ width: 264, height: 84, margin: "4px 0" }} />
+          <span className="sk" style={{ width: 96, height: 22 }} />
         </div>
       </div>
       <div className="brake-button">
-        <span className="sk" style={{ width: 188, height: 188, borderRadius: "50%" }} />
-        <span className="sk" style={{ width: 104, height: 18 }} />
+        <span className="sk" style={{ width: 216, height: 216, borderRadius: "50%" }} />
+        <span className="sk" style={{ width: 116, height: 24 }} />
       </div>
     </div>
   );

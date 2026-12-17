@@ -11,18 +11,18 @@ import { Reveal } from "./landing/Reveal";
  */
 const FEATURES = [
   {
-    title: ["일어날 시각만", "정하면 돼"],
-    body: "늦어도 언제 누울지 바로 나와.",
+    title: ["일어날 시각만", "정하면 돼요"],
+    body: "늦어도 언제 누울지 바로 나와요.",
     Demo: GoalDemo,
   },
   {
-    title: ["열기 전에", "딱 3초 멈춰"],
-    body: "인스타를 누르면 3초 화면이 먼저 떠.",
+    title: ["열기 전에", "딱 3초 멈춰요"],
+    body: "인스타를 누르면 3초 화면이 먼저 떠요.",
     Demo: HomeDemo,
   },
   {
-    title: ["내려놓은", "밤이 쌓여"],
-    body: "한 주에 몇 번 멈췄는지 보여 줘.",
+    title: ["내려놓은", "밤이 쌓여요"],
+    body: "한 주에 몇 번 멈췄는지 보여 드려요.",
     Demo: WeekDemo,
   },
 ];
@@ -38,9 +38,9 @@ export function Landing() {
         </div>
         <div className="l-wrap l-hero-copy rise">
           <h1 className="title hero">
-            자려고 누웠는데 <br />또 폰 보고 있지?
+            자려고 누웠는데 <br />또 폰 보고 있죠?
           </h1>
-          <p className="lead">앱 열기 전에, 딱 3초 멈춰 줄게.</p>
+          <p className="lead">앱 열기 전에, 딱 3초 멈춰 드릴게요.</p>
           <Link href="/goal" className="primary">
             시작하기
           </Link>

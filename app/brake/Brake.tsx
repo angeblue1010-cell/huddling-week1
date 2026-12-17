@@ -40,7 +40,7 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
 
   const status = now ? sleepStatus(goal, now) : null;
   const sleepLeft = status?.sleepLeftMinutes ?? 0;
-  // 마지노선을 넘겼으면 카운트다운과 같은 말: 숫자는 흐리게, '밖에 못 자.'
+  // 마지노선을 넘겼으면 카운트다운과 같은 말: 숫자는 흐리게, '밖에 못 자요.'
   const over = (status?.msToDeadline ?? 0) < 0;
 
   async function choose(choice: "hold" | "open") {
@@ -71,7 +71,7 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
 
   // 폰 내려놓기를 고른 뒤: 더 볼 것이 없는 전체 화면 한 문장만 남긴다
   if (phase === "held") {
-    return <BrakeResult minutes={sleepLeft} note={saveFailed ? "이번 밤은 기록에 못 남겼어." : undefined} />;
+    return <BrakeResult minutes={sleepLeft} note={saveFailed ? "이번 밤은 기록에 못 남겼어요." : undefined} />;
   }
 
   const waiting = left > 0;
@@ -88,7 +88,7 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
           <p className={over ? "display dim" : "display"}>
             {status ? <Duration minutes={sleepLeft} /> : "\u00a0"}
           </p>
-          <p className="lead">{status ? (over ? "밖에 못 자." : "잘 수 있어.") : "\u00a0"}</p>
+          <p className="lead">{status ? (over ? "밖에 못 자요." : "잘 수 있어요.") : "\u00a0"}</p>
         </div>
       </div>
 
@@ -103,10 +103,10 @@ export function Brake({ goal, app, viaShortcut, preview }: { goal: Goal; app: Br
         <span className="brake-dial">
           <Dial started={started} />
           <span className="brake-core">
-            <Check size={44} weight={2.4} />
+            <Check size={52} weight={2.4} />
           </span>
         </span>
-        <span className="brake-label">{waiting ? `${left}초만 기다려` : "폰 내려놓기"}</span>
+        <span className="brake-label">{waiting ? `${left}초만 기다려요` : "폰 내려놓기"}</span>
       </button>
 
       {/* 숨기지 않지만 작게. 3초 동안은 보이지 않는다 */}
@@ -124,11 +124,11 @@ export function BrakeResult({ minutes, note }: { minutes: number; note?: string 
       <span className="brake-dial lit">
         <Dial mode="done" />
         <span className="brake-core">
-          <Check size={44} weight={2.4} />
+          <Check size={52} weight={2.4} />
         </span>
       </span>
-      <p className="title">잘 자.</p>
-      <p className="lead">{formatDuration(minutes)} 지켰어.</p>
+      <p className="title">잘 자요.</p>
+      <p className="lead">{formatDuration(minutes)} 지켰어요.</p>
       {note && <p className="caption">{note}</p>}
     </div>
   );

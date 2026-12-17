@@ -33,13 +33,14 @@ export function GoalForm({ initial }: { initial: { wakeTime: string; minSleepMin
 
   return (
     <form action={action} className="goal-form">
-      <div className="field rise">
-        <span className="caption" id="wake-label">
-          기상 시각
-        </span>
+      {/* 정할 것 둘은 카드 하나에 줄 둘로 묶는다 */}
+      <section className="card inputs rise">
         <div className="stepper">
           <StepButton label="15분 빠르게" onClick={() => shiftWake(-WAKE_STEP)} sign="minus" />
           <label className="step-value" onClick={openPicker}>
+            <span className="caption" id="wake-label">
+              기상 시각
+            </span>
             <span className="figure">
               <KoreanTime text={formatKoreanTime(wakeTime)} />
             </span>
@@ -55,32 +56,29 @@ export function GoalForm({ initial }: { initial: { wakeTime: string; minSleepMin
           </label>
           <StepButton label="15분 늦게" onClick={() => shiftWake(WAKE_STEP)} sign="plus" />
         </div>
-      </div>
 
-      <div className="field rise">
-        <span className="caption" id="sleep-label">
-          최소 수면시간
-        </span>
         <div className="stepper" role="group" aria-labelledby="sleep-label">
           <StepButton label="30분 줄이기" onClick={() => shiftSleep(-SLEEP_STEP)} sign="minus" disabled={minSleep <= SLEEP_MIN} />
-          <output className="step-value" aria-live="polite">
-            <span className="figure">
-              <Duration minutes={minSleep} />
+          <div className="step-value">
+            <span className="caption" id="sleep-label">
+              최소 수면시간
             </span>
-          </output>
+            <output className="figure" aria-live="polite">
+              <Duration minutes={minSleep} />
+            </output>
+          </div>
           <StepButton label="30분 늘리기" onClick={() => shiftSleep(SLEEP_STEP)} sign="plus" disabled={minSleep >= SLEEP_MAX} />
         </div>
         <input type="hidden" name="min_sleep_minutes" value={minSleep} />
-      </div>
+      </section>
 
-      <section className="card rise" aria-live="polite">
-        <div className="intro">
-          <p className="caption">마지노선</p>
-          <p className="figure lg">
-            <KoreanTime text={formatKoreanTime(deadline)} />
-          </p>
-          <p className="caption">이때 누워야 {formatDuration(minSleep)} 자.</p>
-        </div>
+      {/* 답: 이 화면의 주인공 숫자. 카드로 싸지 않는다 */}
+      <section className="hero-num rise" aria-live="polite">
+        <p className="eyebrow">마지노선</p>
+        <p className="display md">
+          <KoreanTime text={formatKoreanTime(deadline)} />
+        </p>
+        <p className="lead">이때 누워야 {formatDuration(minSleep)} 자요.</p>
       </section>
 
       <div className="dock">
@@ -98,7 +96,7 @@ export function GoalForm({ initial }: { initial: { wakeTime: string; minSleepMin
 function StepButton({ label, onClick, sign, disabled }: { label: string; onClick: () => void; sign: "minus" | "plus"; disabled?: boolean }) {
   return (
     <button type="button" className="step-btn" onClick={onClick} aria-label={label} disabled={disabled}>
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
         <path d={sign === "plus" ? "M12 5v14M5 12h14" : "M5 12h14"} stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
     </button>

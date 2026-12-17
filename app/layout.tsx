@@ -4,7 +4,7 @@ import "./globals.css";
 const PRETENDARD =
   "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css";
 
-const DESCRIPTION = "인스타·유튜브 열기 전, 딱 3초 멈춰 세워. 지금 자면 몇 시간 잘 수 있는지 보여 주는 수면 제동 장치.";
+const DESCRIPTION = "인스타·유튜브 열기 전, 딱 3초 멈춰 세워요. 지금 자면 몇 시간 잘 수 있는지 보여 주는 수면 제동 장치.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://saebyeok-brake.vercel.app"),
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
-    { media: "(prefers-color-scheme: light)", color: "#f5f5f5" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
   ],
   width: "device-width",
   initialScale: 1,

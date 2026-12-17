@@ -48,8 +48,8 @@ export function WeekNoSession() {
   return (
     <StateScreen
       kind="empty"
-      title="이 브라우저엔 기록이 없어."
-      body="기록은 처음 시작한 브라우저에만 남아. 거기서 열거나, 여기서 새로 시작해 줘."
+      title="이 브라우저엔 기록이 없어요."
+      body="기록은 처음 시작한 브라우저에만 남아요. 거기서 열거나, 여기서 새로 시작해 주세요."
       action={
         <Link href="/goal" className="primary">
           새로 시작하기
@@ -78,8 +78,8 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
     return (
       <StateScreen
         kind="error"
-        title="기록을 못 불러왔어."
-        body="기록은 그대로 있어. 인터넷 연결을 확인하고 다시 불러와 줘."
+        title="기록을 못 불러왔어요."
+        body="기록은 그대로 있어요. 인터넷 연결을 확인하고 다시 불러와 주세요."
         action={
           <a href="/week" className="primary">
             다시 불러오기
@@ -100,9 +100,9 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
         <h1 className="title">
           이번 주
           <br />
-          {empty ? "아직 기록이 없어." : `${holds}번 멈췄네.`}
+          {empty ? "아직 기록이 없어요." : `${holds}번 멈췄네요.`}
         </h1>
-        {!empty && <p className="body">{opens > 0 ? `그래도 연 건 ${opens}번.` : "한 번도 안 열었어."}</p>}
+        {!empty && <p className="body">{opens > 0 ? `그래도 연 건 ${opens}번이에요.` : "한 번도 안 열었어요."}</p>}
       </header>
 
       {empty ? (
@@ -117,7 +117,7 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
           </div>
           {/* 제목이 이미 '기록이 없어'라고 말하므로 카드에는 어떻게 쌓이는지만 */}
           <div className="stack">
-            <p className="body">인스타·유튜브를 열 때 3초 화면이 뜨면, 그 밤이 여기에 하나씩 쌓여.</p>
+            <p className="body">인스타·유튜브를 열 때 3초 화면이 뜨면, 그 밤이 여기에 하나씩 쌓여요.</p>
             {/* 기록이 안 쌓이는 가장 흔한 이유는 단축어 자동화를 아직 안 만든 것 */}
             <a href={SHORTCUTS_GUIDE} target="_blank" rel="noopener noreferrer" className="text-button inline">
               3초 화면 켜는 법
