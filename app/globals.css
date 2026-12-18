@@ -229,6 +229,12 @@ button,
   color: var(--ink-3);
 }
 
+/* 두 글자짜리('닫기')도 누르는 폭 44px. 글자는 오른쪽 끝에 그대로 둔다 */
+.nav-link.none {
+  min-width: 44px;
+  justify-content: flex-end;
+}
+
 /* 아래 버튼 자리: 화면 아래에 붙어 있고, 스크롤되는 내용은 그 밑으로 사라진다 */
 .dock {
   position: sticky;
@@ -648,9 +654,17 @@ a.primary {
 }
 
 .text-button.inline {
+  position: relative;
   align-self: flex-start;
   height: auto;
   padding: 0;
+}
+
+/* 글 사이의 링크는 글자 높이만큼만 보이지만, 누르는 자리는 위아래로 넓혀 44px를 채운다 */
+.text-button.inline::after {
+  content: "";
+  position: absolute;
+  inset: -13px -8px;
 }
 
 .text-button svg {
@@ -1936,6 +1950,16 @@ html.lights-off .screen.screen {
 
   .l-hero {
     padding-top: var(--s3);
+  }
+
+  /* 넓은 화면에서는 제목이 72px까지 커지므로 로고도 따라 키운다 */
+  .l-hero .logo {
+    width: auto;
+    height: 28px;
+  }
+
+  .l-foot .logo {
+    height: 20px;
   }
 
   .l-hero-copy {
