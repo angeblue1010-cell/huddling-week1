@@ -184,7 +184,7 @@ button,
   gap: var(--s3);
 }
 
-/* 위 줄: 워드마크 + 갈 곳 하나 */
+/* 위 줄: 로고 + 갈 곳 하나 */
 .topbar {
   display: flex;
   align-items: center;
@@ -206,12 +206,8 @@ button,
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: var(--s2);
   height: 44px;
   padding: 0 var(--s2);
-  font-size: 20px;
-  font-weight: 760;
-  letter-spacing: -0.05em;
   color: var(--ink-1);
   text-decoration: none;
 }
@@ -1719,21 +1715,13 @@ html.lights-off .screen.screen {
   min-height: 0;
 }
 
-/* ── 심볼(작은 3초 고리): 앱 안에서는 밝기로만 켠다 ── */
-.symbol {
+/* ── 로고: 이름 + 마침표 ── */
+.logo {
+  display: block;
   flex-shrink: 0;
 }
 
-.symbol path {
-  stroke: var(--ink-4);
-  transition: stroke 0.45s var(--ease);
-}
-
-.symbol path.on {
-  stroke: var(--ink-1);
-}
-
-/* ── 랜딩 (처음 온 사람만): 민트 첫 화면 → 기능 섹션 3개 → 시작하기 한 번 더 ──
+/* ── 랜딩: 민트 첫 화면 → 기능 섹션 3개 → 시작하기 한 번 더 ──
    흰 바탕, 큰 제목, 넓은 여백. 글은 섹션마다 제목과 한 줄. 카드로 묶지 않고 섹션 사이를 크게 띄운다.
    간격은 앱 화면의 7단(4~48)과 따로, 랜딩 전용 큰 간격을 쓴다 (휴대폰 / PC):
    글 사이 16~20 / 24~28 · 글→버튼 36~40 / 48~56 · 글→목업 40~72 / 96~104 · 섹션 사이 112 / 220 · 맨 아래 136 / 240~260
@@ -1913,12 +1901,12 @@ html.lights-off .screen.screen {
 .l-foot .wordmark {
   height: auto;
   padding: 0;
-  font-size: 16px;
   color: var(--ink-3);
 }
 
-.l-foot .symbol path.on {
-  stroke: var(--ink-3);
+.l-foot .logo {
+  width: auto;
+  height: 16px;
 }
 
 /* 스크롤로 들어올 때 한 번 아래에서 떠오른다 (landing/Reveal.tsx가 붙인다) */
@@ -2251,7 +2239,7 @@ html.lights-off .screen.screen {
   background: rgba(var(--fg-rgb), 0.08);
 }
 
-.home-icon > svg:not(.symbol) > path {
+.home-icon > svg:not(.logo) > path {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -2405,55 +2393,19 @@ html.lights-off .screen.screen {
   width: 1200px;
   height: 630px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 128px 0 120px;
-  background: radial-gradient(60% 90% at 78% 0%, rgba(237, 237, 237, 0.08), transparent 70%), #0a0a0a;
+  justify-content: center;
+  gap: 56px;
+  background: #0a0a0a;
   color: #ededed;
-  --fg-rgb: 237, 237, 237;
-  --ink-1: #ededed;
-}
-
-.og-word {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  font-size: 112px;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
 }
 
 .og-line {
-  margin-top: 40px;
-  font-size: 46px;
-  font-weight: 650;
-  letter-spacing: -0.04em;
-}
-
-.og-sub {
-  margin-top: 16px;
-  font-size: 24px;
-  font-weight: 450;
-  letter-spacing: -0.02em;
-  color: rgba(237, 237, 237, 0.6);
-}
-
-.og-word .symbol path {
-  stroke-width: 12;
-}
-
-/* 확대는 transform 대신 실제 크기로: 확대하면 버튼 둘레 빛이 네모로 잘린다 */
-.og-dial {
-  width: 348px;
-  height: 348px;
-  margin-right: 8px;
-}
-
-.og-dial .brake-core {
-  width: 260px;
-  height: 260px;
-  box-shadow: 0 0 0 22px var(--mint-halo), 0 40px 120px -24px var(--mint-glow), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: rgba(237, 237, 237, 0.72);
 }
 
 /* ── 실험실 ── */

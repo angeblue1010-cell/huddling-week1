@@ -9,7 +9,7 @@ import { Check } from "@/lib/ui/Check";
 import { Dial } from "@/lib/ui/Dial";
 import { Clock } from "@/lib/ui/Duration";
 import { calm, springEasing, type Flight } from "@/lib/ui/motion";
-import { Symbol } from "@/lib/ui/Symbol";
+import { Logo } from "@/lib/ui/Logo";
 import { NavLink, TopBar } from "@/lib/ui/TopBar";
 
 /** home: 인스타 누르기 → brake: 진짜 3초 화면 → held(폰 내려놓기) · opened(그래도 열기) */
@@ -124,7 +124,7 @@ function Home({ onOpen, leaving }: { onOpen: (icon: DOMRect) => void; leaving: b
           })}
           <span className="home-app" aria-hidden="true">
             <span className="home-icon">
-              <Symbol size={30} lit={3} />
+              <Logo height={17} label={null} />
             </span>
             <span className="home-label">자랏</span>
           </span>

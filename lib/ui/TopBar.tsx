@@ -1,24 +1,20 @@
 import Link from "next/link";
-import { Symbol } from "./Symbol";
+import { Logo } from "./Logo";
 
-/** 워드마크: 세 칸 고리(세 칸 모두 켜짐) + 자랏. 누르면 랜딩으로 */
+/** 화면 맨 위의 로고. 누르면 랜딩으로 */
 export function Wordmark({ href = "/" }: { href?: string | null }) {
-  const inner = (
-    <>
-      <Symbol size={20} lit={3} />
-      <span>자랏</span>
-    </>
-  );
   return href ? (
     <Link href={href} className="wordmark">
-      {inner}
+      <Logo />
     </Link>
   ) : (
-    <span className="wordmark">{inner}</span>
+    <span className="wordmark">
+      <Logo />
+    </span>
   );
 }
 
-/** 화면 맨 위 한 줄: 왼쪽은 워드마크(또는 뒤로), 오른쪽은 다음에 갈 곳 하나 */
+/** 화면 맨 위 한 줄: 왼쪽은 로고(또는 뒤로), 오른쪽은 다음에 갈 곳 하나 */
 export function TopBar({ left, right }: { left?: React.ReactNode; right?: React.ReactNode }) {
   return (
     <header className="topbar">

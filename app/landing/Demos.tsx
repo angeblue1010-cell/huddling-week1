@@ -4,7 +4,7 @@ import { Check } from "@/lib/ui/Check";
 import { Clock, Duration, KoreanTime } from "@/lib/ui/Duration";
 import { Mark, type NightState } from "@/lib/ui/Mark";
 import { NightBar } from "@/lib/ui/NightBar";
-import { Symbol } from "@/lib/ui/Symbol";
+import { Logo } from "@/lib/ui/Logo";
 import { ringSegments } from "@/lib/ui/ring";
 import { formatKoreanTime, toHHMM } from "@/lib/sleep";
 import { HOME_APPS } from "./homeApps";
@@ -53,8 +53,7 @@ function Phone({
 function MockWordmark() {
   return (
     <span className="wordmark">
-      <Symbol size={20} lit={3} />
-      <span>자랏</span>
+      <Logo label={null} />
     </span>
   );
 }
@@ -291,7 +290,7 @@ export function HomeDemo() {
           ))}
           <span className="home-app">
             <span className="home-icon">
-              <Symbol size={30} lit={3} />
+              <Logo height={17} label={null} />
             </span>
             <span className="home-label">자랏</span>
           </span>
