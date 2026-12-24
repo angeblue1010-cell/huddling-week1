@@ -58,8 +58,9 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   if (screen === "try-held") return <TryScreen start="held" />;
   if (screen === "try-opened") return <TryScreen start="opened" />;
   if (screen === "goal-edit") return <GoalScreen goal={goal} />;
-  if (screen === "countdown") return <CountdownScreen goal={goal} />;
-  if (screen === "countdown-new") return <CountdownScreen goal={goal} setup />;
+  if (screen === "countdown") return <CountdownScreen goal={goal} used />;
+  if (screen === "countdown-new") return <CountdownScreen goal={goal} />;
+  if (screen === "countdown-auto") return <CountdownScreen goal={goal} auto />;
   if (screen === "setup") return <SetupScreen place="iphone" />;
   if (screen === "setup-in-app") return <SetupScreen place="in-app" />;
   if (screen === "setup-other") return <SetupScreen place="other" />;
@@ -181,6 +182,7 @@ const SCREENS = [
   "goal-edit",
   "countdown",
   "countdown-new",
+  "countdown-auto",
   "setup",
   "setup-in-app",
   "setup-other",

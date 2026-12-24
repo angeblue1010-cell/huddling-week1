@@ -12,7 +12,7 @@ export default function Loading() {
         }
       />
       <header className="intro">
-        <h1 className="title">3초 화면 켜기</h1>
+        <h1 className="title">저절로 뜨게 하기</h1>
       </header>
     </div>
   );

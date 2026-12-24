@@ -119,9 +119,9 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
           {/* 제목이 이미 '기록이 없어'라고 말하므로 카드에는 어떻게 쌓이는지만 */}
           <div className="stack">
             <p className="body">{"인스타·유튜브를 열 때 3초 화면이 뜨면, 그\u00a0밤이 여기에 하나씩 쌓여요."}</p>
-            {/* 기록이 안 쌓이는 가장 흔한 이유는 단축어 자동화를 아직 안 만든 것 */}
+            {/* 매번 자랏을 거쳐 열기 번거로운 사람에게 */}
             <Link href="/setup" className="text-button inline">
-              3초 화면 켜는 법
+              저절로 뜨게 하는 법
             </Link>
           </div>
         </section>
@@ -173,7 +173,7 @@ export function WeekView({ nights, error }: { nights: WeekNight[]; error?: boole
 
           {/* 다른 앱에도 켜거나, 3초 화면이 안 뜰 때 다시 볼 곳 */}
           <Link href="/setup" className="text-button rise">
-            3초 화면 켜는 법
+            저절로 뜨게 하는 법
           </Link>
         </>
       )}

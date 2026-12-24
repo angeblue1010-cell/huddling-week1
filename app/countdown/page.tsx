@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { AUTO_COOKIE } from "@/app/brake/target";
 import { requireUserId } from "@/lib/auth";
 import { hasUsedBrake } from "@/lib/brakeUsed";
 import { getGoal } from "@/lib/goal";
@@ -13,8 +15,8 @@ export const metadata: Metadata = { title: "오늘 밤" };
  */
 export default async function CountdownPage() {
   await requireUserId();
-  const [goal, used] = await Promise.all([getGoal(), hasUsedBrake()]);
+  const [goal, used, jar] = await Promise.all([getGoal(), hasUsedBrake(), cookies()]);
   if (!goal) redirect("/goal");
 
-  return <CountdownScreen goal={goal} setup={!used} />;
+  return <CountdownScreen goal={goal} used={used} auto={jar.has(AUTO_COOKIE)} />;
 }

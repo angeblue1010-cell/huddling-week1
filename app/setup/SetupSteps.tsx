@@ -28,7 +28,7 @@ export function SetupSteps({ canGet }: { canGet: boolean }) {
       </div>
       <ol className="card steps">
         <Step n={1} name="단축어 받기">
-          받은 파일을 열고 <b>단축어 추가</b>를 눌러요.
+          받은 파일은 파일 앱의 <b>최근 항목</b>에 있어요. 열어서 <b>단축어 추가</b>를 눌러요.
           {canGet && (
             <a href={`/shortcuts/${shortcut}.shortcut`} download className="copy">
               <span className="copy-value">{shortcut}</span>

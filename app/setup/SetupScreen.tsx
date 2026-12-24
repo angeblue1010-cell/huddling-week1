@@ -5,7 +5,7 @@ import { SetupSteps } from "./SetupSteps";
 const TRY = "/brake?app=instagram&try=1";
 
 const LEAD = {
-  iphone: "단축어를 받아서 한 번만 연결하면 돼요.",
+  iphone: "한 번만 연결하면 앱을 열 때마다 3초 화면이 먼저 떠요.",
   "in-app": "여기서는 받을 수 없어요. 메뉴에서 사파리로 열어 주세요.",
   other: "아이폰에서만 켤 수 있어요. 아이폰 사파리로 자랏을 열어 주세요.",
 };
@@ -23,7 +23,7 @@ export function SetupScreen({ place }: { place: keyof typeof LEAD }) {
         }
       />
       <header className="intro rise">
-        <h1 className="title">3초 화면 켜기</h1>
+        <h1 className="title">저절로 뜨게 하기</h1>
         <p className="body">{LEAD[place]}</p>
         {iphone && (
           <Link href={TRY} className="text-button inline">
