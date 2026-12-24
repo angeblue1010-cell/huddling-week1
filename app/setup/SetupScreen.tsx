@@ -4,8 +4,15 @@ import { SetupSteps } from "./SetupSteps";
 
 const TRY = "/brake?app=instagram&try=1";
 
-/** 설정 안내 화면 전체. iphone: 단축어 앱이 있는 기기인지. 실제 화면과 실험실이 같이 쓴다 */
-export function SetupScreen({ iphone }: { iphone: boolean }) {
+const LEAD = {
+  iphone: "단축어를 받아서 한 번만 연결하면 돼요.",
+  "in-app": "여기서는 받을 수 없어요. 메뉴에서 사파리로 열어 주세요.",
+  other: "아이폰에서만 켤 수 있어요. 아이폰 사파리로 자랏을 열어 주세요.",
+};
+
+/** 설정 안내 화면 전체. place: 아이폰 브라우저 / 아이폰의 다른 앱 안에서 열린 창 / 아이폰이 아닌 기기. 실제 화면과 실험실이 같이 쓴다 */
+export function SetupScreen({ place }: { place: keyof typeof LEAD }) {
+  const iphone = place === "iphone";
   return (
     <div className="page docked setup">
       <TopBar
@@ -17,14 +24,14 @@ export function SetupScreen({ iphone }: { iphone: boolean }) {
       />
       <header className="intro rise">
         <h1 className="title">3초 화면 켜기</h1>
-        <p className="body">{iphone ? "아이폰 단축어 앱에서 한 번만 만들면 돼요." : "아이폰에서만 켤 수 있어요. 아이폰 사파리로 자랏을 열어 주세요."}</p>
+        <p className="body">{LEAD[place]}</p>
         {iphone && (
           <Link href={TRY} className="text-button inline">
             3초 화면 먼저 보기
           </Link>
         )}
       </header>
-      <SetupSteps />
+      <SetupSteps canGet={iphone} />
       <div className="dock">
         {iphone ? (
           // 앱 주소는 화면 안 이동이 아니라 그대로 연다

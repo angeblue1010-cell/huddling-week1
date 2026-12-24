@@ -61,7 +61,7 @@ export function TryScreen({ start = "home" }: { start?: Scene }) {
         <Brake
           goal={GOAL}
           app="instagram"
-          viaShortcut={false}
+          via={null}
           preview
           sample={NIGHT}
           onChoose={(choice, at) => {

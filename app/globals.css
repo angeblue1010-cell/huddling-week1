@@ -1231,7 +1231,7 @@ label.step-value {
   gap: var(--s5);
 }
 
-/* ── 3초 화면 켜기(설정 안내): 번호 · 단축어 앱에 보이는 이름 · 할 일 한 줄 · 옮겨 적을 값 ── */
+/* ── 3초 화면 켜기(설정 안내): 번호 · 할 일 이름 · 한 줄 설명 · 받기 ── */
 .page.docked.setup {
   gap: var(--s7);
 }
@@ -1307,7 +1307,7 @@ label.step-value {
   color: var(--ink-1);
 }
 
-/* 옮겨 적을 값: 줄 전체가 복사 버튼 */
+/* 받을 단축어: 줄 전체가 받기 버튼 */
 .copy {
   display: flex;
   align-items: center;
@@ -1321,20 +1321,18 @@ label.step-value {
   border-radius: 12px;
   background: var(--chip);
   text-align: left;
+  text-decoration: none;
   letter-spacing: -0.015em;
   transition: scale 0.5s var(--spring), background-color 0.35s var(--ease);
 }
 
 .copy-value {
   min-width: 0;
-  overflow-wrap: anywhere; /* 주소는 길어도 자르지 않는다: 어느 앱 주소인지 보여야 한다 */
-  word-break: keep-all;
+  overflow-wrap: anywhere;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.45;
   color: var(--ink-1);
-  user-select: text;
-  -webkit-user-select: text;
 }
 
 .copy-act {

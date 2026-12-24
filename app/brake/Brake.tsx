@@ -9,7 +9,7 @@ import { Clock, Duration, KoreanTime } from "@/lib/ui/Duration";
 import { Dial } from "@/lib/ui/Dial";
 import { Check } from "@/lib/ui/Check";
 import { land, takeOff, type Flight } from "@/lib/ui/motion";
-import { APP_LABEL, openTarget } from "./target";
+import { APP_LABEL, openTarget, type Via } from "./target";
 import { useStaleReturn } from "./useStaleReturn";
 
 const pause = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
@@ -31,7 +31,7 @@ type Held = { minutes: number; day: boolean; from?: Flight };
 export function Brake({
   goal,
   app,
-  viaShortcut,
+  via,
   preview,
   exit,
   sample,
@@ -39,7 +39,7 @@ export function Brake({
 }: {
   goal: Goal;
   app: BrakeApp;
-  viaShortcut: boolean;
+  via: Via;
   preview?: boolean;
   exit?: string;
   sample?: Date;
@@ -132,7 +132,7 @@ export function Brake({
       openLogged.current = true;
       await Promise.race([save("open"), pause(SAVE_WAIT_MS)]);
     }
-    const target = openTarget(app, viaShortcut);
+    const target = openTarget(app, via);
     if (target) window.location.href = target;
     else history.back();
     window.setTimeout(() => setOpening(false), OPENING_MS);
