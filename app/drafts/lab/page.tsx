@@ -12,6 +12,7 @@ import { NightBar } from "@/lib/ui/NightBar";
 import { TopBar } from "@/lib/ui/TopBar";
 import { Brake, BrakeResult } from "@/app/brake/Brake";
 import { SetupScreen } from "@/app/setup/SetupScreen";
+import { HomeIconScreen } from "@/app/home/[app]/HomeIconScreen";
 import { TryScreen } from "@/app/try/TryScreen";
 import { Landing } from "@/app/Landing";
 import { ErrorPreview } from "./ErrorPreview";
@@ -61,6 +62,8 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   if (screen === "countdown") return <CountdownScreen goal={goal} used />;
   if (screen === "countdown-new") return <CountdownScreen goal={goal} />;
   if (screen === "countdown-auto") return <CountdownScreen goal={goal} auto />;
+  if (screen === "home-icon") return <HomeIconScreen app="instagram" goal={goal} place="iphone" />;
+  if (screen === "home-icon-in-app") return <HomeIconScreen app="youtube" goal={goal} place="in-app" />;
   if (screen === "setup") return <SetupScreen place="iphone" />;
   if (screen === "setup-in-app") return <SetupScreen place="in-app" />;
   if (screen === "setup-other") return <SetupScreen place="other" />;
@@ -183,6 +186,8 @@ const SCREENS = [
   "countdown",
   "countdown-new",
   "countdown-auto",
+  "home-icon",
+  "home-icon-in-app",
   "setup",
   "setup-in-app",
   "setup-other",

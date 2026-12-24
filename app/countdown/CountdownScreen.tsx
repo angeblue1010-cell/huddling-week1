@@ -41,9 +41,10 @@ export function CountdownScreen({ goal, auto, used }: { goal: Goal; auto?: boole
           <>
             <div className="openers-head">
               <p className="caption">3초 멈추고 열기</p>
-              <Link href="/setup" className="text-button inline">
-                저절로 뜨게 하기
-              </Link>
+              {/* 아이폰은 화면을 새로 열 때 아이콘 정보를 읽는다. 그래서 Link가 아니라 a */}
+              <a href="/home/instagram" className="text-button inline">
+                홈 화면에 두기
+              </a>
             </div>
             <div className="openers">
               {APPS.map((app) => (

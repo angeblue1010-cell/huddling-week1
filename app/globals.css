@@ -1232,7 +1232,7 @@ label.step-value {
 }
 
 /* ── 저절로 뜨게 하기(설정 안내): 번호 · 할 일 이름 · 한 줄 설명 · 받기 ── */
-.page.docked.setup {
+.page.setup {
   gap: var(--s7);
 }
 
@@ -1305,6 +1305,24 @@ label.step-value {
   white-space: nowrap;
   font-weight: 600;
   color: var(--ink-1);
+}
+
+.keep {
+  white-space: nowrap;
+}
+
+/* 추가할 아이콘의 생김새 */
+.icon-look {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+
+.icon-look img {
+  border-radius: 12px;
+  outline: 1px solid var(--hairline);
+  outline-offset: -1px;
 }
 
 /* 받을 단축어: 줄 전체가 받기 버튼 */
@@ -1444,7 +1462,7 @@ label.step-value {
   transition: translate 0.5s var(--spring), scale 0.5s var(--spring);
 }
 
-.segment:has(button:last-child[aria-pressed="true"])::before {
+.segment:has(> :last-child:is([aria-pressed="true"], [aria-current]))::before {
   translate: calc(100% + var(--s1)) 0;
 }
 
@@ -1453,7 +1471,10 @@ label.step-value {
   transition: translate 0.5s var(--spring), scale var(--press);
 }
 
-.segment button {
+.segment :is(button, a) {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
   position: relative;
   height: 44px;
   border: none;
@@ -1466,7 +1487,7 @@ label.step-value {
   transition: color 0.2s var(--ease), opacity 0.35s var(--ease);
 }
 
-.segment button[aria-pressed="true"] {
+.segment :is([aria-pressed="true"], [aria-current]) {
   color: var(--ink-1);
 }
 
@@ -2820,7 +2841,7 @@ a.wordmark,
 a.wordmark[data-pressed],
 .nav-link[data-pressed],
 .text-button[data-pressed]:not(:disabled),
-.segment button[data-pressed][aria-pressed="false"] {
+.segment [data-pressed]:not([aria-pressed="true"], [aria-current]) {
   opacity: 0.4;
   transition: opacity var(--press);
 }

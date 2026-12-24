@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { APP_LABEL, SHORTCUT_NAME } from "@/app/brake/target";
+import { Step } from "./Step";
 
 const APPS = ["instagram", "youtube"] as const;
 // 앱 이름은 아이폰 단축어 앱에 보이는 대로. 뒤는 붙는 조사
@@ -49,19 +50,5 @@ export function SetupSteps({ canGet }: { canGet: boolean }) {
         </Step>
       </ol>
     </section>
-  );
-}
-
-function Step({ n, name, children }: { n: number; name: string; children: React.ReactNode }) {
-  return (
-    <li className="step">
-      <span className="step-n" aria-hidden="true">
-        {n}
-      </span>
-      <div className="step-main">
-        <p className="step-name">{name}</p>
-        <div className="step-text">{children}</div>
-      </div>
-    </li>
   );
 }

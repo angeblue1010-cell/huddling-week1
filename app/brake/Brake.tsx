@@ -26,6 +26,7 @@ type Held = { minutes: number; day: boolean; from?: Flight };
 /**
  * preview: 기록을 저장하지 않고 앱도 열지 않는다 (디자인 실험실, '3초 화면 먼저 보기').
  * exit: 먼저 보기가 끝나면 돌아갈 주소. 진짜로 내려놓은 화면에는 아무 링크도 두지 않는다
+ * icon: 홈 화면 아이콘으로 연 창(app/open). 로그인이 없어 기록하지 않고, 앱은 그대로 연다
  * sample · onChoose: 튜토리얼(app/try). 지금 시각 대신 예시 밤 시각을 쓰고, 고른 뒤는 튜토리얼이 이어받는다
  */
 export function Brake({
@@ -34,6 +35,7 @@ export function Brake({
   via,
   preview,
   exit,
+  icon,
   sample,
   onChoose,
 }: {
@@ -42,6 +44,7 @@ export function Brake({
   via: Via;
   preview?: boolean;
   exit?: string;
+  icon?: boolean;
   sample?: Date;
   onChoose?: (choice: BrakeChoice, from?: Flight) => void;
 }) {
@@ -83,7 +86,7 @@ export function Brake({
   const deadline = formatKoreanTime(deadlineHHMM(goal));
 
   // 한참 뒤에 이 탭으로 돌아오면 지나간 3초 화면 대신 지금 볼 화면으로 보낸다
-  useStaleReturn(goal, !preview);
+  useStaleReturn(goal, !preview && !icon);
 
   const waiting = left > 0;
   // 고른 뒤: 이 화면의 글자는 물러나고, 누른 버튼만 결과 화면의 자리로 옮겨 간다
@@ -91,7 +94,7 @@ export function Brake({
 
   /** 기록을 남긴다. 한 번 안 되면 잠깐 뒤에 한 번 더 해 본다 */
   async function save(choice: BrakeChoice): Promise<boolean> {
-    if (preview) return true;
+    if (preview || icon) return true;
     for (const wait of [0, 1500]) {
       if (wait) await pause(wait);
       try {
