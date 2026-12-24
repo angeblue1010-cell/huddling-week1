@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { createAnonClient } from "@/lib/supabase/anon";
+import { MINE_COOKIE } from "@/app/admin/stats";
 
 const PAGES = ["/", "/try"];
 const NAME = /^[a-z0-9][a-z0-9._-]{0,39}$/; // supabase/migrations/0004_visits.sql 의 check 와 같다
@@ -21,14 +22,13 @@ export async function POST(request: NextRequest) {
   if (process.env.VERCEL_ENV !== "production") return new Response(null, { status: 204 });
   if (BOT.test(request.headers.get("user-agent") ?? "")) return new Response(null, { status: 204 });
   if ((request.headers.get("sec-fetch-site") ?? "same-origin") !== "same-origin") return new Response(null, { status: 204 });
+  // 관리자 화면에서 '이 기기 방문은 세지 않기'를 켠 기기 (D26)
+  if (request.cookies.has(MINE_COOKIE)) return new Response(null, { status: 204 });
 
   const body = await request.json().catch(() => null);
   if (!body || !PAGES.includes(body.page)) return new Response(null, { status: 400 });
 
-  const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-  const { error } = await supabase.from("visits").insert({
+  const { error } = await createAnonClient().from("visits").insert({
     page: body.page,
     source: tidy(body.source) ?? "direct",
     medium: tidy(body.medium),

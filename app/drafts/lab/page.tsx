@@ -25,6 +25,9 @@ import BrakeLoading from "@/app/brake/loading";
 import { BrakeLoadError, BrakeNoGoal } from "@/app/brake/BrakeStates";
 import { WeekNoSession } from "@/app/week/WeekView";
 import NotFound from "@/app/not-found";
+import { AdminError, AdminView } from "@/app/admin/AdminView";
+import { Gate } from "@/app/admin/Gate";
+import { readRange, type Stats } from "@/app/admin/stats";
 
 const SAMPLE_GOAL = { wakeTime: "07:00", minSleepMinutes: 360 };
 // 실험실에서 '그래도 열기'는 아무 데도 가지 않게
@@ -43,6 +46,24 @@ const NIGHTS: WeekNight[] = [
   { date: "2026-12-16", holds: 2, opens: 0, keptMinutes: 406 },
 ];
 
+/** 관리자 화면의 예시 숫자. 실제로는 admin_stats 함수가 준다 */
+const STATS: Stats = {
+  today: "2026-12-25",
+  visits: 128,
+  sources: [
+    { source: "instagram", visits: 74 },
+    { source: "threads", visits: 41 },
+    { source: "direct", visits: 9 },
+    { source: "naver-blog-review", visits: 4 },
+  ],
+  goals: 17,
+  people: 12,
+  holds: 23,
+  opens: 9,
+  daily: [0, 0, 1, 0, 3, 2, 0, 5, 9, 14, 8, 21, 37, 28].map((visits, i) => ({ day: `2026-12-${12 + i}`, visits, holds: Math.round(visits / 6), opens: Math.round(visits / 11) })),
+};
+const NO_STATS: Stats = { ...STATS, visits: 0, sources: [], goals: 0, people: 0, holds: 0, opens: 0, daily: STATS.daily.map((d) => ({ ...d, visits: 0, holds: 0, opens: 0 })) };
+
 /**
  * 디자인 실험실: 위는 실제 주간 기록 화면(WeekView)을 예시 데이터로, 아래는 globals.css 부품.
  * 새 값은 여기서 먼저 써 보고 docs/design.md에 옮긴다.
@@ -50,7 +71,7 @@ const NIGHTS: WeekNight[] = [
 export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">) {
   // 로그인 없이 화면을 보려고: ?screen= 뒤에 아래 SCREENS 중 하나. 예시 데이터로 그 화면만 그린다.
   // 버튼을 눌러도 기록은 저장되지 않는다. 목표 설정은 /goal 이 로그인 없이 열린다
-  const { screen, wake, sleep } = await searchParams;
+  const { screen, wake, sleep, range } = await searchParams;
   // ?wake=14:45&sleep=540 으로 다른 목표를 넣어 볼 수 있다 (카운트다운·3초 멈춤·목표 고치기)
   const goal = { wakeTime: typeof wake === "string" ? wake : SAMPLE_GOAL.wakeTime, minSleepMinutes: Number(sleep) || SAMPLE_GOAL.minSleepMinutes };
   if (screen === "landing") return <Landing />;
@@ -88,6 +109,11 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   if (screen === "brake-error") return <BrakeLoadError retryHref="/drafts/lab?screen=brake-error" open={LAB_OPEN} />;
   if (screen === "result-unsaved") return <BrakeResult minutes={405} note="이번 밤은 기록에 못 남겼어요." />;
   if (screen === "week-no-session") return <WeekNoSession />;
+  if (screen === "admin") return <AdminView stats={STATS} range={readRange(range)} />;
+  if (screen === "admin-empty") return <AdminView stats={NO_STATS} range="today" mine />;
+  if (screen === "admin-login") return <Gate />;
+  if (screen === "admin-setup") return <Gate code="lab" />;
+  if (screen === "admin-error") return <AdminError />;
 
   // 서버 시각과 상관없이 같은 그림이 나오게 고정한 예시 밤 (22:14 지금, 01:00 마지노선, 07:00 기상)
   const at = (d: number, h: number, m: number) => new Date(2026, 11, d, h, m);
@@ -212,4 +238,9 @@ const SCREENS = [
   "brake-error",
   "result-unsaved",
   "week-no-session",
+  "admin",
+  "admin-empty",
+  "admin-login",
+  "admin-setup",
+  "admin-error",
 ];

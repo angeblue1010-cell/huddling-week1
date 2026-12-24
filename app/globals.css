@@ -1491,6 +1491,175 @@ label.step-value {
   color: var(--ink-1);
 }
 
+/* 셋 중 하나 고르기: 관리자 화면의 기간 */
+.segment.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.segment.three::before {
+  width: calc((100% - var(--s1) * 4) / 3);
+}
+
+.segment.three:has(> :nth-child(2)[aria-current])::before {
+  translate: calc(100% + var(--s1)) 0;
+}
+
+.segment.three:has(> :last-child[aria-current])::before {
+  translate: calc(200% + var(--s1) * 2) 0;
+}
+
+/* ── 관리자 화면(/admin): 비밀번호 칸, 막대, 숫자 줄. 막대도 글자색으로만 그린다 (민트는 핵심 버튼에만) ── */
+.field {
+  width: 100%;
+  height: 58px;
+  padding: 0 var(--s4);
+  border: none;
+  border-radius: var(--radius-button);
+  background: var(--card);
+  color: var(--ink-1);
+  font: inherit;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+
+.field::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+button.nav-link {
+  border: none;
+  background: transparent;
+}
+
+.bars,
+.counts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  column-gap: var(--s3);
+}
+
+.bar-name {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.bar-line > span {
+  display: block;
+  min-width: 4px;
+  height: 12px;
+  border-radius: 0 4px 4px 0;
+  background: var(--ink-1);
+}
+
+.bar-count {
+  min-width: 36px;
+  text-align: right;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.day-bars {
+  display: grid;
+  grid-template-columns: repeat(14, 1fr);
+  height: 96px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* 막대는 가늘어도 누르는 자리는 칸 전체 */
+.day-bars button {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: none;
+  background: transparent;
+}
+
+.day-bars span {
+  width: calc(100% - var(--s1));
+  max-width: 16px;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--ink-3);
+  transition: background-color 0.15s var(--ease);
+}
+
+.day-bars [aria-pressed="true"] span {
+  background: var(--ink-1);
+}
+
+.day-bars button:focus-visible {
+  outline-offset: 0;
+}
+
+.counts li {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  color: var(--ink-2);
+}
+
+.counts li > span {
+  display: inline-flex;
+}
+
+.counts b {
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink-1);
+}
+
+.day-table summary {
+  display: inline-flex;
+  list-style: none;
+}
+
+.day-table summary::-webkit-details-marker {
+  display: none;
+}
+
+.day-table table {
+  width: 100%;
+  margin-top: var(--s4);
+  border-collapse: collapse;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+
+.day-table :is(th, td) {
+  padding: var(--s3) 0;
+  text-align: right;
+  font-weight: 400;
+}
+
+.day-table :is(th, td):first-child {
+  text-align: left;
+}
+
+.day-table thead th {
+  color: var(--ink-3);
+  font-size: 14px;
+}
+
+.day-table tbody tr {
+  border-top: 1px solid var(--hairline);
+}
+
 @media (max-width: 359px) {
   .steps {
     padding-inline: var(--s4);
