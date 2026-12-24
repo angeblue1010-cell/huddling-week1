@@ -74,6 +74,15 @@ check("[주간] A가 자기 주간 기록 읽기", "1건", n(wA), wA?.length ===
 const { data: wB } = await B.from("weekly_nights").select("user_id").eq("user_id", a.user.id);
 check("[주간] B가 A의 주간 기록 읽기", "0건", n(wB), (wB?.length ?? 0) === 0);
 
+// ── 방문 기록 visits (읽기만 확인한다. 쓰면 실제 방문 수에 섞인다) ──
+for (const [who, client] of [["로그인 안 한 요청", anon], ["로그인한 A", A]]) {
+  for (const table of ["visits", "visits_by_channel"]) {
+    const { error, data } = await client.from(table).select("source").limit(1);
+    // 42501 = 권한 없음. 표가 아직 없어서 나는 오류를 통과로 세지 않는다
+    check(`[방문] ${who}이 ${table} 읽기`, "거부", error ? `오류 (${error.code})` : n(data), error?.code === "42501");
+  }
+}
+
 // 정리: A의 목표만 지울 수 있다 (브레이크 기록은 쌓기만 하므로 사용자 삭제 시 함께 지워진다)
 await A.from("sleep_goals").delete().eq("user_id", a.user.id);
 

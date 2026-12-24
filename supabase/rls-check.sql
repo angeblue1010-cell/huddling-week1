@@ -8,5 +8,5 @@ select
   pg_get_expr(p.polwithcheck, p.polrelid) as "WITH CHECK"
 from pg_class c
 left join pg_policy p on p.polrelid = c.oid
-where c.relnamespace = 'public'::regnamespace and c.relname in ('sleep_goals', 'brake_events')
+where c.relnamespace = 'public'::regnamespace and c.relname in ('sleep_goals', 'brake_events', 'visits')
 order by "테이블", "동작";

@@ -77,7 +77,7 @@
 ### 실행
 
 1. Supabase 프로젝트를 만들고 **Authentication → Sign In / Providers → Allow anonymous sign-ins** 를 켠다.
-2. SQL Editor 에서 `supabase/migrations/` 의 SQL 3개를 순서대로 실행한다.
+2. SQL Editor 에서 `supabase/migrations/` 의 SQL 4개를 순서대로 실행한다.
 3. `.env.example` 을 `.env.local` 로 복사해 URL과 publishable key 를 넣는다.
 4. `npm install && npm run dev`
 
@@ -87,7 +87,7 @@
 npm run rls:check
 ```
 
-익명 사용자 A·B를 만들어 B가 A의 목표·브레이크 기록·주간 기록을 읽기·고치기·대신 쓰기 하려 할 때 모두 막히는지, 브레이크 기록은 본인도 고치거나 지울 수 없는지 14가지를 확인합니다. SQL Editor 에서 [supabase/rls-check.sql](supabase/rls-check.sql) 을 실행하면 정책 목록을 볼 수 있습니다.
+익명 사용자 A·B를 만들어 B가 A의 목표·브레이크 기록·주간 기록을 읽기·고치기·대신 쓰기 하려 할 때 모두 막히는지, 브레이크 기록은 본인도 고치거나 지울 수 없는지, 채널별 방문 기록을 앱에서 읽을 수 없는지 18가지를 확인합니다. SQL Editor 에서 [supabase/rls-check.sql](supabase/rls-check.sql) 을 실행하면 정책 목록을 볼 수 있습니다.
 
 ### 화면 (2주차 당시, 디자인 입히기 전)
 
