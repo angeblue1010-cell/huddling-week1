@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { APP_LABEL } from "@/app/brake/target";
+import { AndroidScreen } from "@/app/setup/AndroidScreen";
 import { Step } from "@/app/setup/Step";
 import { ICON_APPS, ICON_NAME, homeHref, openHref, type IconApp } from "@/lib/homeIcon";
 import type { Place } from "@/lib/place";
@@ -9,8 +10,9 @@ import { StandaloneJump } from "./StandaloneJump";
 
 /** 홈 화면 아이콘 안내 화면 전체. 실제 화면과 실험실이 같이 쓴다. 굵은 글자는 아이폰에 보이는 이름 그대로다 */
 export function HomeIconScreen({ app, goal, place }: { app: IconApp; goal: Goal; place: Place }) {
+  if (place === "android") return <AndroidScreen title="홈 화면에 두기" />;
   const name = ICON_NAME[app];
-  const lead: Record<Place, string> = {
+  const lead: Record<Exclude<Place, "android">, string> = {
     iphone: `${name} 대신 이 아이콘을 누르면 3초 먼저 멈춰요.`,
     "in-app": "여기서는 둘 수 없어요. 메뉴에서 사파리로 열어 주세요.",
     other: "아이폰에서만 둘 수 있어요. 아이폰 사파리로 자랏을 열어 주세요.",

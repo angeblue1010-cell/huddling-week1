@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import { getUserId } from "@/lib/auth";
+import { readPlace } from "@/lib/place";
 import { Landing } from "./Landing";
 import { VisitPing } from "./visit/VisitPing";
 
@@ -24,10 +26,11 @@ export const viewport: Viewport = {
 
 /** 누구에게나 랜딩. 이미 목표를 정한 사람에게는 버튼이 카운트다운으로 데려간다 (decisions.md D19) */
 export default async function Home() {
+  const android = readPlace((await headers()).get("user-agent")) === "android";
   return (
     <>
       <VisitPing page="/" />
-      <Landing started={(await getUserId()) !== null} />
+      <Landing started={(await getUserId()) !== null} android={android} />
     </>
   );
 }

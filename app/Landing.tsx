@@ -18,6 +18,8 @@ const FEATURES = [
   {
     title: ["열기 전에", "딱 3초 멈춰요"],
     body: "인스타를 누르면 3초 화면이 먼저 떠요.",
+    // 안드로이드에서는 저절로 뜨지 않는다. 못 하는 것을 된다고 하지 않는다 (decisions.md D27)
+    android: "저절로 뜨는 건 아직 아이폰만 돼요.",
     Demo: HomeDemo,
   },
   {
@@ -36,8 +38,8 @@ function Start({ started }: { started?: boolean }) {
   );
 }
 
-/** 랜딩: 민트 첫 화면 → 기능 섹션 3개 → 시작하기 한 번 더 → 맨 아래 이름 한 줄. 제목(h1)은 첫 화면에 하나. started: 이미 목표를 정한 사람 */
-export function Landing({ started }: { started?: boolean }) {
+/** 랜딩: 민트 첫 화면 → 기능 섹션 3개 → 시작하기 한 번 더 → 맨 아래 이름 한 줄. 제목(h1)은 첫 화면에 하나. started: 이미 목표를 정한 사람. android: 저절로 뜨지 않는 기기 */
+export function Landing({ started, android }: { started?: boolean; android?: boolean }) {
   return (
     <div className="landing">
       {/* 첫 화면: 가운데에 제목 · 한 줄 · 시작하기, 그 아래 움직이는 3초 멈춤 목업. 그림이나 무늬는 깔지 않는다 */}
@@ -49,7 +51,7 @@ export function Landing({ started }: { started?: boolean }) {
           <h1 className="title hero">
             자려고 누웠는데 <br />또 폰 보고 있죠?
           </h1>
-          <p className="lead">앱 열기 전에, 딱 3초 멈춰 드릴게요.</p>
+          <p className="lead">{android ? "자랏에서 앱을 열면, 딱 3초 멈춰 드릴게요." : "앱 열기 전에, 딱 3초 멈춰 드릴게요."}</p>
           <Start started={started} />
         </div>
         <BrakeDemo />
@@ -57,7 +59,7 @@ export function Landing({ started }: { started?: boolean }) {
 
       {/* 기능 섹션: 카드로 묶지 않고 크게 띄운다. PC에서는 글과 목업 판이 좌우로 번갈아 놓인다 */}
       <div className="l-wrap">
-        {FEATURES.map(({ title, body, Demo }, i) => (
+        {FEATURES.map(({ title, body, android: androidBody, Demo }, i) => (
           <Reveal key={body} as="section" className={i % 2 ? "l-sec flip" : "l-sec"}>
             <div className="l-copy">
               <h2 className="title">
@@ -65,7 +67,7 @@ export function Landing({ started }: { started?: boolean }) {
                 <br />
                 {title[1]}
               </h2>
-              <p className="lead">{body}</p>
+              <p className="lead">{(android && androidBody) || body}</p>
             </div>
             <div className="l-panel">
               <Demo />

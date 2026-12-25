@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { NavLink, TopBar } from "@/lib/ui/TopBar";
 import type { Place } from "@/lib/place";
+import { AndroidScreen } from "./AndroidScreen";
 import { SetupSteps } from "./SetupSteps";
 
 const TRY = "/brake?app=instagram&try=1";
 
-const LEAD: Record<Place, string> = {
+const LEAD: Record<Exclude<Place, "android">, string> = {
   iphone: "한 번만 연결하면 앱을 열 때마다 3초 화면이 먼저 떠요.",
   "in-app": "여기서는 받을 수 없어요. 메뉴에서 사파리로 열어 주세요.",
   other: "아이폰에서만 켤 수 있어요. 아이폰 사파리로 자랏을 열어 주세요.",
 };
 
-/** 설정 안내 화면 전체. place: 아이폰 브라우저 / 아이폰의 다른 앱 안에서 열린 창 / 아이폰이 아닌 기기. 실제 화면과 실험실이 같이 쓴다 */
+/** 설정 안내 화면 전체. place: 아이폰 브라우저 / 아이폰의 다른 앱 안에서 열린 창 / 안드로이드 / 컴퓨터. 실제 화면과 실험실이 같이 쓴다 */
 export function SetupScreen({ place }: { place: Place }) {
+  if (place === "android") return <AndroidScreen title="저절로 뜨게 하기" />;
   const iphone = place === "iphone";
   return (
     <div className="page docked setup">

@@ -75,6 +75,7 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   // ?wake=14:45&sleep=540 으로 다른 목표를 넣어 볼 수 있다 (카운트다운·3초 멈춤·목표 고치기)
   const goal = { wakeTime: typeof wake === "string" ? wake : SAMPLE_GOAL.wakeTime, minSleepMinutes: Number(sleep) || SAMPLE_GOAL.minSleepMinutes };
   if (screen === "landing") return <Landing />;
+  if (screen === "landing-android") return <Landing android />;
   if (screen === "try") return <TryScreen />;
   if (screen === "try-brake") return <TryScreen start="brake" />;
   if (screen === "try-held") return <TryScreen start="held" />;
@@ -82,9 +83,12 @@ export default async function LabPage({ searchParams }: PageProps<"/drafts/lab">
   if (screen === "goal-edit") return <GoalScreen goal={goal} />;
   if (screen === "countdown") return <CountdownScreen goal={goal} used />;
   if (screen === "countdown-new") return <CountdownScreen goal={goal} />;
+  if (screen === "countdown-android") return <CountdownScreen goal={goal} android />;
   if (screen === "countdown-auto") return <CountdownScreen goal={goal} auto />;
   if (screen === "home-icon") return <HomeIconScreen app="instagram" goal={goal} place="iphone" />;
   if (screen === "home-icon-in-app") return <HomeIconScreen app="youtube" goal={goal} place="in-app" />;
+  if (screen === "home-icon-android") return <HomeIconScreen app="instagram" goal={goal} place="android" />;
+  if (screen === "setup-android") return <SetupScreen place="android" />;
   if (screen === "setup") return <SetupScreen place="iphone" />;
   if (screen === "setup-in-app") return <SetupScreen place="in-app" />;
   if (screen === "setup-other") return <SetupScreen place="other" />;
