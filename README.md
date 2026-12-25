@@ -77,7 +77,7 @@
 ### 실행
 
 1. Supabase 프로젝트를 만들고 **Authentication → Sign In / Providers → Allow anonymous sign-ins** 를 켠다.
-2. SQL Editor 에서 `supabase/migrations/` 의 SQL 5개를 순서대로 실행한다.
+2. SQL Editor 에서 `supabase/migrations/` 의 SQL 6개를 순서대로 실행한다.
 3. `.env.example` 을 `.env.local` 로 복사해 URL과 publishable key 를 넣는다.
 4. `npm install && npm run dev`
 5. 숫자를 보는 `/admin`은 비밀번호를 한 번 정해야 열린다. SQL Editor 에서 `select private.open_admin_setup();` 을 실행하고, 나온 값을 `/admin?setup=` 뒤에 붙여 연다.

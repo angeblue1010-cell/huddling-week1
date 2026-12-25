@@ -5,7 +5,8 @@ import { AdminError, AdminView } from "./AdminView";
 import { Gate } from "./Gate";
 import { ADMIN_COOKIE, MINE_COOKIE, RANGES, readRange, type Stats } from "./stats";
 
-export const metadata: Metadata = { title: "관리자", robots: { index: false, follow: false }, referrer: "no-referrer" };
+// 주소에 든 설정 링크가 다른 사이트로 새지 않게 한다. no-referrer 는 화면이 준비되기 전에 누른 요청의 출처까지 비워 서버가 거절한다
+export const metadata: Metadata = { title: "관리자", robots: { index: false, follow: false }, referrer: "same-origin" };
 
 /** 관리자 화면: 방문과 쓴 기록을 합친 숫자로만 본다 (docs/decisions.md D26) */
 export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
